@@ -155,7 +155,8 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 
 ## Exploring the web
 
-- **The graph.** The home page draws every artist as a node with lines to who referred them, spreading out from the seeds. Click a node to see that artist's works.
+- **The hallway.** The homepage is a white hallway of doors, built in three.js. Every visit builds a new one: a different width, height and length, a different number of doors in different places, and a different artist behind each door, picked at random. Click a door and it swings open onto that artist's work. An **i** button in the top right explains netartland for people who've never heard of net art.
+- **The web.** A separate page, `web.html`, draws every artist as a node with lines to who referred them, spreading out from the seeds. Click a node to see that artist's works.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
 - **Webring-style navigation:**
   - **previous** goes to whoever referred this artist
@@ -278,7 +279,9 @@ scripts/
   validate.js, automerge.js, issues.js, housekeeping.js, linkcheck.js
   build.js                    builds the site into _site/
 web/
-  index.html, app.js          the graph and artist pages
+  index.html, hallway.js      the hallway of doors (homepage)
+  web.html, app.js            the graph and artist pages
+  vendor/three/               three.js, kept in the repo so the site needs no outside services
   open-call.html              open applications
   ring.html                   webring links for artists' own sites
 config.json                   invite limits, size limits, time windows

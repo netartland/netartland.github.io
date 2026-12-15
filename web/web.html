@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the web · netartland</title>
+  <meta name="description" content="A web of net artists, grown by referral.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="./">netartland</a></h1>
+    <p class="tagline">the web: who brought in whom</p>
+    <nav>
+      <a href="./">hallway</a>
+      <a href="#" id="random-link">random</a>
+      <a href="open-call.html">open call</a>
+      <a href="https://github.com/netartland/netartland.github.io#joining-netartland">join</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="web" aria-label="The web of artists">
+      <svg id="graph" role="img" aria-label="Graph of artists and who brought them in"></svg>
+      <p class="legend"><span class="line solid"></span> referred <span class="line dashed"></span> welcomed from the open call <span class="dot seed"></span> seed</p>
+    </section>
+
+    <aside id="panel" hidden>
+      <button id="close" aria-label="Close">×</button>
+      <div id="artist"></div>
+    </aside>
+
+    <section id="list" aria-label="All artists">
+      <h2>everyone</h2>
+      <ul id="everyone"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>netartland has no owner and no ads. It runs itself on <a href="https://github.com/netartland/netartland.github.io">GitHub</a>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
