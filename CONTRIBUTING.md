@@ -47,18 +47,26 @@ Pull requests from your own account that only touch your folder merge by themsel
 
 ## Add the webring to your site
 
-Paste this on your own site and replace `YOUR-USERNAME`:
+Paste this just before `</body>` on your own pages and replace `YOUR-USERNAME`:
 
 ```html
-<p class="netartland-ring">
-  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev">←</a>
-  <a href="https://netart.land/map.html#YOUR-USERNAME" title="the netart.land map"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg> netart.land</a>
-  <a href="https://netart.land/random">random page</a>
-  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next">→</a>
-</p>
+<!-- netart.land badge: a small row of links in the corner -->
+<nav aria-label="netart.land" style="position:fixed;right:10px;bottom:8px;z-index:2147483647;display:flex;align-items:center;gap:6px;font:14px/1 ui-monospace,Menlo,monospace;opacity:.5">
+  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev" title="who brought this artist in" style="color:inherit;text-decoration:none;padding:4px">←</a>
+  <a href="https://netart.land/map.html#YOUR-USERNAME" title="netart.land map: all of this artist's works" style="color:inherit;text-decoration:none;padding:4px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>
+  <a href="https://netart.land/random" title="a random page" style="color:inherit;text-decoration:none;padding:4px">⤨</a>
+  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next" title="someone this artist brought in" style="color:inherit;text-decoration:none;padding:4px">→</a>
+</nav>
 ```
 
-← goes to the artist who brought you in, → to one of the artists you brought in, and random page to a random work by anyone in netart.land. The map symbol opens the netart.land map at your spot, so visitors can jump to any other artist.
+It's a small, faded row of four symbols in the bottom-right corner, so it stays out of the way of your work:
+
+- **←** goes to the artist who brought you in
+- **the map symbol** opens the netart.land map at your spot, with all your works listed
+- **⤨** goes to a random page by anyone in netart.land
+- **→** goes to one of the artists you brought in
+
+Change the position or opacity in the `style` if it sits on top of something important.
 
 ## Check your changes locally
 
