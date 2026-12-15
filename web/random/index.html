@@ -31,11 +31,11 @@
         target = href(w);
         if (target !== last) break;
       }
-      if (!target) { location.replace('../map.html'); return; }
+      if (!target) { location.replace('../about.html'); return; }
       sessionStorage.setItem('netartland-random-last', target);
       location.replace(target);
-    }).catch(() => location.replace('../map.html'));
+    }).catch(() => location.replace('../about.html'));
   </script>
-  <noscript><p><a href="../map.html">Pick someone on the map</a>.</p></noscript>
+  <noscript><p><a href="../about.html">Pick someone from everyone</a>.</p></noscript>
 </body>
 </html>

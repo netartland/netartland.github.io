@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <title>the map · netart.land</title>
-  <!-- The web is now the map. Old links, including #artist links, still work. -->
-  <script>location.replace('map.html' + location.hash);</script>
-  <meta http-equiv="refresh" content="0; url=map.html">
-  <link rel="canonical" href="map.html">
+  <!-- Old links still work. -->
+  <script>const h = location.hash.slice(1); location.replace(h && h !== 'everyone' ? 'artist.html#' + h : 'about.html#everyone');</script>
+  <meta http-equiv="refresh" content="0; url=about.html">
+  <link rel="canonical" href="about.html">
 </head>
-<body><a href="map.html">the map</a></body>
+<body><a href="about.html">about netart.land</a></body>
 </html>

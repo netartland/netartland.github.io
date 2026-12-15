@@ -157,14 +157,14 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 ## Exploring the map
 
 - **netart.land opens on a random artwork.** Every visit to https://netart.land (and every launch of the installed app) lands on a random work by a random artist, never the same one twice in a row. Art comes first.
-- **The info page**, `info.html` (the house button and every "netart.land" link), explains netart.land, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
+- **The about page**, `about.html` (the ⓘ button in the corner and every "netart.land" link), explains netart.land, shows the latest news, lists **everyone** with a search box (each name opens that artist's profile), and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
 - **Installable.** netart.land can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
 - **Latest news.** The info page shows how many artists are in netart.land and the five latest happenings: who joined, with who brought them in, and who added a new work, linking straight to it. It's worked out from the entries and git history, so there's no database.
-- **The map.** A separate page, `map.html`, draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds like a family tree. Click a picture to go straight to that artist's art, so moving around netart.land is art after art. Opening the map from an artist's badge centres it on that artist. Below the map, **everyone** lists all the artists with a search box; click a name to open their profile.
+- **The map** sits at the bottom of every artist's profile, `artist.html#username`, already centred on that artist. It draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds like a family tree. Tap a picture to go straight to that artist's art, so moving around netart.land is art after art. There's no separate map page any more: old `map.html#username` links open that artist's profile.
 - **Profiles.** `artist.html#username` shows an artist's picture, bio, all their works, who brought them in and who they brought in, and their support link, with a small map below centred on them.
-- **The map button.** Every page has a map symbol in the top right corner that opens the map, so you can jump to another artist from anywhere. On the map, a home symbol takes its place.
+- **The about button.** Every page has an ⓘ symbol in the top right corner that opens the about page. On the about page, a shuffle symbol takes its place and opens a random artwork.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
-- **The badge.** Every artist page carries three small, faded icons in the corner: **info** (this artist's profile), **map** (the map, centred on this artist) and **random** (a random artwork by anyone). Hold the badge, then drag it anywhere on the screen if it's covering the work; the spot is remembered on the next pages.
+- **The badge.** Every artist page carries three small, faded icons in the corner: **info** (this artist's profile), **map** (this artist's profile, with the map centred on them) and **random** (a random artwork by anyone). Hold the badge, then drag it anywhere on the screen if it's covering the work; the spot is remembered on the next pages.
 - **A random page.** [netart.land/random](https://netart.land/random) sends you to a random work by a random artist, never the same page twice in a row. Share it anywhere as a "surprise me" link.
 - **On artists' own sites.** Artists can paste the same badge on their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so visitors can keep going from anywhere.
 
@@ -285,9 +285,10 @@ scripts/
   build.js                    builds the site into _site/
 web/
   index.html                  the front door: opens a random artwork
-  info.html, home.js          the info page: what netart.land is, latest news, install help
+  about.html, home.js         the about page: what netart.land is, latest news, everyone, install help
   hallway.html, hallway.js    the experimental hallway of doors (unlinked)
-  map.html, app.js            the map and artist pages
+  artist.html, artist.js      artist profiles
+  app.js                      the map on each profile
   vendor/three/               three.js, kept in the repo so the site needs no outside services
   manifest.webmanifest, sw.js, icons/   what makes the site installable as an app
   open-call.html              open applications

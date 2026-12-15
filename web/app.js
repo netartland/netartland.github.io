@@ -219,14 +219,8 @@ svg.addEventListener('wheel', (ev) => {
 
 const isSeed = (n) => !n.parent || n.joined_via === 'open-call';
 
-function avatarHtml(a) {
-  const cls = `avatar${isSeed(a) ? ' seed' : ''}`;
-  return a.avatar
-    ? `<img class="${cls}" src="${esc(a.avatar)}" alt="" loading="lazy">`
-    : `<span class="${cls}" aria-hidden="true">${esc(initial(a))}</span>`;
-}
 
-// map.html#username (from an artist's badge): highlight that artist and centre the map on them.
+// artist.html#username: highlight that artist and centre the map on them.
 let focusId = '';
 function focus(id) {
   focusId = byId.has(id) ? id : '';
@@ -237,29 +231,6 @@ function centreOnFocus() {
   if (!n) return;
   const vb = svg.viewBox.baseVal;
   vb.x = n.x - vb.width / 2; vb.y = n.y - vb.height / 2;
-}
-
-// Everyone: a list of names to search, each opening that artist's profile.
-function listEveryone() {
-  const list = document.getElementById('everyone');
-  if (!list) return; // the profile page has the map but no list
-  const search = document.getElementById('search');
-  const count = document.getElementById('search-count');
-  list.innerHTML = nodes
-    .map((n) => `<li data-find="${esc(`${n.name} ${n.github} ${n.bio}`.toLowerCase())}"><a href="artist.html#${esc(n.id)}">${avatarHtml(n)}<span>${esc(n.name)}</span></a></li>`)
-    .join('');
-  const filter = () => {
-    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const li of list.children) {
-      const hit = words.every((w) => li.dataset.find.includes(w));
-      li.hidden = !hit;
-      if (hit) shown++;
-    }
-    count.textContent = words.length ? `${shown} of ${nodes.length}` : `${nodes.length} ${nodes.length === 1 ? 'artist' : 'artists'}`;
-  };
-  search.addEventListener('input', filter);
-  filter();
 }
 
 window.addEventListener('hashchange', () => { focus(location.hash.slice(1)); centreOnFocus(); });
@@ -274,6 +245,5 @@ fetch('data.json')
     edges = nodes.filter((n) => n.parent && byId.has(n.parent)).map((n) => ({ a: byId.get(n.parent), b: n }));
     build();
     layout();
-    listEveryone();
     if (location.hash.length > 1) { focus(location.hash.slice(1)); centreOnFocus(); }
   });
