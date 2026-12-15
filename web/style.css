@@ -70,14 +70,11 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 .people a { display: flex; align-items: center; gap: .6rem; text-decoration: none; padding: .2rem 0; }
 .people a span { text-decoration: underline; }
 
-/* The artist panel. */
-#panel { position: fixed; top: 4.2rem; right: 1rem; bottom: 1rem; width: min(380px, calc(100% - 2rem)); overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / .1); z-index: 2; }
-#close { position: absolute; top: .5rem; right: .8rem; background: none; border: 0; color: #888; font: inherit; font-size: 1.5rem; cursor: pointer; }
+/* An artist's profile. */
 .who { display: flex; align-items: center; gap: 1rem; margin: 0 0 .8rem; }
-.who h2 { margin: 0; font-size: 1.1rem; }
+.page .who h2 { margin: 0; font-size: 1.1rem; }
 .who .handle { font-size: .85rem; }
-#artist img.thumb { width: 100%; max-height: 200px; object-fit: cover; margin: .2rem 0 .6rem; border: 1px solid #eee; }
-#artist h3 { font-size: .9rem; margin: 1rem 0 .3rem; }
+#profile img.thumb { width: 100%; max-height: 200px; object-fit: cover; margin: .2rem 0 .6rem; border: 1px solid #eee; }
 .bio { color: #444; margin: 0 0 .6rem; }
 .lineage { font-size: .85rem; color: #777; margin: 0 0 .6rem; }
 .works { padding-left: 1.1rem; margin: 0; }
@@ -90,10 +87,6 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 /* Open call. */
 .applications { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; }
 .applications > li { border: 1px solid #e2e2e2; background: #fafafa; padding: 1rem 1.2rem; }
-
-@media (max-width: 480px) {
-  #panel { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 75vh; border-width: 1px 0 0; }
-}
 
 /* Forms (apply). */
 .form { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
@@ -122,3 +115,10 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 .map-button, .map-button:visited { color: #111; }
 .map-button:hover { border-color: #666; }
 .map-button svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+
+/* Everyone: search box. */
+.search { display: flex; align-items: baseline; gap: .8rem; margin: 0 0 .8rem; }
+.search input { flex: 1; min-width: 0; font: inherit; font-size: .9rem; padding: .45rem .6rem; border: 1px solid #ccc; background: #fff; color: inherit; border-radius: 0; }
+.search input:focus { outline: none; border-color: #111; }
+.search .small { margin: 0; white-space: nowrap; }
+.people li[hidden] { display: none; }

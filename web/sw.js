@@ -5,7 +5,7 @@
 const CACHE = 'netartland-__BUILD__';
 const SHELL = [
   './', 'index.html', 'home.js',
-  'map.html', 'web.html', 'random/', 'app.js', 'style.css', 'open-call.html', 'apply.html', 'update.html', 'manifest.webmanifest',
+  'map.html', 'web.html', 'random/', 'badge.js', 'app.js', 'artist.html', 'artist.js', 'style.css', 'open-call.html', 'apply.html', 'update.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
 ];
 

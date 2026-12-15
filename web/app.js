@@ -3,8 +3,6 @@
 
 const SVG = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('map');
-const panel = document.getElementById('panel');
-const artistBox = document.getElementById('artist');
 let byId = new Map();
 let nodes = [];
 let edges = [];
@@ -51,6 +49,7 @@ function layout() {
   nodes.forEach((n) => { n.vx = 0; n.vy = 0; });
 
   let alpha = 1;
+  let settled = false;
   const tick = () => {
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
@@ -83,6 +82,7 @@ function layout() {
     draw();
     alpha *= 0.985;
     if (alpha > 0.02) requestAnimationFrame(tick);
+    else if (!settled) { settled = true; centreOnFocus(); }
   };
   wake = () => { if (alpha <= 0.02) { alpha = 0.3; requestAnimationFrame(tick); } else alpha = Math.max(alpha, 0.3); };
   tick();
@@ -156,11 +156,12 @@ let dragging = null; // the artist being dragged, if any
 let pinch = null;    // { d, x, y } while two fingers are down
 const mid = () => { const [a, b] = [...pointers.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
 
+let dragStart = null;
 function startDrag(ev, n) {
   if (pointers.size > 1) return;
   dragged = false;
   dragging = n;
-  n.fixed = true;
+  dragStart = { x: ev.clientX, y: ev.clientY };
 }
 svg.addEventListener('pointerdown', (ev) => {
   pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
@@ -183,7 +184,10 @@ window.addEventListener('pointermove', (ev) => {
     if (m.d > 0 && pinch.d > 0) zoomAt(m.x, m.y, pinch.d / m.d);
     pinch = m;
   } else if (dragging) {
+    // A tap can wobble a little: only start moving the artist once the finger has really moved.
+    if (!dragged && Math.hypot(now.x - dragStart.x, now.y - dragStart.y) < 6) return;
     const p = toGraph(ev);
+    dragging.fixed = true;
     dragging.x = p.x; dragging.y = p.y; dragged = true; draw(); wake();
   } else if (pointers.size === 1) {
     const k = vb.width / svg.clientWidth;
@@ -206,81 +210,53 @@ svg.addEventListener('wheel', (ev) => {
   zoomAt(ev.clientX, ev.clientY, k);
 }, { passive: false });
 
-// ---------- the artist panel ----------
+// ---------- who's who ----------
 
 const isSeed = (n) => !n.parent || n.joined_via === 'open-call';
 
-function lineage(a) {
-  const chain = [];
-  let p = a;
-  while (!isSeed(p) && byId.has(p.parent) && chain.length < 50) {
-    const parent = byId.get(p.parent);
-    chain.push(`referred by <a href="${esc(artOf(parent))}">${esc(parent.name)}</a>`);
-    p = parent;
-  }
-  let root = 'a founding seed';
-  if (p.joined_via === 'open-call') {
-    const w = byId.get(p.parent);
-    root = `a seed welcomed from the open call${w ? ` by <a href="${esc(artOf(w))}">${esc(w.name)}</a>` : ''}`;
-  }
-  if (!chain.length) return `${root[0].toUpperCase()}${root.slice(1)}${p.joined_via === 'open-call' ? '' : ' of netart.land'}`;
-  return `${chain.join(', ')}, ${root}`;
-}
-
-function avatarHtml(a, big = false) {
-  const cls = `avatar${big ? ' big' : ''}${isSeed(a) ? ' seed' : ''}`;
+function avatarHtml(a) {
+  const cls = `avatar${isSeed(a) ? ' seed' : ''}`;
   return a.avatar
     ? `<img class="${cls}" src="${esc(a.avatar)}" alt="" loading="lazy">`
     : `<span class="${cls}" aria-hidden="true">${esc(initial(a))}</span>`;
 }
 
-function open(id) {
-  const a = byId.get(id);
-  if (!a) return;
-  if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
-  nodes.forEach((n) => n.g.classList.toggle('active', n.id === id));
-
-  const parent = a.parent && byId.get(a.parent);
-  const works = a.works.map((w) => `
-    <li>
-      <a href="${esc(w.dead && w.archive ? w.archive : w.url)}">${esc(w.title)}</a>
-      ${w.year ? `<span class="year">${w.year}</span>` : ''}
-      ${w.dead ? '<span class="dead">offline · archived copy</span>' : ''}
-    </li>`).join('');
-
-  artistBox.innerHTML = `
-    <div class="who">
-      ${avatarHtml(a, true)}
-      <div>
-        <h2>${esc(a.name)}</h2>
-        <a class="handle" href="https://github.com/${esc(a.github)}" target="_blank" rel="noopener">@${esc(a.github)}</a>
-      </div>
-    </div>
-    ${a.thumbnail ? `<img class="thumb" src="${esc(a.thumbnail)}" alt="">` : ''}
-    ${a.bio ? `<p class="bio">${esc(a.bio)}</p>` : ''}
-    <p class="lineage">${lineage(a)}</p>
-    <h3>works</h3>
-    <ul class="works">${works}</ul>
-    ${a.support ? `<p><a href="${esc(a.support)}" target="_blank" rel="noopener">support ${esc(a.name)} ♥</a></p>` : ''}
-    <div class="ring">
-      <a href="${parent ? esc(artOf(parent)) : '#'}" aria-disabled="${!parent}">← ${parent ? esc(parent.name) : 'seed'}</a>
-      <a href="#" data-random>random</a>
-      <a href="#" data-next aria-disabled="${!a.children.length}">next →</a>
-    </div>
-    <p class="lineage"><a href="update.html">Is this you? Add work or update your entry</a></p>
-    ${a.children.length ? `<h3>brought in</h3><div class="kids">${a.children.map((c) => `<a href="${esc(artOf(byId.get(c)))}" title="${esc(byId.get(c).name)}">${avatarHtml(byId.get(c))}</a>`).join('')}</div>` : ''}`;
-
-  artistBox.querySelector('[data-random]').href = 'random/';
-  artistBox.querySelector('[data-next]').onclick = (e) => { e.preventDefault(); if (a.children.length) goTo(byId.get(pick(a.children))); };
-  panel.hidden = false;
+// map.html#username (from an artist's badge): highlight that artist and centre the map on them.
+let focusId = '';
+function focus(id) {
+  focusId = byId.has(id) ? id : '';
+  nodes.forEach((n) => n.g.classList.toggle('active', n.id === focusId));
+}
+function centreOnFocus() {
+  const n = byId.get(focusId);
+  if (!n) return;
+  const vb = svg.viewBox.baseVal;
+  vb.x = n.x - vb.width / 2; vb.y = n.y - vb.height / 2;
 }
 
-document.getElementById('close').onclick = () => {
-  panel.hidden = true;
-  nodes.forEach((n) => n.g.classList.remove('active'));
-  history.replaceState(null, '', location.pathname);
-};
-window.addEventListener('hashchange', () => open(location.hash.slice(1)));
+// Everyone: a list of names to search, each opening that artist's profile.
+function listEveryone() {
+  const list = document.getElementById('everyone');
+  const search = document.getElementById('search');
+  const count = document.getElementById('search-count');
+  list.innerHTML = nodes
+    .map((n) => `<li data-find="${esc(`${n.name} ${n.github} ${n.bio}`.toLowerCase())}"><a href="artist.html#${esc(n.id)}">${avatarHtml(n)}<span>${esc(n.name)}</span></a></li>`)
+    .join('');
+  const filter = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of list.children) {
+      const hit = words.every((w) => li.dataset.find.includes(w));
+      li.hidden = !hit;
+      if (hit) shown++;
+    }
+    count.textContent = words.length ? `${shown} of ${nodes.length}` : `${nodes.length} ${nodes.length === 1 ? 'artist' : 'artists'}`;
+  };
+  search.addEventListener('input', filter);
+  filter();
+}
+
+window.addEventListener('hashchange', () => { focus(location.hash.slice(1)); centreOnFocus(); });
 
 // ---------- start ----------
 
@@ -292,8 +268,6 @@ fetch('data.json')
     edges = nodes.filter((n) => n.parent && byId.has(n.parent)).map((n) => ({ a: byId.get(n.parent), b: n }));
     build();
     layout();
-    document.getElementById('everyone').innerHTML = nodes
-      .map((n) => `<li><a href="${esc(artOf(n))}">${avatarHtml(n)}<span>${esc(n.name)}</span></a></li>`)
-      .join('');
-    if (location.hash.length > 1) open(location.hash.slice(1));
+    listEveryone();
+    if (location.hash.length > 1) focus(location.hash.slice(1));
   });
