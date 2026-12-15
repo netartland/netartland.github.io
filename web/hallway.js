@@ -49,6 +49,17 @@ installButton.addEventListener('click', async () => {
 });
 addEventListener('appinstalled', () => { installButton.hidden = true; });
 
+// List this device's install steps first.
+const ua = navigator.userAgent;
+const device = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+  ? 'ios'
+  : /Android/.test(ua)
+    ? 'android'
+    : /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)
+      ? 'mac-safari'
+      : 'desktop';
+document.querySelector(`.install-steps [data-device="${device}"]`)?.classList.add('yours');
+
 // ---------- where each door leads ----------
 
 function destination(artist) {
