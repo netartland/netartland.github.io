@@ -20,8 +20,10 @@ function entryFromIssue(issue, kind) {
   if (kind === 'join') {
     entry.referred_by = (f['Who referred you?'] || '').replace(/^@/, '').trim();
     entry.joined_via = 'referral';
+    entry.joined = new Date().toISOString().slice(0, 10);
   } else {
     entry.joined_via = 'open-call';
+    entry.joined = new Date().toISOString().slice(0, 10);
   }
   if (f['About you']) entry.bio = f['About you'].replace(/\s+/g, ' ');
   entry.works = parseWorks(f['Your works']);
@@ -88,7 +90,7 @@ async function onOpenCall(issue, entries, newComment) {
       return comment(issue.number, `@${newComment.user.login}, you have no invites left right now, so this adoption didn't go through.`);
     }
     const final = { ...entry, welcomed_by: entries.get(adopter).github };
-    const order = ['name', 'github', 'joined_via', 'welcomed_by', 'bio', 'works', 'support'];
+    const order = ['name', 'github', 'joined_via', 'welcomed_by', 'joined', 'bio', 'works', 'support'];
     const sorted = Object.fromEntries(order.filter((k) => final[k] !== undefined).map((k) => [k, final[k]]));
     await writeFile(`sites/${u}.json`, toFile(sorted), `Welcome ${entry.name}, a new seed welcomed by ${final.welcomed_by} (#${issue.number})`);
     await comment(issue.number, `🌱 Welcome to netartland, @${entry.github}! @${final.welcomed_by} adopted you from the open call, and you start a new branch of the web as a seed. Your entry is live in a minute or two.`);

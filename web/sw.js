@@ -4,7 +4,7 @@
 
 const CACHE = 'netartland-__BUILD__';
 const SHELL = [
-  './', 'index.html', 'hallway.js', 'hallway.css', 'vendor/three/three.module.js', 'vendor/three/three.core.js',
+  './', 'index.html', 'home.js', 'home.css',
   'web.html', 'app.js', 'style.css', 'open-call.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
 ];

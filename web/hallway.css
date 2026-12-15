@@ -66,3 +66,16 @@ body.no-webgl #hallway, body.no-webgl #hint { display: none; }
 .install-steps .yours { order: -1; }
 .install-steps .yours dt::after { content: " (this device)"; font-weight: 400; color: #888; }
 @media (display-mode: standalone) { #install-section { display: none; } }
+
+#recent {
+  position: fixed; top: max(1rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left));
+  max-width: min(22rem, calc(100% - 5rem)); margin: 0; padding: .6rem .8rem;
+  background: rgb(255 255 255 / .82); border: 1px solid #e4e4e4; backdrop-filter: blur(4px);
+  font-size: .78rem; line-height: 1.45; color: #555; z-index: 1;
+}
+#recent .count { margin: 0 0 .3rem; color: #222; letter-spacing: .02em; }
+#recent ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .15rem; }
+#recent a { color: #222; text-decoration: none; border-bottom: 1px solid #ccc; }
+#recent a:hover { border-color: #222; }
+#recent .when { color: #999; }
+@media (max-width: 600px) { #recent li:nth-child(n+2) { display: none; } }

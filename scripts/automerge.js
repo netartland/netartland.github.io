@@ -86,7 +86,7 @@ async function judge(pr, entries) {
   } else {
     // Editing your own entry or folder.
     if (entryFile) {
-      for (const key of ['joined_via', 'referred_by', 'welcomed_by']) {
+      for (const key of ['joined_via', 'referred_by', 'welcomed_by', 'joined']) {
         if (lower(entry[key]) !== lower(current[key])) problems.push(`"${key}" records how you joined and can't be changed.`);
       }
     }

@@ -4,7 +4,20 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { ROOT, loadEntries, checkAll, parentOf, lower } = require('./lib');
+
+// When an artist joined: the "joined" date in their entry, or else the date git first saw their file.
+function joinedDate(entry) {
+  if (entry.joined) return entry.joined;
+  try {
+    const out = execFileSync('git', ['log', '--diff-filter=A', '--format=%cs', '--', `sites/${entry._file}`], { cwd: ROOT, encoding: 'utf8' });
+    const dates = out.trim().split('\n').filter(Boolean);
+    return dates.length ? dates[dates.length - 1] : null;
+  } catch {
+    return null;
+  }
+}
 
 const OUT = path.join(ROOT, '_site');
 
@@ -35,6 +48,7 @@ const artists = [...entries.entries()]
     name: e.name,
     github: e.github,
     joined_via: e.joined_via,
+    joined: joinedDate(e),
     parent: parentOf(e),
     bio: e.bio || '',
     thumbnail: e.thumbnail ? `thumbs/${e.thumbnail}` : '',

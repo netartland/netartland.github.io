@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0 # full history, to find when each artist joined
       - run: node scripts/build.js
       - uses: actions/upload-pages-artifact@v3
         with:
