@@ -1,10 +1,13 @@
 // netart.land badge: hold it for a moment, then drag it anywhere on the screen.
 // The spot is remembered, so it stays out of the way on the next page too.
+// Tapping the info icon opens a small frosted pop-up with the artist's other works;
+// their name in it opens their whole profile, with the map.
 // Artists add this with <script src="https://netart.land/badge.js" defer></script>
 // next to the badge. Without it, the badge still works; it just stays in its corner.
 (() => {
   const nav = document.querySelector('nav[aria-label="netart.land"]');
   if (!nav) return;
+  const BASE = (() => { try { return new URL('.', document.currentScript.src).href; } catch { return 'https://netart.land/'; } })();
   const KEY = 'netartland-badge-spot';
   const HOLD_MS = 350;
 
@@ -86,4 +89,92 @@
       if (saved) place(saved.x, saved.y);
     } catch { /* leave it */ }
   });
+
+  // ---------- the pop-up: this artist's other works ----------
+
+  const info = nav.querySelector('a[href*="artist.html#"]');
+  let data = null;
+  const load = () => (data ||= fetch(new URL('data.json', BASE)).then((r) => r.json()));
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // The same page, whatever the ending: ignore #…, ?…, index.html and a closing slash.
+  const same = (a, b) => {
+    const n = (u) => { const x = new URL(u, location.href); return `${x.host}${x.pathname.replace(/index\.html?$/, '').replace(/\/$/, '')}`; };
+    try { return n(a) === n(b); } catch { return false; }
+  };
+
+  let host = null;
+  const close = () => {
+    if (!host) return;
+    host.remove(); host = null;
+    removeEventListener('pointerdown', outside, true);
+    removeEventListener('keydown', onKey);
+  };
+  const outside = (e) => { if (host && !e.composedPath().includes(host) && !e.composedPath().includes(info)) close(); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+
+  const open = async () => {
+    const id = decodeURIComponent(info.hash.slice(1)).toLowerCase();
+    host = document.createElement('div');
+    host.style.cssText = 'position:fixed;z-index:2147483647;inset:auto;margin:0;padding:0;border:0';
+    const root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>
+      :host { all: initial; }
+      .pop { position: fixed; width: min(20rem, calc(100vw - 1.2rem)); max-height: min(60vh, 26rem); overflow: auto; overscroll-behavior: contain;
+        box-sizing: border-box; padding: .9rem 1rem .8rem; color: #1a1a1a; text-align: left;
+        font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: rgb(255 255 255 / .55); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+        border: 1px solid rgb(255 255 255 / .7); outline: 1px solid rgb(0 0 0 / .08); box-shadow: 0 20px 60px rgb(0 0 0 / .15); }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pop { background: rgb(255 255 255 / .94); } }
+      .who { display: flex; align-items: center; gap: .6rem; margin: 0 1.8rem .6rem 0; font-weight: 600; width: fit-content; }
+      .who img, .who span.i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ddd; object-fit: cover; background: #f3f3f3; display: inline-grid; place-items: center; font-size: 12px; flex: none; }
+      .x { position: absolute; top: .45rem; right: .45rem; width: 2rem; height: 2rem; border: 0; background: none; color: #111; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+      ul { list-style: none; margin: 0; padding: 0; }
+      li { margin: 0 0 .25rem; }
+      a { color: #0000ee; text-decoration: underline; }
+      .year, .none { color: #777; }
+    </style><div class="pop" role="dialog" aria-label="other works"><button class="x" aria-label="close">×</button><p class="none">…</p></div>`;
+    document.body.append(host);
+    const pop = root.querySelector('.pop');
+    root.querySelector('.x').addEventListener('click', close);
+    addEventListener('pointerdown', outside, true);
+    addEventListener('keydown', onKey);
+
+    // Next to the badge: above it when it's in the bottom half of the screen, below it otherwise.
+    const spot = () => {
+      const r = nav.getBoundingClientRect();
+      const w = pop.offsetWidth;
+      pop.style.left = `${Math.min(Math.max(r.right - w, 6), innerWidth - w - 6)}px`;
+      if (r.top > innerHeight / 2) { pop.style.bottom = `${innerHeight - r.top + 8}px`; pop.style.top = 'auto'; }
+      else { pop.style.top = `${r.bottom + 8}px`; pop.style.bottom = 'auto'; }
+    };
+    spot();
+
+    const profile = new URL(`artist.html#${encodeURIComponent(id)}`, BASE).href;
+    try {
+      const { artists } = await load();
+      const a = artists.find((x) => x.id === id);
+      if (!host || !pop.isConnected) return;
+      if (!a) { location.href = profile; return; }
+      const others = a.works.filter((w) => !same(w.url, location.href) && !(w.archive && same(w.archive, location.href)));
+      const pic = a.avatar ? `<img src="${esc(new URL(a.avatar, BASE).href)}" alt="">` : `<span class="i">${esc((a.name || '?').charAt(0).toUpperCase())}</span>`;
+      pop.innerHTML = `<button class="x" aria-label="close">×</button>
+        <a class="who" href="${esc(profile)}" title="${esc(a.name)}'s profile and the map">${pic}<span>${esc(a.name)}</span></a>
+        ${others.length
+          ? `<ul>${others.map((w) => `<li><a href="${esc(new URL(w.dead && w.archive ? w.archive : w.url, BASE).href)}">${esc(w.title)}</a>${w.year ? ` <span class="year">${w.year}</span>` : ''}</li>`).join('')}</ul>`
+          : '<p class="none">No other works yet.</p>'}`;
+      pop.querySelector('.x').addEventListener('click', close);
+      spot();
+    } catch {
+      location.href = profile; // couldn't load the list: go to the profile instead
+    }
+  };
+
+  if (info) {
+    info.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; // a drag, or opening in a new tab
+      e.preventDefault();
+      if (host) close(); else open();
+    });
+    addEventListener('resize', close);
+  }
 })();

@@ -60,7 +60,7 @@ Paste this just before `</body>` on your own pages and replace `YOUR-USERNAME`:
 
 It's two small, faded icons in the bottom-right corner, so they stay out of the way of your work:
 
-- **info** opens your profile: your bio, all your works, who brought you in, your support link, and the map centred on you
+- **info** opens a small frosted pop-up with your other works, so visitors can keep moving through your art. Your name in it opens your whole profile (bio, who brought you in, support link, and the map centred on you). Without the `badge.js` line it goes straight to your profile.
 - **random** goes to a random artwork by anyone in netart.land
 
 Visitors can **hold the badge for a moment, then drag it** anywhere on the screen if it's covering something. The spot is remembered on the next pages they visit. That part comes from the `badge.js` line; without it the badge still works, it just stays in the corner. You can also change its starting position or opacity in the `style`.

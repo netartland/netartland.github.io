@@ -78,8 +78,7 @@ function show() {
     <h2>Works</h2>
     <ul class="works">${works}</ul>
     ${a.support ? `<p><a href="${esc(a.support)}" target="_blank" rel="noopener">support ${esc(a.name)} ♥</a></p>` : ''}
-    ${kids.length ? `<h2>Brought in</h2><ul class="people">${kids.map((k) => `<li><a href="${profile(k)}">${avatar(k)}<span>${esc(k.name)}</span></a></li>`).join('')}</ul>` : ''}
-    <p class="small"><a href="update.html">Is this you? Add work or update your entry</a></p>`;
+    ${kids.length ? `<h2>Brought in</h2><ul class="people">${kids.map((k) => `<li><a href="${profile(k)}">${avatar(k)}<span>${esc(k.name)}</span></a></li>`).join('')}</ul>` : ''}`;
   sheet.scrollTop = 0;
   setOpen(true);
 }
