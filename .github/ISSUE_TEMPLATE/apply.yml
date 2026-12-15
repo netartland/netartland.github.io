@@ -1,0 +1,39 @@
+name: Apply to netartland
+description: No referral? Apply to the open call, and an artist in netartland can bring you in.
+title: "Apply: "
+labels: [open-call]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your application is listed on the open call page for 30 days.
+        Any artist in netartland can bring you in by commenting `/adopt`, and you start a new branch of the web.
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      description: How your name appears on the site.
+    validations:
+      required: true
+  - type: input
+    id: bio
+    attributes:
+      label: About you
+      description: One line about what you make, up to 280 characters.
+    validations:
+      required: true
+  - type: textarea
+    id: works
+    attributes:
+      label: Your works
+      description: "One work per line, written as: title | link | year (year is optional)."
+      placeholder: |
+        dial-up dreams | https://example.net/dialup | 2024
+        cursor garden | https://cursorgarden.neocities.org
+    validations:
+      required: true
+  - type: input
+    id: support
+    attributes:
+      label: Support link
+      description: Optional. Ko-fi, Patreon, a shop or a commissions page.

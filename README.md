@@ -33,13 +33,13 @@ There's no ad network, no database and no server, and nobody acts as gatekeeper.
 ```
 a listed artist refers a new artist
         ↓
-a pull request adds sites/<new-artist>.json   (by git, or by the issue form)
+the new artist opens a "Join" issue, or a pull request adding sites/<new-artist>.json
         ↓
 an Action checks the entry, the referral and the invite count
         ↓
-the referrer approves the PR on GitHub
+the referrer comments /approve on the issue, or approves the pull request
         ↓
-an Action merges it automatically
+an Action adds the entry to main
         ↓
 GitHub Pages rebuilds the site, and the new artist appears in the web
 ```
@@ -57,14 +57,14 @@ The usual way in is a referral from someone already in netartland. There are two
 1. Fork this repo.
 2. Copy `sites/_template.json` to `sites/<your-github-username>.json` and fill it in.
 3. Open a pull request.
-4. Ask your referrer to approve it. Once the checks pass, it merges by itself.
+4. Ask your referrer to approve it (**Files changed → Review changes → Approve**). Once they do and the checks pass, it merges by itself within about 15 minutes.
 
 ### Without git: the issue form
 
 1. Open **Issues → New issue → "Join netartland"**.
 2. Fill in the form, including your referrer.
-3. An Action turns your issue into a pull request for you.
-4. Your referrer approves the PR, and it merges by itself.
+3. An Action checks your entry and asks your referrer to approve. If something's missing, edit the issue and it checks again.
+4. Your referrer comments `/approve` on the issue, and you're in. The site updates a minute or two later.
 
 You need a free GitHub account either way. That's how referrals are verified.
 
@@ -147,7 +147,7 @@ They're served at `https://netartland.github.io/artists/artistb/tiny-rooms/`. Ad
 
 **Rules for hosted work:**
 
-- **You can edit only your own folder.** An Action checks that a PR from `artistb` changes only `artists/artistb/` (and `sites/artistb.json`), then merges it. Changes anywhere else need a maintainer.
+- **You can edit only your own folder.** An Action checks that a PR from `artistb` changes only `artists/artistb/` (and `sites/artistb.json`), then merges it. Changes anywhere else are reviewed by an org owner.
 - **There's a size limit of 50 MB per artist**, enforced by the Action. GitHub blocks single files over 100 MB, and the whole site should stay under about 1 GB, so host large video somewhere else.
 - **The address is shared.** All hosted pages run under one domain. There are no logins or user data, but scripts that interfere with the main site or other artists' pages count as abuse and fall under the removal rules.
 
@@ -161,7 +161,7 @@ They're served at `https://netartland.github.io/artists/artistb/tiny-rooms/`. Ad
   - **previous** goes to whoever referred this artist
   - **next** picks one of the artists they referred
   - **random** jumps anywhere in the web
-- **Badges.** Artists can embed a small badge on their own site that links to their referrer and the artists they referred, so the web also exists across the artists' actual sites.
+- **Webring links.** Artists can add previous, next and random links to their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so the web also exists across the artists' actual sites.
 
 ---
 
@@ -186,15 +186,14 @@ netartland is designed to keep running even if nobody is actively looking after 
 
 | Job | Automation |
 |---|---|
-| Check new entries | Validation Action on every PR checks JSON, URLs, thumbnail size, referral and invite count |
-| Accept entries | The referrer approves, then an Action merges |
-| Artist edits | Edits that touch only the artist's own file or folder merge automatically |
-| Issue form → PR | An Action turns "Join netartland" issues into pull requests |
-| Open call | An Action handles `/adopt` comments, checks the adopter's invites, merges adopted applicants as new seeds and closes applications left unadopted after 30 days |
-| Publish | GitHub Pages deploys on every merge |
-| Dead links | Weekly link check labels dead works and links their archived copies |
-| Preservation | Every new work is saved to the Wayback Machine |
-| Stale PRs | PRs with no referrer approval after 30 days are closed |
+| Check entries | `validate` runs on every pull request and checks entries, links between artists, invites, thumbnail and folder sizes |
+| Join by issue | `issues` checks the "Join" form, waits for the referrer's `/approve`, then adds the entry to main |
+| Join or edit by pull request | `automerge` (every 15 minutes) merges pull requests that follow the rules: a referral the referrer approved, or an artist changing only their own entry or folder |
+| Open call | `issues` handles `/adopt`, checks the adopter's invites and adds the applicant as a new seed |
+| Publish | `deploy` builds the site and publishes it to GitHub Pages after every change |
+| Dead links | `linkcheck` (weekly) marks works that have been offline for 30 days and links their archived copies |
+| Preservation | `linkcheck` also saves each new work to the Wayback Machine |
+| Waiting too long | `housekeeping` (daily) closes referrals not approved in 30 days, open-call applications not adopted in 30 days, and artist pull requests with no activity for 30 days |
 | Rule changes | Thresholds are read from `config.json`, which changes only through the governance process |
 
 ### No single point of failure
@@ -242,26 +241,31 @@ GitHub redirects `netartland.github.io` to the custom domain, so old links keep 
   ISSUE_TEMPLATE/join.yml     the "Join netartland" issue form (with a referral)
   ISSUE_TEMPLATE/apply.yml    the "Apply to netartland" open-call form (no referral)
   workflows/
-    validate.yml              checks every PR: schema, URLs, sizes, referral, invites, folder ownership
-    automerge.yml             merges PRs once the referrer approves, or own-file edits
-    issue-to-pr.yml           turns join issues into pull requests
-    open-call.yml             handles /adopt, merges adopted applicants as new seeds, closes the rest
+    validate.yml              checks every pull request
+    automerge.yml             merges pull requests that follow the rules
+    issues.yml                handles the issue forms, /approve and /adopt
     deploy.yml                builds and deploys to GitHub Pages
-    linkcheck.yml             weekly dead-link check
-    archive.yml               saves new works to the Wayback Machine
-    stale.yml                 closes PRs that never got approved
+    linkcheck.yml             weekly link check and Wayback Machine archiving
+    housekeeping.yml          daily: closes what waited too long
 sites/
   _template.json              copy this to join
   <username>.json             one file per artist
   thumbs/                     thumbnails
 artists/
   <username>/                 optional hosted work, one folder per artist
+data/
+  links.json                  link check results, written by linkcheck
 scripts/
-  build.js                    reads sites/ and builds the graph data and pages
+  lib.js                      the rules: checking entries, counting invites
+  validate.js, automerge.js, issues.js, housekeeping.js, linkcheck.js
+  build.js                    builds the site into _site/
+web/
+  index.html, app.js          the graph and artist pages
+  open-call.html              open applications
+  ring.html                   webring links for artists' own sites
 config.json                   invite limits, size limits, time windows
 GOVERNANCE.md                 seeds, rules, removals, how rules change
-CONTRIBUTING.md               how to join and how to refer someone
-index.html                    the graph
+CONTRIBUTING.md               how to join, refer, adopt and add the webring badge
 ```
 
 ---
@@ -271,13 +275,15 @@ index.html                    the graph
 For the people starting netartland:
 
 1. Create a GitHub organization named **`netartland`** and add 3 to 5 artists as owners.
-2. Create a repo in it named exactly **`netartland.github.io`**.
-3. Push this project to it.
-4. In **Settings → Pages**, set the source to **GitHub Actions**.
-5. In **Settings → Branches**, protect `main`. Require the `validate` check, and allow merges only through the automerge Action or org owners.
-6. Add the seed artists' entries (with no `referred_by`) and list them in `GOVERNANCE.md`.
-7. Share the issue form link with the seeds so they can start referring.
+2. Create a repo in it named exactly **`netartland.github.io`**, with `main` as the default branch.
+3. In **Settings → Pages**, set the source to **GitHub Actions**.
+4. In **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**, so the Actions can add entries and merge pull requests.
+5. In **Settings → Branches**, protect `main` against force pushes and deletion. Don't require reviews or status checks there: the Actions write to `main` directly, and they enforce the rules themselves.
+6. Add the seed artists' entries (`"joined_via": "seed"`, no `referred_by`) and list them in `GOVERNANCE.md`.
+7. Share the "Join" form link with the seeds so they can start referring.
 8. Share the open-call form link publicly so anyone can apply.
+
+To try it locally, run `node scripts/validate.js` and `node scripts/build.js`, then serve `_site/` with any local web server. There's nothing to install.
 
 ---
 
@@ -290,7 +296,7 @@ Full rules are in [`GOVERNANCE.md`](GOVERNANCE.md). In short:
 - **Seeds** are public. The founding seeds are listed in `GOVERNANCE.md`, and new seeds arrive through the open call.
 - **No voting.** Every decision about who joins is made by one artist choosing another, through a referral or an adoption.
 - **Removal.** Spam or abuse is taken down by any 2 org owners, with a public note on the PR explaining why.
-- **Inactive owners.** An Action flags owners inactive for a year, and the remaining owners invite a listed artist to replace them.
+- **Inactive owners.** Owners who haven't been active for a year step down, and the remaining owners invite a listed artist to replace them.
 - **Changing the rules.** Changes to `config.json` or `GOVERNANCE.md` are proposed as a pull request, stay open for 7 days so anyone can comment, and then need approval from 2 org owners.
 
 ---

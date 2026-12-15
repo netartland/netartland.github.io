@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>netartland ring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    Webring links for artists' own sites:
+      ring.html?from=<username>&go=prev     → the artist who brought them in
+      ring.html?from=<username>&go=next     → one of the artists they brought in
+      ring.html?from=<username>&go=random   → anyone in netartland
+    The visitor lands on that artist's first work that's still online.
+  -->
+  <main class="page"><p id="msg">finding the next site…</p></main>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const from = (q.get('from') || '').toLowerCase();
+    const go = q.get('go') || 'random';
+    const pick = (l) => l[Math.floor(Math.random() * l.length)];
+    fetch('data.json').then((r) => r.json()).then(({ artists }) => {
+      const byId = new Map(artists.map((a) => [a.id, a]));
+      const me = byId.get(from);
+      let target;
+      if (me && go === 'prev' && me.parent) target = byId.get(me.parent);
+      else if (me && go === 'next' && me.children.length) target = byId.get(pick(me.children));
+      else target = pick(artists.filter((a) => a.id !== from));
+      if (!target) { location.replace('./'); return; }
+      const work = target.works.find((w) => !w.dead) || target.works[0];
+      const url = work.dead && work.archive ? work.archive : work.url;
+      location.replace(/^https?:/.test(url) ? url : `./${url}`);
+    }).catch(() => location.replace('./'));
+  </script>
+</body>
+</html>

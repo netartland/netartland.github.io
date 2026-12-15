@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>open call · netartland</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="./">netartland</a></h1>
+    <p class="tagline">open call</p>
+    <nav><a href="./">the web</a></nav>
+  </header>
+  <main class="page">
+    <p>These artists applied to join without a referral. If you're in netartland and you'd like to bring one of them in, open their application and comment <code>/adopt</code>. They'll start a new branch of the web as a seed, and it uses one of your invites.</p>
+    <p>Not in netartland yet? <a href="https://github.com/netartland/netartland.github.io/issues/new?template=apply.yml">Apply to the open call</a>.</p>
+    <ul class="applications" id="applications"><li>loading applications…</li></ul>
+  </main>
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const field = (body, label) => {
+      const m = String(body || '').match(new RegExp(`### ${label}\\s*\\n+([\\s\\S]*?)(?=\\n### |$)`));
+      const v = m ? m[1].trim() : '';
+      return v === '_No response_' ? '' : v;
+    };
+    const list = document.getElementById('applications');
+    fetch('https://api.github.com/repos/netartland/netartland.github.io/issues?labels=open-call&state=open&per_page=100')
+      .then((r) => r.json())
+      .then((issues) => {
+        if (!Array.isArray(issues)) throw new Error();
+        if (!issues.length) { list.innerHTML = '<li>No open applications right now.</li>'; return; }
+        list.innerHTML = issues.map((i) => {
+          const works = field(i.body, 'Your works').split('\n').filter(Boolean).map((line) => {
+            const [title, url] = line.split('|').map((s) => s.trim());
+            const href = url || title;
+            return /^https?:\/\//.test(href) ? `<li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(title)}</a></li>` : `<li>${esc(title)}</li>`;
+          }).join('');
+          const days = Math.max(0, 30 - Math.floor((Date.now() - Date.parse(i.created_at)) / 86400000));
+          return `<li>
+            <strong>${esc(field(i.body, 'Your name') || i.user.login)}</strong> · @${esc(i.user.login)}
+            <p class="bio">${esc(field(i.body, 'About you'))}</p>
+            <ul class="works">${works}</ul>
+            <a href="${esc(i.html_url)}">open the application to adopt</a> · <span class="year">${days} days left</span>
+          </li>`;
+        }).join('');
+      })
+      .catch(() => { list.innerHTML = '<li>Couldn\'t load applications. <a href="https://github.com/netartland/netartland.github.io/issues?q=is%3Aopen+label%3Aopen-call">See them on GitHub</a>.</li>'; });
+  </script>
+</body>
+</html>

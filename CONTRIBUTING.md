@@ -1,0 +1,68 @@
+# Contributing to netartland
+
+## Join with a referral
+
+**Without git:** open [**Join netartland**](https://github.com/netartland/netartland.github.io/issues/new?template=join.yml), fill in the form, and ask the artist who referred you to comment `/approve` on it.
+
+**With git:**
+
+1. Fork this repo.
+2. Copy `sites/_template.json` to `sites/<your-github-username>.json` and fill it in.
+3. Optionally add a thumbnail as `sites/thumbs/<your-github-username>.gif` (or `.png`, `.jpg`, `.webp`), up to 500 KB.
+4. Open a pull request and ask your referrer to approve it. It merges by itself within about 15 minutes.
+
+## No referral? Apply to the open call
+
+Open [**Apply to netartland**](https://github.com/netartland/netartland.github.io/issues/new?template=apply.yml). Your application appears on the [open call page](https://netartland.github.io/open-call.html) for 30 days, where any artist in netartland can adopt you.
+
+## Refer someone
+
+Send them the "Join netartland" link and your GitHub username. When their issue appears, comment `/approve` on it. Each referral uses one of your invites.
+
+## Adopt someone from the open call
+
+Browse the [open call page](https://netartland.github.io/open-call.html), open an application you love, and comment `/adopt`. They start a new branch of the web as a seed, and it uses one of your invites.
+
+## Change your entry
+
+Edit `sites/<your-username>.json` and open a pull request from your own account. It merges by itself. You can add works, change your bio, add a support link or a thumbnail. How you joined can't be changed.
+
+Each work looks like this. `year` is optional:
+
+```json
+{ "title": "cursor garden", "url": "https://cursorgarden.neocities.org", "year": 2026 }
+```
+
+## Host your work on netartland
+
+Put your pages in `artists/<your-username>/`, up to 50 MB in total, and add them to your works with a relative link:
+
+```json
+{ "title": "tiny rooms", "url": "/artists/<your-username>/tiny-rooms/" }
+```
+
+Pull requests from your own account that only touch your folder merge by themselves.
+
+## Add the webring to your site
+
+Paste this on your own site and replace `YOUR-USERNAME`:
+
+```html
+<p class="netartland-ring">
+  <a href="https://netartland.github.io/ring.html?from=YOUR-USERNAME&go=prev">←</a>
+  <a href="https://netartland.github.io/#YOUR-USERNAME">netartland</a>
+  <a href="https://netartland.github.io/ring.html?from=YOUR-USERNAME&go=random">random</a>
+  <a href="https://netartland.github.io/ring.html?from=YOUR-USERNAME&go=next">→</a>
+</p>
+```
+
+← goes to the artist who brought you in, → to one of the artists you brought in, and random to anyone.
+
+## Check your changes locally
+
+```
+node scripts/validate.js
+node scripts/build.js
+```
+
+Nothing needs installing. The built site is in `_site/`.
