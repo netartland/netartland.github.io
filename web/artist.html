@@ -18,10 +18,14 @@
   <main class="page card">
     <h1><a href="info.html">netart.land</a></h1>
     <div id="profile"><p>loading…</p></div>
+    <section id="atlas" class="mini" aria-label="This artist on the map">
+      <svg id="map" role="img" aria-label="Map of artists, centred on this artist"></svg>
+    </section>
     <p class="small"><a href="map.html#everyone">← everyone</a> · <a href="random/">random page</a></p>
   </main>
 
   <script src="artist.js"></script>
+  <script src="app.js"></script>
   <script>
     // Keep the app up to date: when a new version has downloaded, reload once to show it.
     if ('serviceWorker' in navigator) {

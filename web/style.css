@@ -122,3 +122,4 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 .search input:focus { outline: none; border-color: #111; }
 .search .small { margin: 0; white-space: nowrap; }
 .people li[hidden] { display: none; }
+#atlas.mini #map { height: 40vh; min-height: 260px; }

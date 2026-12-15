@@ -1,4 +1,6 @@
 // netart.land: an artist's profile page, artist.html#username.
+// Wrapped so its names don't clash with app.js, which draws the map below the profile.
+(() => {
 
 const box = document.getElementById('profile');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -69,3 +71,4 @@ fetch('data.json')
   .then((data) => { artists = data.artists; show(); })
   .catch(() => { box.innerHTML = '<p>Couldn\'t load this artist. Try again in a moment.</p>'; });
 addEventListener('hashchange', show);
+})();

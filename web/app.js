@@ -81,6 +81,8 @@ function layout() {
     }
     draw();
     alpha *= 0.985;
+    // While the map settles, keep the highlighted artist in the middle, until someone moves the map themselves.
+    if (follow) centreOnFocus();
     if (alpha > 0.02) requestAnimationFrame(tick);
     else if (!settled) { settled = true; centreOnFocus(); }
   };
@@ -164,6 +166,7 @@ function startDrag(ev, n) {
   dragStart = { x: ev.clientX, y: ev.clientY };
 }
 svg.addEventListener('pointerdown', (ev) => {
+  follow = false;
   pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
   if (pointers.size === 2) {
     // A second finger: stop dragging and start pinching.
@@ -205,6 +208,7 @@ window.addEventListener('pointercancel', lift);
 svg.addEventListener('gesturestart', (ev) => ev.preventDefault());
 svg.addEventListener('wheel', (ev) => {
   ev.preventDefault();
+  follow = false;
   // Trackpad pinches arrive as wheel events with ctrlKey and small steps.
   const k = ev.ctrlKey ? Math.exp(ev.deltaY * 0.01) : (ev.deltaY > 0 ? 1.1 : 1 / 1.1);
   zoomAt(ev.clientX, ev.clientY, k);
@@ -223,6 +227,7 @@ function avatarHtml(a) {
 
 // map.html#username (from an artist's badge): highlight that artist and centre the map on them.
 let focusId = '';
+let follow = true; // stops once someone pans or zooms
 function focus(id) {
   focusId = byId.has(id) ? id : '';
   nodes.forEach((n) => n.g.classList.toggle('active', n.id === focusId));
@@ -237,6 +242,7 @@ function centreOnFocus() {
 // Everyone: a list of names to search, each opening that artist's profile.
 function listEveryone() {
   const list = document.getElementById('everyone');
+  if (!list) return; // the profile page has the map but no list
   const search = document.getElementById('search');
   const count = document.getElementById('search-count');
   list.innerHTML = nodes
