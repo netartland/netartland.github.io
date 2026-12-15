@@ -13,7 +13,7 @@
       ring.html?from=<username>&go=next     → one of the artists they brought in
       ring.html?from=<username>&go=random   → anyone in netart.land
       ring.html?from=<username>&go=work&at=<page> → the same artist's next work after <page>, round and round
-    The visitor lands on that artist's first work that's still online.
+    The visitor lands on a random work by that artist that's still online.
   -->
   <main class="page card"><p id="msg">finding the next site…</p></main>
   <script>
@@ -45,7 +45,9 @@
       else if (me && go === 'next' && me.children.length) target = byId.get(pick(me.children));
       else target = pick(artists.filter((a) => a.id !== from));
       if (!target) { location.replace(me ? `map.html#${me.id}` : 'map.html'); return; }
-      const work = target.works.find((w) => !w.dead) || target.works[0];
+      // Land on a random work by that artist, not always their first, skipping works that are offline.
+      const online = target.works.filter((w) => !w.dead || w.archive);
+      const work = pick(online.length ? online : target.works);
       const url = work.dead && work.archive ? work.archive : work.url;
       location.replace(/^https?:/.test(url) ? url : `./${url}`);
     }).catch(() => location.replace('./'));

@@ -63,11 +63,11 @@ Paste this just before `</body>` on your own pages and replace `YOUR-USERNAME`:
 
 It's a small, faded row of five symbols in the bottom-right corner, so it stays out of the way of your work:
 
-- **←** goes to the artist who brought you in
+- **←** goes to a random work by the artist who brought you in
 - **the map symbol** opens the netart.land map, centred on you
 - **↻** goes to your next work, in the order of your works list, and back to the first after the last
 - **⤨** goes to a random page by anyone in netart.land
-- **→** goes to one of the artists you brought in
+- **→** goes to a random work by one of the artists you brought in
 
 Visitors can **hold the badge for a moment, then drag it** anywhere on the screen if it's covering something. The spot is remembered on the next pages they visit. That part comes from the `badge.js` line; without it the badge still works, it just stays in the corner. You can also change its starting position or opacity in the `style`.
 
