@@ -17,13 +17,11 @@
 <body>
   <main class="page card">
     <h1><a href="./">netart.land</a></h1>
-    <p>Every net artist here has a plot of land next to whoever brought them in. Tap anyone to see their work, or visit a <a href="#" id="random-link">random artist</a>.</p>
+    <p>Every net artist here was brought in by another. Tap anyone to see their work and who they brought in, or pick a <a href="#" id="random-link">random artist</a>.</p>
 
     <section id="atlas" aria-label="The map of artists">
-      <svg id="map" role="img" aria-label="Map of artists: each artist is a plot of land next to whoever brought them in"></svg>
-      <div class="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Show the whole map">⤢</button></div>
-      <span class="compass" aria-hidden="true">N<br>↑</span>
-      <p class="legend"><span><span class="line solid"></span> road: referred</span> <span><span class="line dashed"></span> ferry: welcomed from the open call</span> <span><span class="ring-seed"></span> seed, the first artist on an island</span></p>
+      <svg id="map" role="img" aria-label="Map of artists and who brought them in"></svg>
+      <p class="legend"><span><span class="line solid"></span> referred</span> <span><span class="line dashed"></span> welcomed from the open call</span> <span><span class="ring-seed"></span> seed</span></p>
     </section>
 
     <section id="list" aria-label="All artists">

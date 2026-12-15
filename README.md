@@ -1,8 +1,8 @@
 # netart.land
 
-**A web of net artists, grown by referral.**
+**A map of net artists, grown by referral.**
 
-netart.land is a community directory of net art. Artists join mainly when an artist who is already in refers them, so the directory grows like a branching web. People without a referral can apply through an open call, and any artist already in can welcome them. Every new artist's referrer is recorded, and the site draws the whole web as a graph you can explore.
+netart.land is a community directory of net art. Artists join mainly when an artist who is already in refers them, so the directory grows like a family tree. People without a referral can apply through an open call, and any artist already in can welcome them. Every new artist's referrer is recorded, and the site draws the whole web as a graph you can explore.
 
 There's no ad network, no database and no server, and nobody acts as gatekeeper. The site is static files in a GitHub repo. GitHub Actions handle submissions, checks, merging and deploys, and the community governs itself through rules written down in the repo.
 
@@ -84,10 +84,10 @@ Any listed artist can adopt you by commenting `/adopt` on your application. Ther
 
 - Adoption uses one of that artist's invites.
 - An Action turns the application into a pull request and merges it.
-- You join as a **new seed** and start your own island on the map. The artist who adopted you is recorded as `welcomed_by`, and the map shows a dotted ferry route between you.
+- You join as a **new seed**, a new root in the map with your own branch. The artist who adopted you is recorded as `welcomed_by`, and the map shows a dotted line between you.
 - You can then refer other artists like everyone else.
 
-Open-call artists start their own islands rather than joining the adopter's, so the map keeps growing in new directions instead of staying one scene.
+Open-call artists start their own branches rather than joining the adopter's, so the map keeps growing in new directions instead of staying one scene.
 
 If nobody adopts you within the 30 days, the application is closed with a friendly note, and you can apply again after **3 months**.
 
@@ -159,13 +159,13 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 - **The homepage** explains netart.land, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
 - **Installable.** netart.land can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
 - **Recently joined.** The homepage shows how many artists are in netart.land and the latest arrivals, with who brought them in and when. It's worked out from the entries and git history, so there's no database.
-- **The map.** `map.html` draws netart.land as land. Each artist has a plot next to whoever brought them in, marked with their GitHub profile picture. A seed and everyone who came in through them form one island, joined by roads. Artists welcomed from the open call start a new island, linked by a dotted ferry route to whoever welcomed them. Tap a plot to see that artist's works. Drag to move around, and pinch, scroll or use the + and − buttons to zoom. The same artists always give the same map, and new arrivals add land at the edges. Profile pictures are downloaded when the site is built, so visitors' browsers never contact GitHub. (Old `web.html` links still work and go to the map.)
+- **The map.** A separate page, `map.html`, draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds like a family tree. Click a picture to see that artist's works. Profile pictures are downloaded when the site is built, so visitors' browsers never contact GitHub. (Old `web.html` links still work and go to the map.)
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
 - **Webring-style navigation:**
   - **previous** goes to whoever referred this artist
   - **next** picks one of the artists they referred
   - **random** jumps anywhere on the map
-- **Webring links.** Artists can add previous, next and random links to their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so the map also connects the artists' actual sites.
+- **Webring links.** Artists can add previous, next and random links to their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so the map also exists across the artists' actual sites.
 
 ---
 
@@ -328,4 +328,4 @@ Full rules are in [`GOVERNANCE.md`](GOVERNANCE.md). In short:
 
 ---
 
-*netart.land is a web, not a list. Bring someone in.*
+*netart.land is a map, not a list. Bring someone in.*

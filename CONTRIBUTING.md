@@ -21,7 +21,7 @@ Send them the "Join netart.land" link and your GitHub username. When their issue
 
 ## Adopt someone from the open call
 
-Browse the [open call page](https://netart.land/open-call.html), open an application you love, and comment `/adopt`. They start a new island on the map as a seed, and it uses one of your invites.
+Browse the [open call page](https://netart.land/open-call.html), open an application you love, and comment `/adopt`. They start a new branch of the map as a seed, and it uses one of your invites.
 
 ## Change your entry
 

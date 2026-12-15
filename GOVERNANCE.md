@@ -4,7 +4,7 @@ netart.land has no voting and no gatekeeper. Who joins is decided by one artist 
 
 ## Seeds
 
-Seeds are the first artist on each island of the map.
+Seeds are artists at the root of a branch of the map.
 
 **Founding seeds**
 

@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Your application is listed on the open call page for 30 days.
-        Any artist in netart.land can bring you in by commenting `/adopt`, and you start a new island on the map.
+        Any artist in netart.land can bring you in by commenting `/adopt`, and you start a new branch of the map.
   - type: input
     id: name
     attributes:
