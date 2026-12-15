@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>a random page · netart.land</title>
+  <meta name="description" content="Go to a random work by a net artist on netart.land.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!--
+    netart.land/random sends you to a random work: it picks a random artist,
+    then one of their works that's still online (or its archived copy).
+    It avoids the page you were just sent to, so every visit is somewhere new.
+  -->
+  <main class="page card"><p id="msg">finding a random page…</p></main>
+  <script>
+    const pick = (l) => l[Math.floor(Math.random() * l.length)];
+    const href = (w) => {
+      const url = w.dead && w.archive ? w.archive : w.url;
+      return /^https?:/.test(url) ? url : `../${url}`;
+    };
+    fetch('../data.json').then((r) => r.json()).then(({ artists }) => {
+      const last = sessionStorage.getItem('netartland-random-last');
+      const withWorks = artists.filter((a) => a.works.length);
+      let target = null;
+      for (let tries = 0; tries < 10 && withWorks.length; tries++) {
+        const a = pick(withWorks);
+        const online = a.works.filter((w) => !w.dead || w.archive);
+        const w = pick(online.length ? online : a.works);
+        target = href(w);
+        if (target !== last) break;
+      }
+      if (!target) { location.replace('../map.html'); return; }
+      sessionStorage.setItem('netartland-random-last', target);
+      location.replace(target);
+    }).catch(() => location.replace('../map.html'));
+  </script>
+  <noscript><p><a href="../map.html">Pick someone on the map</a>.</p></noscript>
+</body>
+</html>
