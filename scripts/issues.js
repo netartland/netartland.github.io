@@ -95,7 +95,7 @@ async function onOpenCall(issue, entries, newComment) {
     const order = ['name', 'github', 'joined_via', 'welcomed_by', 'joined', 'bio', 'works', 'support'];
     const sorted = Object.fromEntries(order.filter((k) => final[k] !== undefined).map((k) => [k, final[k]]));
     await writeFile(`sites/${u}.json`, toFile(sorted), `Welcome ${entry.name}, a new seed welcomed by ${final.welcomed_by} (#${issue.number})`);
-    await comment(issue.number, `🌱 Welcome to netart.land, @${entry.github}! @${final.welcomed_by} adopted you from the open call, and you start a new branch of the web as a seed. Your entry is live in a minute or two.`);
+    await comment(issue.number, `🌱 Welcome to netart.land, @${entry.github}! @${final.welcomed_by} adopted you from the open call, and you start a new branch of the map as a seed. Your entry is live in a minute or two.`);
     await closeIssue(issue.number);
     return deploy();
   }

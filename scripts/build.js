@@ -1,5 +1,5 @@
 // Builds the site into _site/: the pages in web/, the artists' hosted folders,
-// thumbnails, and data.json describing the whole web.
+// thumbnails, and data.json describing the whole map.
 // Run locally with: node scripts/build.js, then open _site/index.html through any local server.
 
 const fs = require('fs');

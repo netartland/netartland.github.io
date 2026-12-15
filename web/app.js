@@ -1,8 +1,8 @@
-// netart.land: draws the web of artists and shows each artist's works.
+// netart.land: draws the map of artists and shows each artist's works.
 // No libraries: a small force layout in plain SVG.
 
 const SVG = 'http://www.w3.org/2000/svg';
-const svg = document.getElementById('graph');
+const svg = document.getElementById('map');
 const panel = document.getElementById('panel');
 const artistBox = document.getElementById('artist');
 let byId = new Map();

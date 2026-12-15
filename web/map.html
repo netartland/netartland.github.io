@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the map · netart.land</title>
+  <meta name="description" content="A map of net artists, grown by referral.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="NetArtLand">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page card">
+    <h1><a href="./">netart.land</a></h1>
+    <p>Every net artist here was brought in by another. Tap anyone to see their work and who they brought in, or pick a <a href="#" id="random-link">random artist</a>.</p>
+
+    <section id="atlas" aria-label="The map of artists">
+      <svg id="map" role="img" aria-label="Map of artists and who brought them in"></svg>
+      <p class="legend"><span><span class="line solid"></span> referred</span> <span><span class="line dashed"></span> welcomed from the open call</span> <span><span class="ring-seed"></span> seed</span></p>
+    </section>
+
+    <section id="list" aria-label="All artists">
+      <h2>Everyone</h2>
+      <ul id="everyone" class="people"></ul>
+    </section>
+
+    <p class="small"><a href="./">← netart.land</a> · <a href="open-call.html">open call</a> · <a href="https://github.com/netartland/netartland.github.io#readme">how netart.land works</a></p>
+  </main>
+
+  <aside id="panel" class="card" hidden>
+    <button id="close" aria-label="Close">×</button>
+    <div id="artist"></div>
+  </aside>
+
+  <script src="app.js"></script>
+  <script>
+    // Keep the app up to date: when a new version has downloaded, reload once to show it.
+    if ('serviceWorker' in navigator) {
+      const hadVersion = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadVersion && !reloaded) { reloaded = true; location.reload(); }
+      });
+      navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+    }
+  </script>
+</body>
+</html>

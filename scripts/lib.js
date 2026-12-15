@@ -94,7 +94,7 @@ function invitesLeft(username, entries) {
   return total - children.length;
 }
 
-// Check the whole web: every entry, every link between entries, every invite count.
+// Check the whole map: every entry, every link between entries, every invite count.
 function checkAll(entries) {
   const errors = [];
   for (const [u, e] of entries) {

@@ -21,7 +21,7 @@ Send them the "Join netart.land" link and your GitHub username. When their issue
 
 ## Adopt someone from the open call
 
-Browse the [open call page](https://netart.land/open-call.html), open an application you love, and comment `/adopt`. They start a new branch of the web as a seed, and it uses one of your invites.
+Browse the [open call page](https://netart.land/open-call.html), open an application you love, and comment `/adopt`. They start a new branch of the map as a seed, and it uses one of your invites.
 
 ## Change your entry
 
@@ -52,13 +52,13 @@ Paste this on your own site and replace `YOUR-USERNAME`:
 ```html
 <p class="netartland-ring">
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev">←</a>
-  <a href="https://netart.land/web.html#YOUR-USERNAME">netart.land</a>
+  <a href="https://netart.land/map.html#YOUR-USERNAME" title="the netart.land map"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg> netart.land</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=random">random</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next">→</a>
 </p>
 ```
 
-← goes to the artist who brought you in, → to one of the artists you brought in, and random to anyone.
+← goes to the artist who brought you in, → to one of the artists you brought in, and random to anyone. The map symbol opens the netart.land map at your spot, so visitors can jump to any other artist.
 
 ## Check your changes locally
 
