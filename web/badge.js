@@ -97,8 +97,9 @@
   const load = () => (data ||= fetch(new URL('data.json', BASE)).then((r) => r.json()));
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   // The same page, whatever the ending: ignore #…, ?…, index.html and a closing slash.
+  // Works hosted on netart.land are listed by a short address, so read addresses from netart.land.
   const same = (a, b) => {
-    const n = (u) => { const x = new URL(u, location.href); return `${x.host}${x.pathname.replace(/index\.html?$/, '').replace(/\/$/, '')}`; };
+    const n = (u) => { const x = new URL(u, BASE); return `${x.host}${x.pathname.replace(/index\.html?$/, '').replace(/\/$/, '')}`; };
     try { return n(a) === n(b); } catch { return false; }
   };
 
