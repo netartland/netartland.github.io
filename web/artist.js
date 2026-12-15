@@ -1,8 +1,25 @@
 // netart.land: an artist's profile page, artist.html#username.
-// Wrapped so its names don't clash with app.js, which draws the map below the profile.
+// Wrapped so its names don't clash with app.js, which draws the map behind the profile.
 (() => {
 
 const box = document.getElementById('profile');
+
+// The frosted panel: folds down to just the artist's name, or opens to the whole profile.
+const sheet = document.getElementById('sheet');
+const toggle = document.getElementById('sheet-toggle');
+function setOpen(open) {
+  sheet.classList.toggle('folded', !open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Fold the profile away' : 'Open the profile');
+  toggle.title = open ? 'fold' : 'open';
+  // Keep the artist in the middle of the map that's still showing.
+  if (typeof centreOnFocus === 'function') requestAnimationFrame(() => centreOnFocus());
+}
+toggle.addEventListener('click', () => setOpen(sheet.classList.contains('folded')));
+// Tapping the folded panel opens it again (but a tapped link still goes where it goes).
+sheet.addEventListener('click', (e) => { if (sheet.classList.contains('folded') && !e.target.closest('a, button')) setOpen(true); });
+// How much of the bottom of the screen the panel covers, so the map can centre the artist above it.
+window.mapCover = () => Math.max(0, innerHeight - sheet.getBoundingClientRect().top);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const isSeed = (a) => !a.parent || a.joined_via === 'open-call';
 const initial = (a) => (a.name || a.github || '?').trim().charAt(0).toUpperCase();
@@ -63,7 +80,8 @@ function show() {
     ${a.support ? `<p><a href="${esc(a.support)}" target="_blank" rel="noopener">support ${esc(a.name)} ♥</a></p>` : ''}
     ${kids.length ? `<h2>Brought in</h2><ul class="people">${kids.map((k) => `<li><a href="${profile(k)}">${avatar(k)}<span>${esc(k.name)}</span></a></li>`).join('')}</ul>` : ''}
     <p class="small"><a href="update.html">Is this you? Add work or update your entry</a></p>`;
-  scrollTo(0, 0);
+  sheet.scrollTop = 0;
+  setOpen(true);
 }
 
 fetch('data.json')

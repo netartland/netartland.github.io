@@ -122,4 +122,36 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 .search input:focus { outline: none; border-color: #111; }
 .search .small { margin: 0; white-space: nowrap; }
 .people li[hidden] { display: none; }
-#atlas.mini #map { height: 40vh; min-height: 260px; }
+
+/* An artist's profile: the map fills the screen, and the profile floats over it in a frosted, see-through panel. */
+.profile-view { padding: 0; overflow: hidden; }
+#atlas.full { position: fixed; inset: 0; margin: 0; border: 0; }
+#atlas.full #map { height: 100%; min-height: 0; }
+.page.sheet {
+  position: fixed; z-index: 2; left: 50%; transform: translateX(-50%);
+  bottom: max(.8rem, env(safe-area-inset-bottom)); width: min(34rem, calc(100% - 1.6rem)); margin: 0;
+  max-height: 62vh; overflow: auto; overscroll-behavior: contain;
+  padding: 1.2rem 1.4rem .4rem;
+  background: rgb(255 255 255 / .55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / .7); outline: 1px solid rgb(0 0 0 / .08);
+  box-shadow: 0 20px 60px rgb(0 0 0 / .12);
+}
+.sheet .who { padding-right: 2.4rem; }
+.sheet-toggle {
+  position: sticky; top: 0; float: right; margin: -.4rem -.6rem 0 0; z-index: 1;
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0;
+  border: 0; background: none; color: #111; cursor: pointer;
+}
+.sheet-toggle svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.sheet .legend { margin: 1.2rem 0 0; color: #666; font-size: .8rem; display: flex; flex-wrap: wrap; gap: .3rem .8rem; }
+.sheet .legend > span { white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; }
+.sheet .legend .line, .sheet .legend .ring-seed { margin-left: 0; }
+.sheet .small { margin: .6rem 0 .8rem; }
+/* Folded: just the artist's picture and name. */
+.sheet.folded { overflow: hidden; cursor: pointer; padding-bottom: .4rem; }
+.sheet.folded #profile > :not(.who), .sheet.folded .sheet-more { display: none; }
+.sheet.folded .who { margin-bottom: .4rem; }
+.sheet.folded .avatar.big { width: 40px; height: 40px; font-size: 1rem; }
+.sheet.folded .sheet-toggle svg { transform: rotate(180deg); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .page.sheet { background: rgb(255 255 255 / .92); } }
