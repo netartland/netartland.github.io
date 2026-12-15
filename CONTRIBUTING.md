@@ -13,7 +13,7 @@
 
 ## No referral? Apply to the open call
 
-Open [**Apply to netartland**](https://github.com/netartland/netartland.github.io/issues/new?template=apply.yml). Your application appears on the [open call page](https://netart.land/open-call.html) for 30 days, where any artist in netartland can adopt you.
+Open [**the apply page**](https://netart.land/apply.html). Your application appears on the [open call page](https://netart.land/open-call.html) for 30 days, where any artist in netartland can adopt you.
 
 ## Refer someone
 
@@ -25,7 +25,9 @@ Browse the [open call page](https://netart.land/open-call.html), open an applica
 
 ## Change your entry
 
-Edit `sites/<your-username>.json` and open a pull request from your own account. It merges by itself. You can add works, change your bio, add a support link or a thumbnail. How you joined can't be changed.
+**Easiest:** open [**the update page**](https://netart.land/update.html), fill in only what you want to change, and click Create on GitHub. You can add or remove works, or change your bio or support link.
+
+**With git or GitHub's editor:** Edit `sites/<your-username>.json` and open a pull request from your own account. It merges by itself. You can add works, change your bio, add a support link or a thumbnail. How you joined can't be changed.
 
 Each work looks like this. `year` is optional:
 

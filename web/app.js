@@ -52,7 +52,7 @@ function layout() {
         let dx = b.x - a.x, dy = b.y - a.y;
         let d2 = dx * dx + dy * dy || 0.01;
         if (d2 > 90000) continue;
-        const f = (1600 / d2) * alpha;
+        const f = (2600 / d2) * alpha;
         const d = Math.sqrt(d2);
         dx /= d; dy /= d;
         a.vx -= dx * f; a.vy -= dy * f;
@@ -62,7 +62,7 @@ function layout() {
     for (const e of edges) {
       const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
       const d = Math.sqrt(dx * dx + dy * dy) || 0.01;
-      const f = ((d - 70) / d) * 0.05 * alpha;
+      const f = ((d - 95) / d) * 0.05 * alpha;
       e.a.vx += dx * f; e.a.vy += dy * f;
       e.b.vx -= dx * f; e.b.vy -= dy * f;
     }
@@ -88,14 +88,28 @@ const edgeLayer = el('g');
 const nodeLayer = el('g');
 svg.append(edgeLayer, nodeLayer);
 
+const defs = el('defs');
+svg.prepend(defs);
+const initial = (a) => (a.name || a.github || '?').trim().charAt(0).toUpperCase();
+
 function build() {
   for (const e of edges) {
     e.line = el('line', { class: `edge ${e.b.joined_via === 'open-call' ? 'welcomed' : ''}` });
     edgeLayer.append(e.line);
   }
   for (const n of nodes) {
+    const r = isSeed(n) ? 17 : 13;
     n.g = el('g', { class: `node ${isSeed(n) ? 'seed' : ''}`, tabindex: 0, role: 'button', 'aria-label': n.name });
-    n.g.append(el('circle', { r: isSeed(n) ? 10 : 7 }), el('text', { x: 12, y: 4 }, n.name));
+    n.g.append(el('circle', { class: 'halo', r: r + 1.5 }));
+    if (n.avatar) {
+      const clip = el('clipPath', { id: `clip-${n.id}` });
+      clip.append(el('circle', { r }));
+      defs.append(clip);
+      n.g.append(el('image', { href: n.avatar, x: -r, y: -r, width: r * 2, height: r * 2, 'clip-path': `url(#clip-${n.id})`, preserveAspectRatio: 'xMidYMid slice' }));
+    } else {
+      n.g.append(el('circle', { class: 'initial', r }), el('text', { class: 'letter' }, initial(n)));
+    }
+    n.g.append(el('text', { class: 'name', y: r + 14 }, n.name));
     n.g.addEventListener('click', (ev) => { if (!dragged) open(n.id); ev.stopPropagation(); });
     n.g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') open(n.id); });
     n.g.addEventListener('pointerdown', (ev) => startDrag(ev, n));
@@ -169,6 +183,13 @@ function lineage(a) {
   return `${chain.join(', ')}, ${root}`;
 }
 
+function avatarHtml(a, big = false) {
+  const cls = `avatar${big ? ' big' : ''}${isSeed(a) ? ' seed' : ''}`;
+  return a.avatar
+    ? `<img class="${cls}" src="${esc(a.avatar)}" alt="" loading="lazy">`
+    : `<span class="${cls}" aria-hidden="true">${esc(initial(a))}</span>`;
+}
+
 function open(id) {
   const a = byId.get(id);
   if (!a) return;
@@ -184,7 +205,13 @@ function open(id) {
     </li>`).join('');
 
   artistBox.innerHTML = `
-    <h2>${esc(a.name)}</h2>
+    <div class="who">
+      ${avatarHtml(a, true)}
+      <div>
+        <h2>${esc(a.name)}</h2>
+        <a class="handle" href="https://github.com/${esc(a.github)}" target="_blank" rel="noopener">@${esc(a.github)}</a>
+      </div>
+    </div>
     ${a.thumbnail ? `<img class="thumb" src="${esc(a.thumbnail)}" alt="">` : ''}
     ${a.bio ? `<p class="bio">${esc(a.bio)}</p>` : ''}
     <p class="lineage">${lineage(a)}</p>
@@ -196,8 +223,8 @@ function open(id) {
       <a href="#" data-random>random</a>
       <a href="#" data-next aria-disabled="${!a.children.length}">next →</a>
     </div>
-    ${a.children.length ? `<p class="lineage">brought in ${a.children.map((c) => `<a href="#${c}">${esc(byId.get(c).name)}</a>`).join(', ')}</p>` : ''}
-    <p class="lineage"><a href="https://github.com/${esc(a.github)}" target="_blank" rel="noopener">@${esc(a.github)}</a></p>`;
+    <p class="lineage"><a href="update.html">Is this you? Add work or update your entry</a></p>
+    ${a.children.length ? `<h3>brought in</h3><div class="kids">${a.children.map((c) => `<a href="#${c}" title="${esc(byId.get(c).name)}">${avatarHtml(byId.get(c))}</a>`).join('')}</div>` : ''}`;
 
   artistBox.querySelector('[data-random]').onclick = (e) => { e.preventDefault(); open(pick(nodes).id); };
   artistBox.querySelector('[data-next]').onclick = (e) => { e.preventDefault(); if (a.children.length) open(pick(a.children)); };
@@ -223,7 +250,7 @@ fetch('data.json')
     build();
     layout();
     document.getElementById('everyone').innerHTML = nodes
-      .map((n) => `<li><a href="#${n.id}">${esc(n.name)}</a></li>`)
+      .map((n) => `<li><a href="#${n.id}">${avatarHtml(n)}<span>${esc(n.name)}</span></a></li>`)
       .join('');
     if (location.hash.length > 1) open(location.hash.slice(1));
   });

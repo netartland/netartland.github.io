@@ -26,6 +26,14 @@ async function main() {
     console.log(`closed application #${issue.number}`);
   }
 
+  const updates = await all('/repos/{repo}/issues?state=open&labels=update');
+  for (const issue of updates) {
+    if (issue.pull_request || new Date(issue.created_at) > daysAgo(config.join_window_days)) continue;
+    await comment(issue.number, `This update couldn't be made and has been waiting ${config.join_window_days} days, so it's closing. You can open a new one any time.`);
+    await closeIssue(issue.number, 'not_planned');
+    console.log(`closed update #${issue.number}`);
+  }
+
   const prs = await all('/repos/{repo}/pulls?state=open');
   for (const pr of prs) {
     if (new Date(pr.updated_at) > daysAgo(config.stale_pr_days)) continue;

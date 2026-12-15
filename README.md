@@ -129,7 +129,7 @@ Each artist is one JSON file in `sites/`. Having one file per artist means submi
 | `thumbnail` | no | Image in `sites/thumbs/`, size-limited |
 | `support` | no | Ko-fi, Patreon, a shop, a commissions page and so on |
 
-**Adding works later:** edit your own file and open a PR. If the PR comes from your own GitHub account and touches only your file, it merges automatically with no referral needed.
+**Adding works later:** the easiest way is the update page, [netart.land/update.html](https://netart.land/update.html). Fill in only what you want to change: works to add or remove, a new bio, or a new support link. It opens an "Update" issue on GitHub; once you submit it from the account you joined with, the `issues` Action changes your entry and closes the issue. Or edit your own file and open a PR. If the PR comes from your own GitHub account and touches only your file, it merges automatically with no referral needed.
 
 ---
 
@@ -159,7 +159,7 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 - **The homepage** explains netartland, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
 - **Installable.** netartland can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
 - **Recently joined.** The homepage shows how many artists are in netartland and the latest arrivals, with who brought them in and when. It's worked out from the entries and git history, so there's no database.
-- **The web.** A separate page, `web.html`, draws every artist as a node with lines to who referred them, spreading out from the seeds. Click a node to see that artist's works.
+- **The web.** A separate page, `web.html`, draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds. Click a picture to see that artist's works. Profile pictures are downloaded when the site is built, so visitors' browsers never contact GitHub.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
 - **Webring-style navigation:**
   - **previous** goes to whoever referred this artist
@@ -194,10 +194,11 @@ netartland is designed to keep running even if nobody is actively looking after 
 | Join by issue | `issues` checks the "Join" form, waits for the referrer's `/approve`, then adds the entry to main |
 | Join or edit by pull request | `automerge` (every 15 minutes) merges pull requests that follow the rules: a referral the referrer approved, or an artist changing only their own entry or folder |
 | Open call | `issues` handles `/adopt`, checks the adopter's invites and adds the applicant as a new seed |
+| Update an entry | `issues` reads the "Update" form from a listed artist, adds or removes works, changes the bio or support link and closes the issue |
 | Publish | `deploy` builds the site and publishes it to GitHub Pages after every change |
 | Dead links | `linkcheck` (weekly) marks works that have been offline for 30 days and links their archived copies |
 | Preservation | `linkcheck` also saves each new work to the Wayback Machine |
-| Waiting too long | `housekeeping` (daily) closes referrals not approved in 30 days, open-call applications not adopted in 30 days, and artist pull requests with no activity for 30 days |
+| Waiting too long | `housekeeping` (daily) closes referrals not approved in 30 days, open-call applications not adopted in 30 days, update issues that couldn't be applied in 30 days, and artist pull requests with no activity for 30 days |
 | Rule changes | Thresholds are read from `config.json`, which changes only through the governance process |
 
 ### No single point of failure

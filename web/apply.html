@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>apply · netart.land</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="netartland">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="card head">
+      <h1><a href="./">netart.land</a></h1>
+      <p class="tagline">apply</p>
+      <nav><a href="./">home</a> <a href="open-call.html">open call</a></nav>
+    </header>
+
+    <main class="card">
+      <p>Don't know anyone in netartland yet? Apply here. Your application is listed on the <a href="open-call.html">open call</a> for 30 days, and any artist in netartland can bring you in.</p>
+
+      <form id="apply" class="form">
+        <label>
+          <span>Your name</span>
+          <input name="name" required autocomplete="name">
+        </label>
+
+        <label>
+          <span>About you</span>
+          <small>One line about what you make.</small>
+          <textarea name="bio" rows="2" maxlength="280" required></textarea>
+        </label>
+
+        <fieldset>
+          <legend>Your works</legend>
+          <small>At least one link to your work. The year is optional.</small>
+          <div id="works"></div>
+          <button type="button" id="add-work" class="quiet">+ add another work</button>
+        </fieldset>
+
+        <label>
+          <span>Support link</span>
+          <small>Optional. Ko-fi, Patreon, a shop or a commissions page.</small>
+          <input name="support" type="url" placeholder="https://">
+        </label>
+
+        <p class="next">Next, GitHub opens with your application filled in. Sign in, or make a free account, and click <strong>Create</strong> to send it.</p>
+        <button type="submit">Continue to GitHub →</button>
+      </form>
+    </main>
+  </div>
+
+  <template id="work-row">
+    <div class="work">
+      <input name="title" placeholder="title" aria-label="Title" required>
+      <input name="url" type="url" placeholder="https://" aria-label="Link" required>
+      <input name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="year" aria-label="Year (optional)">
+      <button type="button" class="remove quiet" aria-label="Remove this work">×</button>
+    </div>
+  </template>
+
+  <script>
+    // Opens GitHub's "Apply to netartland" form with everything filled in.
+    const form = document.getElementById('apply');
+    const works = document.getElementById('works');
+    const row = document.getElementById('work-row');
+    const addWork = () => {
+      const r = row.content.firstElementChild.cloneNode(true);
+      r.querySelector('.remove').onclick = () => { if (works.children.length > 1) r.remove(); };
+      works.append(r);
+    };
+    addWork();
+    document.getElementById('add-work').onclick = addWork;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const lines = [...works.children].map((r) => {
+        const v = (n) => r.querySelector(`[name="${n}"]`).value.trim().replace(/\|/g, '/');
+        return [v('title'), v('url'), v('year')].filter(Boolean).join(' | ');
+      });
+      const name = f.get('name').trim();
+      const params = new URLSearchParams({
+        template: 'apply.yml',
+        title: `Apply: ${name}`,
+        name,
+        bio: f.get('bio').trim().replace(/\s+/g, ' '),
+        works: lines.join('\n'),
+        support: f.get('support').trim(),
+      });
+      location.href = `https://github.com/netartland/netartland.github.io/issues/new?${params}`;
+    });
+  </script>
+  <script>
+    // Keep the app up to date: when a new version has downloaded, reload once to show it.
+    if ('serviceWorker' in navigator) {
+      const hadVersion = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadVersion && !reloaded) { reloaded = true; location.reload(); }
+      });
+      navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+    }
+  </script>
+</body>
+</html>
