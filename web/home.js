@@ -48,7 +48,9 @@ fetch('data.json')
     const byId = new Map(artists.map((a) => [a.id, a]));
     const link = (a) => {
       const el = document.createElement('a');
-      el.href = `map.html#${a.id}`;
+      // Straight to their art: the first work that's still online.
+      const w = a.works.find((x) => !x.dead) || a.works.find((x) => x.archive) || a.works[0];
+      el.href = w ? (w.dead && w.archive ? w.archive : w.url) : `map.html#${a.id}`;
       el.textContent = a.name;
       return el;
     };
@@ -65,8 +67,6 @@ fetch('data.json')
       if (kind === 'work') {
         const work = document.createElement('a');
         work.href = w.url;
-        work.target = '_blank';
-        work.rel = 'noopener';
         work.textContent = w.title;
         li.append(' added ', work);
       } else {

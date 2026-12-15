@@ -17,6 +17,13 @@ const el = (tag, attrs = {}, text) => {
 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
+// Where an artist's name or picture leads: straight to their art, the first work that's still online.
+const artOf = (a) => {
+  const w = a.works.find((x) => !x.dead) || a.works.find((x) => x.archive) || a.works[0];
+  if (!w) return `#${a.id}`;
+  return w.dead && w.archive ? w.archive : w.url;
+};
+const goTo = (a) => { location.href = artOf(a); };
 
 // ---------- layout ----------
 
@@ -110,8 +117,8 @@ function build() {
       n.g.append(el('circle', { class: 'initial', r }), el('text', { class: 'letter' }, initial(n)));
     }
     n.g.append(el('text', { class: 'name', y: r + 14 }, n.name));
-    n.g.addEventListener('click', (ev) => { if (!dragged) open(n.id); ev.stopPropagation(); });
-    n.g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') open(n.id); });
+    n.g.addEventListener('click', (ev) => { if (!dragged) goTo(n); ev.stopPropagation(); });
+    n.g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') goTo(n); });
     n.g.addEventListener('pointerdown', (ev) => startDrag(ev, n));
     nodeLayer.append(n.g);
   }
@@ -208,13 +215,13 @@ function lineage(a) {
   let p = a;
   while (!isSeed(p) && byId.has(p.parent) && chain.length < 50) {
     const parent = byId.get(p.parent);
-    chain.push(`referred by <a href="#${parent.id}">${esc(parent.name)}</a>`);
+    chain.push(`referred by <a href="${esc(artOf(parent))}">${esc(parent.name)}</a>`);
     p = parent;
   }
   let root = 'a founding seed';
   if (p.joined_via === 'open-call') {
     const w = byId.get(p.parent);
-    root = `a seed welcomed from the open call${w ? ` by <a href="#${w.id}">${esc(w.name)}</a>` : ''}`;
+    root = `a seed welcomed from the open call${w ? ` by <a href="${esc(artOf(w))}">${esc(w.name)}</a>` : ''}`;
   }
   if (!chain.length) return `${root[0].toUpperCase()}${root.slice(1)}${p.joined_via === 'open-call' ? '' : ' of netart.land'}`;
   return `${chain.join(', ')}, ${root}`;
@@ -236,7 +243,7 @@ function open(id) {
   const parent = a.parent && byId.get(a.parent);
   const works = a.works.map((w) => `
     <li>
-      <a href="${esc(w.dead && w.archive ? w.archive : w.url)}" target="_blank" rel="noopener">${esc(w.title)}</a>
+      <a href="${esc(w.dead && w.archive ? w.archive : w.url)}">${esc(w.title)}</a>
       ${w.year ? `<span class="year">${w.year}</span>` : ''}
       ${w.dead ? '<span class="dead">offline · archived copy</span>' : ''}
     </li>`).join('');
@@ -256,15 +263,15 @@ function open(id) {
     <ul class="works">${works}</ul>
     ${a.support ? `<p><a href="${esc(a.support)}" target="_blank" rel="noopener">support ${esc(a.name)} ♥</a></p>` : ''}
     <div class="ring">
-      <a href="#${parent ? parent.id : ''}" aria-disabled="${!parent}">← ${parent ? esc(parent.name) : 'seed'}</a>
+      <a href="${parent ? esc(artOf(parent)) : '#'}" aria-disabled="${!parent}">← ${parent ? esc(parent.name) : 'seed'}</a>
       <a href="#" data-random>random</a>
       <a href="#" data-next aria-disabled="${!a.children.length}">next →</a>
     </div>
     <p class="lineage"><a href="update.html">Is this you? Add work or update your entry</a></p>
-    ${a.children.length ? `<h3>brought in</h3><div class="kids">${a.children.map((c) => `<a href="#${c}" title="${esc(byId.get(c).name)}">${avatarHtml(byId.get(c))}</a>`).join('')}</div>` : ''}`;
+    ${a.children.length ? `<h3>brought in</h3><div class="kids">${a.children.map((c) => `<a href="${esc(artOf(byId.get(c)))}" title="${esc(byId.get(c).name)}">${avatarHtml(byId.get(c))}</a>`).join('')}</div>` : ''}`;
 
-  artistBox.querySelector('[data-random]').onclick = (e) => { e.preventDefault(); open(pick(nodes).id); };
-  artistBox.querySelector('[data-next]').onclick = (e) => { e.preventDefault(); if (a.children.length) open(pick(a.children)); };
+  artistBox.querySelector('[data-random]').href = 'random/';
+  artistBox.querySelector('[data-next]').onclick = (e) => { e.preventDefault(); if (a.children.length) goTo(byId.get(pick(a.children))); };
   panel.hidden = false;
 }
 
@@ -273,7 +280,6 @@ document.getElementById('close').onclick = () => {
   nodes.forEach((n) => n.g.classList.remove('active'));
   history.replaceState(null, '', location.pathname);
 };
-document.getElementById('random-link').onclick = (e) => { e.preventDefault(); if (nodes.length) open(pick(nodes).id); };
 window.addEventListener('hashchange', () => open(location.hash.slice(1)));
 
 // ---------- start ----------
@@ -287,7 +293,7 @@ fetch('data.json')
     build();
     layout();
     document.getElementById('everyone').innerHTML = nodes
-      .map((n) => `<li><a href="#${n.id}">${avatarHtml(n)}<span>${esc(n.name)}</span></a></li>`)
+      .map((n) => `<li><a href="${esc(artOf(n))}">${avatarHtml(n)}<span>${esc(n.name)}</span></a></li>`)
       .join('');
     if (location.hash.length > 1) open(location.hash.slice(1));
   });
