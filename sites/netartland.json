@@ -1,0 +1,22 @@
+{
+  "name": "Test Artist",
+  "github": "netartland",
+  "referred_by": "violetforest",
+  "joined_via": "referral",
+  "joined": "2026-12-15",
+  "bio": "a test artist, to show how netart.land works",
+  "works": [
+    {
+      "title": "test garden",
+      "url": "/artists/netartland/test-garden/",
+      "year": 2026
+    },
+    {
+      "title": "test signal",
+      "url": "/artists/netartland/test-signal/",
+      "year": 2026
+    }
+  ],
+  "thumbnail": "",
+  "support": ""
+}
