@@ -1,7 +1,7 @@
 // netart.land badge: hold it for a moment, then drag it anywhere on the screen.
 // The spot is remembered, so it stays out of the way on the next page too.
-// Tapping the info icon opens a small frosted pop-up with the artist's other works,
-// and a link to their whole profile and the map.
+// Tapping the info icon opens a small frosted pop-up with the artist's other works;
+// their name in it opens their whole profile, with the map.
 // Artists add this with <script src="https://netart.land/badge.js" defer></script>
 // next to the badge. Without it, the badge still works; it just stays in its corner.
 (() => {
@@ -125,14 +125,13 @@
         background: rgb(255 255 255 / .55); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
         border: 1px solid rgb(255 255 255 / .7); outline: 1px solid rgb(0 0 0 / .08); box-shadow: 0 20px 60px rgb(0 0 0 / .15); }
       @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pop { background: rgb(255 255 255 / .94); } }
-      .who { display: flex; align-items: center; gap: .6rem; margin: 0 1.8rem .6rem 0; font-weight: 600; }
+      .who { display: flex; align-items: center; gap: .6rem; margin: 0 1.8rem .6rem 0; font-weight: 600; width: fit-content; }
       .who img, .who span.i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ddd; object-fit: cover; background: #f3f3f3; display: inline-grid; place-items: center; font-size: 12px; flex: none; }
       .x { position: absolute; top: .45rem; right: .45rem; width: 2rem; height: 2rem; border: 0; background: none; color: #111; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
       ul { list-style: none; margin: 0; padding: 0; }
       li { margin: 0 0 .25rem; }
       a { color: #0000ee; text-decoration: underline; }
       .year, .none { color: #777; }
-      .more { display: block; margin-top: .7rem; font-size: 12.5px; }
     </style><div class="pop" role="dialog" aria-label="other works"><button class="x" aria-label="close">×</button><p class="none">…</p></div>`;
     document.body.append(host);
     const pop = root.querySelector('.pop');
@@ -159,11 +158,10 @@
       const others = a.works.filter((w) => !same(w.url, location.href) && !(w.archive && same(w.archive, location.href)));
       const pic = a.avatar ? `<img src="${esc(new URL(a.avatar, BASE).href)}" alt="">` : `<span class="i">${esc((a.name || '?').charAt(0).toUpperCase())}</span>`;
       pop.innerHTML = `<button class="x" aria-label="close">×</button>
-        <div class="who">${pic}<span>${esc(a.name)}</span></div>
+        <a class="who" href="${esc(profile)}" title="${esc(a.name)}'s profile and the map">${pic}<span>${esc(a.name)}</span></a>
         ${others.length
           ? `<ul>${others.map((w) => `<li><a href="${esc(new URL(w.dead && w.archive ? w.archive : w.url, BASE).href)}">${esc(w.title)}</a>${w.year ? ` <span class="year">${w.year}</span>` : ''}</li>`).join('')}</ul>`
-          : '<p class="none">No other works yet.</p>'}
-        <a class="more" href="${esc(profile)}">whole profile and map →</a>`;
+          : '<p class="none">No other works yet.</p>'}`;
       pop.querySelector('.x').addEventListener('click', close);
       spot();
     } catch {

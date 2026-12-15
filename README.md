@@ -164,7 +164,7 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 - **Profiles.** `artist.html#username` shows an artist's picture, bio, all their works, who brought them in and who they brought in, and their support link, with a small map below centred on them.
 - **The about button.** Every page has an ⓘ symbol in the top right corner that opens the about page. On the about page and on artist profiles, a shuffle symbol takes its place and opens a random artwork.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
-- **The badge.** Every artist page carries two small, faded icons in the corner: **info** (a small frosted pop-up with this artist's other works, and a link to their whole profile and the map) and **random** (a random artwork by anyone). Hold the badge, then drag it anywhere on the screen if it's covering the work; the spot is remembered on the next pages.
+- **The badge.** Every artist page carries two small, faded icons in the corner: **info** (a small frosted pop-up with this artist's other works; tap their name in it for their whole profile and the map) and **random** (a random artwork by anyone). Hold the badge, then drag it anywhere on the screen if it's covering the work; the spot is remembered on the next pages.
 - **A random page.** [netart.land/random](https://netart.land/random) sends you to a random work by a random artist, never the same page twice in a row. Share it anywhere as a "surprise me" link.
 - **On artists' own sites.** Artists can paste the same badge on their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so visitors can keep going from anywhere.
 
