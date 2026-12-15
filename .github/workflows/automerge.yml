@@ -1,0 +1,27 @@
+# Merges pull requests that follow the rules (see scripts/automerge.js).
+# Always runs main's own scripts and never runs code from a pull request.
+name: automerge
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "*/15 * * * *" # picks up approvals, which can't start workflows from forks
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+concurrency:
+  group: netartland-writes
+  cancel-in-progress: false
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node scripts/automerge.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

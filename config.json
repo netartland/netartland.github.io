@@ -1,0 +1,11 @@
+{
+  "invites_per_artist": 3,
+  "invites_regrow": true,
+  "hosted_size_limit_mb": 50,
+  "thumbnail_size_limit_kb": 500,
+  "join_window_days": 30,
+  "open_call_days": 30,
+  "reapply_months": 3,
+  "stale_pr_days": 30,
+  "dead_link_days": 30
+}

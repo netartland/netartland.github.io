@@ -1,0 +1,53 @@
+// Builds the site into _site/: the pages in web/, the artists' hosted folders,
+// thumbnails, and data.json describing the whole web.
+// Run locally with: node scripts/build.js, then open _site/index.html through any local server.
+
+const fs = require('fs');
+const path = require('path');
+const { ROOT, loadEntries, checkAll, parentOf, lower } = require('./lib');
+
+const OUT = path.join(ROOT, '_site');
+
+const errors = checkAll(loadEntries());
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+fs.cpSync(path.join(ROOT, 'web'), OUT, { recursive: true });
+fs.cpSync(path.join(ROOT, 'artists'), path.join(OUT, 'artists'), { recursive: true });
+fs.cpSync(path.join(ROOT, 'sites', 'thumbs'), path.join(OUT, 'thumbs'), { recursive: true });
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+
+const linksFile = path.join(ROOT, 'data', 'links.json');
+const links = fs.existsSync(linksFile) ? JSON.parse(fs.readFileSync(linksFile, 'utf8')) : {};
+const entries = loadEntries();
+
+const artists = [...entries.entries()]
+  .map(([id, e]) => ({
+    id,
+    name: e.name,
+    github: e.github,
+    joined_via: e.joined_via,
+    parent: parentOf(e),
+    bio: e.bio || '',
+    thumbnail: e.thumbnail ? `thumbs/${e.thumbnail}` : '',
+    support: e.support || '',
+    works: e.works.map((w) => {
+      const link = links[w.url] || {};
+      return {
+        title: w.title,
+        url: w.url.startsWith('/') ? w.url.slice(1) : w.url,
+        year: w.year || null,
+        dead: !!link.dead,
+        archive: link.dead ? `https://web.archive.org/web/${w.url}` : '',
+      };
+    }),
+    children: [...entries.entries()].filter(([, c]) => parentOf(c) === id).map(([cid]) => cid),
+  }))
+  .sort((a, b) => lower(a.name).localeCompare(lower(b.name)));
+
+fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify({ built: new Date().toISOString(), artists }, null, 2));
+console.log(`✓ built ${artists.length} artists into _site/`);

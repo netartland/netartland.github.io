@@ -1,0 +1,23 @@
+# Daily: closes referrals, applications and pull requests that waited too long.
+name: housekeeping
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+concurrency:
+  group: netartland-writes
+  cancel-in-progress: false
+jobs:
+  housekeeping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node scripts/housekeeping.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

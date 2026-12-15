@@ -1,0 +1,46 @@
+name: Join netartland
+description: Join with a referral from an artist who's already in netartland.
+title: "Join: "
+labels: [join]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome! Your GitHub username becomes your entry in netartland.
+        Once you submit, the artist who referred you comments `/approve` here and you're in.
+        No referral? [Apply to the open call](?template=apply.yml) instead.
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      description: How your name appears on the site.
+    validations:
+      required: true
+  - type: input
+    id: referrer
+    attributes:
+      label: Who referred you?
+      description: Their GitHub username.
+      placeholder: violetforest
+    validations:
+      required: true
+  - type: input
+    id: bio
+    attributes:
+      label: About you
+      description: One line, up to 280 characters.
+  - type: textarea
+    id: works
+    attributes:
+      label: Your works
+      description: "One work per line, written as: title | link | year (year is optional)."
+      placeholder: |
+        dial-up dreams | https://example.net/dialup | 2024
+        cursor garden | https://cursorgarden.neocities.org
+    validations:
+      required: true
+  - type: input
+    id: support
+    attributes:
+      label: Support link
+      description: Optional. Ko-fi, Patreon, a shop or a commissions page.

@@ -1,0 +1,12 @@
+{
+  "name": "Your Name",
+  "github": "your-github-username",
+  "referred_by": "github-username-of-the-artist-who-referred-you",
+  "joined_via": "referral",
+  "bio": "one line about you",
+  "works": [
+    { "title": "a work", "url": "https://example.com", "year": 2026 }
+  ],
+  "thumbnail": "",
+  "support": ""
+}
