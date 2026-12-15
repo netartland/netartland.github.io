@@ -54,6 +54,16 @@
       })
       .catch(() => { list.innerHTML = '<li>Couldn\'t load applications. <a href="https://github.com/netartland/netartland.github.io/issues?q=is%3Aopen+label%3Aopen-call">See them on GitHub</a>.</li>'; });
   </script>
-  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+  <script>
+    // Keep the app up to date: when a new version has downloaded, reload once to show it.
+    if ('serviceWorker' in navigator) {
+      const hadVersion = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadVersion && !reloaded) { reloaded = true; location.reload(); }
+      });
+      navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+    }
+  </script>
 </body>
 </html>
