@@ -2,10 +2,8 @@
 # Always runs main's own scripts and never runs code from a pull request.
 name: automerge
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
-    - cron: "*/15 * * * *" # picks up approvals, which can't start workflows from forks
+    - cron: "*/15 * * * *" # checks open pull requests every 15 minutes
   workflow_dispatch:
 permissions:
   contents: write
