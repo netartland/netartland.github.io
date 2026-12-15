@@ -50,7 +50,7 @@ Paste this on your own site and replace `YOUR-USERNAME`:
 ```html
 <p class="netartland-ring">
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev">←</a>
-  <a href="https://netart.land/#YOUR-USERNAME">netartland</a>
+  <a href="https://netart.land/web.html#YOUR-USERNAME">netartland</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=random">random</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next">→</a>
 </p>

@@ -2,43 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>netartland</title>
-  <meta name="description" content="A web of net artists, grown by referral.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="A white hallway of doors. Behind each one is a net artist's website. The hallway is different every visit.">
+  <link rel="stylesheet" href="hallway.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js" } }
+  </script>
 </head>
 <body>
-  <header>
-    <h1><a href="./">netartland</a></h1>
-    <p class="tagline">a web of net artists, grown by referral</p>
-    <nav>
-      <a href="#" id="random-link">random</a>
-      <a href="open-call.html">open call</a>
-      <a href="https://github.com/netartland/netartland.github.io#joining-netartland">join</a>
-    </nav>
-  </header>
+  <canvas id="hallway" aria-hidden="true"></canvas>
 
-  <main>
-    <section id="web" aria-label="The web of artists">
-      <svg id="graph" role="img" aria-label="Graph of artists and who brought them in"></svg>
-      <p class="legend"><span class="line solid"></span> referred <span class="line dashed"></span> welcomed from the open call <span class="dot seed"></span> seed</p>
-    </section>
+  <div id="label" aria-hidden="true"></div>
+  <p id="hint" aria-hidden="true"></p>
+  <div id="fade" aria-hidden="true"></div>
 
-    <aside id="panel" hidden>
-      <button id="close" aria-label="Close">×</button>
-      <div id="artist"></div>
-    </aside>
+  <button id="info-button" aria-label="What is this?" aria-haspopup="dialog" aria-controls="info">i</button>
 
-    <section id="list" aria-label="All artists">
-      <h2>everyone</h2>
-      <ul id="everyone"></ul>
-    </section>
-  </main>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="Close">×</button>
+    <h1 id="info-title">netartland</h1>
+    <p>You're standing in a hallway. Behind each door is the website of an artist who makes <strong>net art</strong>: art made on and for the internet. Some are playful, some are strange, some are quiet. Open any door to visit.</p>
+    <p>The hallway is never the same twice. Each time you come back, it's rebuilt with a different number of doors, in different places, leading to different artists.</p>
+    <p>Nobody runs netartland or decides who's in. Every artist was invited by another artist, so the doors grow like a family tree. You can see that tree on <a href="web.html">the web</a>, or browse <a href="web.html#everyone">everyone</a> as a list.</p>
+    <h2>How to move</h2>
+    <ul>
+      <li><strong>Walk:</strong> scroll, use the arrow keys or W and S, or drag up and down on a phone.</li>
+      <li><strong>Look around:</strong> drag left and right.</li>
+      <li><strong>Enter:</strong> click or tap a door.</li>
+    </ul>
+    <h2>Are you an artist?</h2>
+    <p>If someone in netartland knows you, ask them to <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">invite you</a>. If not, you can <a href="open-call.html">apply to the open call</a>.</p>
+    <p class="small">No ads, no tracking, no owner. <a href="https://github.com/netartland/netartland.github.io#readme">How netartland works</a>.</p>
+  </dialog>
 
-  <footer>
-    <p>netartland has no owner and no ads. It runs itself on <a href="https://github.com/netartland/netartland.github.io">GitHub</a>.</p>
-  </footer>
+  <nav id="doors-list" aria-label="Doors in this hallway">
+    <h2>Doors in this hallway</h2>
+    <ul></ul>
+  </nav>
 
-  <script src="app.js"></script>
+  <noscript>
+    <p class="noscript">netartland is a hallway of doors that needs JavaScript. You can still see every artist on <a href="web.html">the web</a>.</p>
+  </noscript>
+
+  <script type="module" src="hallway.js"></script>
 </body>
 </html>
