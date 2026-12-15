@@ -230,7 +230,9 @@ function centreOnFocus() {
   const n = byId.get(focusId);
   if (!n) return;
   const vb = svg.viewBox.baseVal;
-  vb.x = n.x - vb.width / 2; vb.y = n.y - vb.height / 2;
+  // On a profile, the frosted panel covers the bottom of the map: centre the artist in what's left.
+  const cover = window.mapCover && svg.clientHeight ? Math.min(window.mapCover(), svg.clientHeight * 0.7) * (vb.height / svg.clientHeight) : 0;
+  vb.x = n.x - vb.width / 2; vb.y = n.y - (vb.height - cover) / 2;
 }
 
 window.addEventListener('hashchange', () => { focus(location.hash.slice(1)); centreOnFocus(); });
