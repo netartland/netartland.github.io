@@ -13,7 +13,7 @@
 
 ## No referral? Apply to the open call
 
-Open [**Apply to netartland**](https://github.com/netartland/netartland.github.io/issues/new?template=apply.yml). Your application appears on the [open call page](https://netartland.github.io/open-call.html) for 30 days, where any artist in netartland can adopt you.
+Open [**Apply to netartland**](https://github.com/netartland/netartland.github.io/issues/new?template=apply.yml). Your application appears on the [open call page](https://netart.land/open-call.html) for 30 days, where any artist in netartland can adopt you.
 
 ## Refer someone
 
@@ -21,7 +21,7 @@ Send them the "Join netartland" link and your GitHub username. When their issue 
 
 ## Adopt someone from the open call
 
-Browse the [open call page](https://netartland.github.io/open-call.html), open an application you love, and comment `/adopt`. They start a new branch of the web as a seed, and it uses one of your invites.
+Browse the [open call page](https://netart.land/open-call.html), open an application you love, and comment `/adopt`. They start a new branch of the web as a seed, and it uses one of your invites.
 
 ## Change your entry
 
@@ -49,10 +49,10 @@ Paste this on your own site and replace `YOUR-USERNAME`:
 
 ```html
 <p class="netartland-ring">
-  <a href="https://netartland.github.io/ring.html?from=YOUR-USERNAME&go=prev">←</a>
-  <a href="https://netartland.github.io/#YOUR-USERNAME">netartland</a>
-  <a href="https://netartland.github.io/ring.html?from=YOUR-USERNAME&go=random">random</a>
-  <a href="https://netartland.github.io/ring.html?from=YOUR-USERNAME&go=next">→</a>
+  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev">←</a>
+  <a href="https://netart.land/#YOUR-USERNAME">netartland</a>
+  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=random">random</a>
+  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next">→</a>
 </p>
 ```
 

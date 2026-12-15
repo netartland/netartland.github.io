@@ -6,7 +6,7 @@ netartland is a community directory of net art. Artists join mainly when an arti
 
 There's no ad network, no database and no server, and nobody acts as gatekeeper. The site is static files in a GitHub repo. GitHub Actions handle submissions, checks, merging and deploys, and the community governs itself through rules written down in the repo.
 
-🌐 **https://netartland.github.io**
+🌐 **https://netart.land**
 
 ---
 
@@ -143,7 +143,7 @@ artists/
     tiny-rooms/index.html
 ```
 
-They're served at `https://netartland.github.io/artists/artistb/tiny-rooms/`. Add them to `works` in your entry with a relative URL.
+They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to `works` in your entry with a relative URL.
 
 **Rules for hosted work:**
 
@@ -220,17 +220,35 @@ Instead:
 
 ## The address
 
-netartland lives at **https://netartland.github.io**. That address is free and can never lapse.
+netartland lives at **https://netart.land**. It's served by GitHub Pages from this repo, and `netartland.github.io` redirects there.
 
-A custom domain such as `netart.land` can be added later if the community wants it and someone will look after it:
+**Looking after the domain.** The domain is the one part of netartland that needs a person and a payment.
 
-1. Register it under an email the org shares, paying for as many years as possible with auto-renew on.
-2. Give 2 or 3 maintainers access to the registrar account.
-3. Add a `CNAME` file containing `netart.land`.
-4. At the registrar, point `A` records to GitHub Pages' IP addresses and a `www` `CNAME` record to `netartland.github.io`.
-5. In the repo's Pages settings, set the domain, enforce HTTPS, and verify the domain in the org settings.
+- It's registered with auto-renew on, paid for as many years ahead as the registrar allows.
+- 2 or 3 org owners can log in to the registrar account.
+- Who looks after it is listed in [`GOVERNANCE.md`](GOVERNANCE.md#the-domain).
 
-GitHub redirects `netartland.github.io` to the custom domain, so old links keep working.
+If the domain ever lapses, remove the custom domain in **Settings → Pages**. The site keeps working at `https://netartland.github.io`, because everything lives in this repo.
+
+**How it's connected**
+
+1. DNS records at the registrar:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | `A` | `@` | `185.199.108.153` |
+   | `A` | `@` | `185.199.109.153` |
+   | `A` | `@` | `185.199.110.153` |
+   | `A` | `@` | `185.199.111.153` |
+   | `AAAA` | `@` | `2606:50c0:8000::153` |
+   | `AAAA` | `@` | `2606:50c0:8001::153` |
+   | `AAAA` | `@` | `2606:50c0:8002::153` |
+   | `AAAA` | `@` | `2606:50c0:8003::153` |
+   | `CNAME` | `www` | `netartland.github.io` |
+
+2. **Settings → Pages → Custom domain** is set to `netart.land`, with **Enforce HTTPS** on.
+3. The domain is verified in the org's **Settings → Pages**, so no other GitHub account can point it at their own site.
+4. `web/CNAME` contains `netart.land`, as a record of the domain in the repo.
 
 ---
 

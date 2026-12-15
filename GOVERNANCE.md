@@ -43,3 +43,11 @@ Every artist owns `sites/<username>.json`, `sites/thumbs/<username>.*` and `arti
 ## Changing the rules
 
 Changes to `config.json`, `GOVERNANCE.md` or how the Actions work are proposed as a pull request. The pull request stays open for at least **7 days** so anyone can comment, then needs approval from **2 org owners**.
+
+## The domain
+
+netartland lives at [netart.land](https://netart.land).
+
+- **Looked after by:** @violetforest
+- The domain is registered with auto-renew on. At least 2 org owners should be able to log in to the registrar account.
+- If nobody can keep paying for it, the site moves back to `https://netartland.github.io`, which is free and can't lapse.
