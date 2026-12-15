@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>update your entry · netart.land</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="netartland">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="card head">
+      <h1><a href="./">netart.land</a></h1>
+      <p class="tagline">update your entry</p>
+      <nav><a href="./">home</a> <a href="web.html">the web</a></nav>
+    </header>
+
+    <main class="card">
+      <p>Already in netartland? Add new works, remove old ones, or change your bio or support link. Only fill in what you want to change.</p>
+
+      <form id="update" class="form">
+        <fieldset>
+          <legend>Add works</legend>
+          <small>The year is optional.</small>
+          <div id="works"></div>
+          <button type="button" id="add-work" class="quiet">+ add another work</button>
+        </fieldset>
+
+        <label>
+          <span>Remove works</span>
+          <small>The title or link of each work to remove, one per line.</small>
+          <textarea name="remove" rows="2"></textarea>
+        </label>
+
+        <label>
+          <span>New about you</span>
+          <small>One line about what you make.</small>
+          <textarea name="bio" rows="2" maxlength="280"></textarea>
+        </label>
+
+        <label>
+          <span>New support link</span>
+          <small>Ko-fi, Patreon, a shop or a commissions page. Write "none" to remove yours.</small>
+          <input name="support" placeholder="https://">
+        </label>
+
+        <p class="next">Next, GitHub opens with your changes filled in. Sign in with the GitHub account you joined with, and click <strong>Create</strong>. Your entry updates a minute or two later.</p>
+        <p class="error" id="error" hidden>Fill in at least one thing to change.</p>
+        <button type="submit">Continue to GitHub →</button>
+      </form>
+    </main>
+  </div>
+
+  <template id="work-row">
+    <div class="work">
+      <input name="title" placeholder="title" aria-label="Title">
+      <input name="url" type="url" placeholder="https://" aria-label="Link">
+      <input name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="year" aria-label="Year (optional)">
+      <button type="button" class="remove quiet" aria-label="Remove this work">×</button>
+    </div>
+  </template>
+
+  <script>
+    // Opens GitHub's "Update your entry" form with the changes filled in.
+    const form = document.getElementById('update');
+    const works = document.getElementById('works');
+    const row = document.getElementById('work-row');
+    const addWork = () => {
+      const r = row.content.firstElementChild.cloneNode(true);
+      r.querySelector('.remove').onclick = () => { if (works.children.length > 1) r.remove(); };
+      // A work needs both a title and a link once either is filled in.
+      const [title, url] = r.querySelectorAll('[name="title"], [name="url"]');
+      const sync = () => { const any = title.value.trim() || url.value.trim(); title.required = !!any; url.required = !!any; };
+      title.oninput = sync; url.oninput = sync;
+      works.append(r);
+    };
+    addWork();
+    document.getElementById('add-work').onclick = addWork;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const lines = [...works.children].map((r) => {
+        const v = (n) => r.querySelector(`[name="${n}"]`).value.trim().replace(/\|/g, '/');
+        return v('url') ? [v('title'), v('url'), v('year')].filter(Boolean).join(' | ') : '';
+      }).filter(Boolean);
+      const values = {
+        works: lines.join('\n'),
+        remove: f.get('remove').trim(),
+        bio: f.get('bio').trim().replace(/\s+/g, ' '),
+        support: f.get('support').trim(),
+      };
+      const anything = Object.values(values).some(Boolean);
+      document.getElementById('error').hidden = anything;
+      if (!anything) return;
+      const params = new URLSearchParams({ template: 'update.yml', title: 'Update: my entry' });
+      for (const [k, v] of Object.entries(values)) if (v) params.set(k, v);
+      location.href = `https://github.com/netartland/netartland.github.io/issues/new?${params}`;
+    });
+  </script>
+  <script>
+    // Keep the app up to date: when a new version has downloaded, reload once to show it.
+    if ('serviceWorker' in navigator) {
+      const hadVersion = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadVersion && !reloaded) { reloaded = true; location.reload(); }
+      });
+      navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+    }
+  </script>
+</body>
+</html>

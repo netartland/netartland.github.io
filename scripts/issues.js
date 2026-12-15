@@ -4,6 +4,8 @@
 //   The referrer comments /approve, and the entry is added to main.
 // "Apply to netartland" (label: open-call)
 //   Any listed artist comments /adopt, and the applicant joins as a new seed.
+// "Update your entry" (label: update)
+//   An artist adds or removes works, or changes their bio or support link.
 //
 // The GitHub username of whoever opened the issue becomes the entry's "github".
 
@@ -101,9 +103,59 @@ async function onOpenCall(issue, entries, newComment) {
   return upsertComment(issue.number, `Thanks for applying to netartland! Your application is on the open call page for ${config.open_call_days} days. Any artist in netartland can bring you in by commenting \`/adopt\` here.`);
 }
 
+async function onUpdate(issue, entries) {
+  const u = lower(issue.user.login);
+  const current = entries.get(u);
+  if (!current) {
+    return upsertComment(issue.number, `@${issue.user.login} isn't in netartland yet, so there's no entry to update. To join, ask an artist to invite you, or apply to the open call.`);
+  }
+  const f = parseIssueForm(issue.body);
+  const entry = JSON.parse(JSON.stringify(current));
+  delete entry._file;
+  const changes = [];
+
+  const removals = String(f['Remove works'] || '').split('\n').map((l) => lower(l.trim())).filter(Boolean);
+  if (removals.length) {
+    const before = entry.works.length;
+    entry.works = entry.works.filter((w) => !removals.includes(lower(w.title)) && !removals.includes(lower(w.url)));
+    const removed = before - entry.works.length;
+    if (removed) changes.push(`removed ${removed} ${removed === 1 ? 'work' : 'works'}`);
+  }
+  const added = parseWorks(f['Add works']);
+  if (added.length) {
+    entry.works.push(...added);
+    changes.push(`added ${added.length} ${added.length === 1 ? 'work' : 'works'}`);
+  }
+  if (f['New about you']) {
+    entry.bio = f['New about you'].replace(/\s+/g, ' ');
+    changes.push('changed your bio');
+  }
+  const support = (f['New support link'] || '').trim();
+  if (support) {
+    if (lower(support) === 'none') delete entry.support;
+    else entry.support = support;
+    changes.push(lower(support) === 'none' ? 'removed your support link' : 'changed your support link');
+  }
+
+  const problems = checkEntry(entry, u).map((p) => p.replace(`sites/${u}.json: `, ''));
+  if (removals.length && !changes.some((c) => c.startsWith('removed') && c.includes('work'))) {
+    problems.push("None of the works to remove matched a title or link in your entry.");
+  }
+  if (!changes.length && !problems.length) problems.push('Nothing to change: fill in at least one field.');
+  if (problems.length) {
+    return upsertComment(issue.number, `This update can't be made yet. Edit this issue to fix:\n\n${problems.map((p) => `- ${p}`).join('\n')}`);
+  }
+
+  await writeFile(`sites/${u}.json`, toFile(entry), `${current.name}: ${changes.join(', ')} (#${issue.number})`);
+  await comment(issue.number, `✓ Done: ${changes.join(', ')}. The site updates in a minute or two.`);
+  await closeIssue(issue.number);
+  await deploy();
+}
+
 async function main() {
   await ensureLabel('join', '7b61ff', 'Joining by referral');
   await ensureLabel('open-call', '2bb673', 'Applying without a referral');
+  await ensureLabel('update', 'cccccc', 'An artist updating their entry');
 
   const issue = event.issue;
   if (!issue || issue.pull_request || issue.state !== 'open') return;
@@ -115,11 +167,14 @@ async function main() {
   let kind = labels.includes('join') ? 'join' : labels.includes('open-call') ? 'open-call' : null;
   if (!kind && /^join:/i.test(issue.title)) kind = 'join';
   if (!kind && /^apply:/i.test(issue.title)) kind = 'open-call';
+  if (!kind && labels.includes('update')) kind = 'update';
+  if (!kind && /^update:/i.test(issue.title)) kind = 'update';
   if (!kind) return;
   if (!labels.includes(kind)) await gh('POST', `/repos/{repo}/issues/${issue.number}/labels`, { labels: [kind] });
 
   const entries = loadEntries();
   if (kind === 'join') await onJoin(issue, entries, newComment);
+  else if (kind === 'update') { if (!newComment) await onUpdate(issue, entries); }
   else await onOpenCall(issue, entries, newComment);
 }
 

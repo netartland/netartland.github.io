@@ -129,7 +129,7 @@ Each artist is one JSON file in `sites/`. Having one file per artist means submi
 | `thumbnail` | no | Image in `sites/thumbs/`, size-limited |
 | `support` | no | Ko-fi, Patreon, a shop, a commissions page and so on |
 
-**Adding works later:** edit your own file and open a PR. If the PR comes from your own GitHub account and touches only your file, it merges automatically with no referral needed.
+**Adding works later:** the easiest way is the update page, [netart.land/update.html](https://netart.land/update.html). Fill in only what you want to change: works to add or remove, a new bio, or a new support link. It opens an "Update" issue on GitHub; once you submit it from the account you joined with, the `issues` Action changes your entry and closes the issue. Or edit your own file and open a PR. If the PR comes from your own GitHub account and touches only your file, it merges automatically with no referral needed.
 
 ---
 
@@ -194,10 +194,11 @@ netartland is designed to keep running even if nobody is actively looking after 
 | Join by issue | `issues` checks the "Join" form, waits for the referrer's `/approve`, then adds the entry to main |
 | Join or edit by pull request | `automerge` (every 15 minutes) merges pull requests that follow the rules: a referral the referrer approved, or an artist changing only their own entry or folder |
 | Open call | `issues` handles `/adopt`, checks the adopter's invites and adds the applicant as a new seed |
+| Update an entry | `issues` reads the "Update" form from a listed artist, adds or removes works, changes the bio or support link and closes the issue |
 | Publish | `deploy` builds the site and publishes it to GitHub Pages after every change |
 | Dead links | `linkcheck` (weekly) marks works that have been offline for 30 days and links their archived copies |
 | Preservation | `linkcheck` also saves each new work to the Wayback Machine |
-| Waiting too long | `housekeeping` (daily) closes referrals not approved in 30 days, open-call applications not adopted in 30 days, and artist pull requests with no activity for 30 days |
+| Waiting too long | `housekeeping` (daily) closes referrals not approved in 30 days, open-call applications not adopted in 30 days, update issues that couldn't be applied in 30 days, and artist pull requests with no activity for 30 days |
 | Rule changes | Thresholds are read from `config.json`, which changes only through the governance process |
 
 ### No single point of failure

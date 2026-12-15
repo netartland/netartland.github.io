@@ -93,4 +93,5 @@ h2 { font-size: .95rem; font-weight: 600; margin: 0 0 .6rem; }
 .form button.quiet:hover { border-color: #666; }
 .form .work .remove { padding: .3rem .6rem; }
 .form .next { margin: .2rem 0 0; color: #555; font-size: .85rem; }
+.form .error { margin: 0; color: #a33; font-size: .85rem; }
 @media (max-width: 480px) { .form .work { grid-template-columns: 1fr 4.5rem auto; } .form .work [name="url"] { grid-column: 1 / -1; grid-row: 2; } }

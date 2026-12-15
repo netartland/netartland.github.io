@@ -1,0 +1,32 @@
+name: Update your entry
+description: Already in netartland? Add works, remove works, or change your bio or support link.
+title: "Update: "
+labels: [update]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only fill in what you want to change. Leave the rest empty.
+        This updates the entry for the GitHub account you're signed in with.
+  - type: textarea
+    id: works
+    attributes:
+      label: Add works
+      description: "One work per line, written as: title | link | year (year is optional)."
+      placeholder: |
+        new piece | https://example.net/new | 2026
+  - type: textarea
+    id: remove
+    attributes:
+      label: Remove works
+      description: The title or link of each work to remove, one per line.
+  - type: input
+    id: bio
+    attributes:
+      label: New about you
+      description: One line, up to 280 characters.
+  - type: input
+    id: support
+    attributes:
+      label: New support link
+      description: A Ko-fi, Patreon, shop or commissions link. Write "none" to remove yours.

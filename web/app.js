@@ -223,6 +223,7 @@ function open(id) {
       <a href="#" data-random>random</a>
       <a href="#" data-next aria-disabled="${!a.children.length}">next →</a>
     </div>
+    <p class="lineage"><a href="update.html">Is this you? Add work or update your entry</a></p>
     ${a.children.length ? `<h3>brought in</h3><div class="kids">${a.children.map((c) => `<a href="#${c}" title="${esc(byId.get(c).name)}">${avatarHtml(byId.get(c))}</a>`).join('')}</div>` : ''}`;
 
   artistBox.querySelector('[data-random]').onclick = (e) => { e.preventDefault(); open(pick(nodes).id); };
