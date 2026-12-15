@@ -1,10 +1,10 @@
-// netartland's service worker: keeps the hallway's own files on the device,
+// netart.land's service worker: keeps the hallway's own files on the device,
 // so the installed app opens quickly, even offline. Artists' sites are never cached.
 // "__BUILD__" is replaced with the build time on every deploy, so each deploy gets fresh files.
 
 const CACHE = 'netartland-__BUILD__';
 const SHELL = [
-  './', 'index.html', 'home.js', 'home.css',
+  './', 'index.html', 'home.js',
   'web.html', 'app.js', 'style.css', 'open-call.html', 'apply.html', 'update.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
 ];
@@ -28,7 +28,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  // Only netartland's own files. Artists' hosted folders and other sites go straight to the network.
+  // Only netart.land's own files. Artists' hosted folders and other sites go straight to the network.
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/artists/')) return;
 
   // Pages and the list of artists: try the network first so new artists appear, fall back to the saved copy.

@@ -1,12 +1,12 @@
-name: Join netartland
-description: Join with a referral from an artist who's already in netartland.
+name: Join netart.land
+description: Join with a referral from an artist who's already in netart.land.
 title: "Join: "
 labels: [join]
 body:
   - type: markdown
     attributes:
       value: |
-        Welcome! Your GitHub username becomes your entry in netartland.
+        Welcome! Your GitHub username becomes your entry in netart.land.
         Once you submit, the artist who referred you comments `/approve` here and you're in.
         No referral? [Apply to the open call](?template=apply.yml) instead.
   - type: input

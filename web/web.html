@@ -9,36 +9,28 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="netartland">
+  <meta name="apple-mobile-web-app-title" content="NetArtLand">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page wide">
-    <header class="card head">
-      <h1><a href="./">netart.land</a></h1>
-      <p class="tagline">the web: who brought in whom</p>
-      <nav>
-        <a href="./">home</a>
-        <a href="#" id="random-link">random</a>
-        <a href="open-call.html">open call</a>
-        <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">join</a>
-      </nav>
-    </header>
+  <main class="page card">
+    <h1><a href="./">netart.land</a></h1>
+    <p>Every net artist here was brought in by another. Tap anyone to see their work and who they brought in, or pick a <a href="#" id="random-link">random artist</a>.</p>
 
-    <section id="web" class="card" aria-label="The web of artists">
+    <section id="web" aria-label="The web of artists">
       <svg id="graph" role="img" aria-label="Graph of artists and who brought them in"></svg>
-      <p class="legend"><span class="line solid"></span> referred <span class="line dashed"></span> welcomed from the open call <span class="ring-seed"></span> seed</p>
+      <p class="legend"><span><span class="line solid"></span> referred</span> <span><span class="line dashed"></span> welcomed from the open call</span> <span><span class="ring-seed"></span> seed</span></p>
     </section>
 
-    <section id="list" class="card" aria-label="All artists">
-      <h2>everyone</h2>
+    <section id="list" aria-label="All artists">
+      <h2>Everyone</h2>
       <ul id="everyone" class="people"></ul>
     </section>
 
-    <p class="small"><a href="https://github.com/netartland/netartland.github.io#readme">How netartland works</a>.</p>
-  </div>
+    <p class="small"><a href="./">← netart.land</a> · <a href="open-call.html">open call</a> · <a href="https://github.com/netartland/netartland.github.io#readme">how netart.land works</a></p>
+  </main>
 
   <aside id="panel" class="card" hidden>
     <button id="close" aria-label="Close">×</button>

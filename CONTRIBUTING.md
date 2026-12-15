@@ -1,8 +1,8 @@
-# Contributing to netartland
+# Contributing to netart.land
 
 ## Join with a referral
 
-**Without git:** open [**Join netartland**](https://github.com/netartland/netartland.github.io/issues/new?template=join.yml), fill in the form, and ask the artist who referred you to comment `/approve` on it.
+**Without git:** open [**Join netart.land**](https://github.com/netartland/netartland.github.io/issues/new?template=join.yml), fill in the form, and ask the artist who referred you to comment `/approve` on it.
 
 **With git:**
 
@@ -13,11 +13,11 @@
 
 ## No referral? Apply to the open call
 
-Open [**the apply page**](https://netart.land/apply.html). Your application appears on the [open call page](https://netart.land/open-call.html) for 30 days, where any artist in netartland can adopt you.
+Open [**the apply page**](https://netart.land/apply.html). Your application appears on the [open call page](https://netart.land/open-call.html) for 30 days, where any artist in netart.land can adopt you.
 
 ## Refer someone
 
-Send them the "Join netartland" link and your GitHub username. When their issue appears, comment `/approve` on it. Each referral uses one of your invites.
+Send them the "Join netart.land" link and your GitHub username. When their issue appears, comment `/approve` on it. Each referral uses one of your invites.
 
 ## Adopt someone from the open call
 
@@ -35,7 +35,7 @@ Each work looks like this. `year` is optional:
 { "title": "cursor garden", "url": "https://cursorgarden.neocities.org", "year": 2026 }
 ```
 
-## Host your work on netartland
+## Host your work on netart.land
 
 Put your pages in `artists/<your-username>/`, up to 50 MB in total, and add them to your works with a relative link:
 
@@ -52,7 +52,7 @@ Paste this on your own site and replace `YOUR-USERNAME`:
 ```html
 <p class="netartland-ring">
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev">←</a>
-  <a href="https://netart.land/web.html#YOUR-USERNAME">netartland</a>
+  <a href="https://netart.land/web.html#YOUR-USERNAME">netart.land</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=random">random</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next">→</a>
 </p>

@@ -52,7 +52,7 @@ fetch('data.json')
       el.textContent = a.name;
       return el;
     };
-    box.querySelector('.count').textContent = `${artists.length} ${artists.length === 1 ? 'artist' : 'artists'} in netartland`;
+    box.querySelector('.count').textContent = `${artists.length} ${artists.length === 1 ? 'artist' : 'artists'} in netart.land`;
     const latest = artists.filter((a) => a.joined).sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 3);
     const list = box.querySelector('ol');
     for (const a of latest) {

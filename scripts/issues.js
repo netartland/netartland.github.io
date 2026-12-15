@@ -1,8 +1,8 @@
 // Handles the two issue forms, so artists can join without using git.
 //
-// "Join netartland" (label: join)
+// "Join netart.land" (label: join)
 //   The referrer comments /approve, and the entry is added to main.
-// "Apply to netartland" (label: open-call)
+// "Apply to netart.land" (label: open-call)
 //   Any listed artist comments /adopt, and the applicant joins as a new seed.
 // "Update your entry" (label: update)
 //   An artist adds or removes works, or changes their bio or support link.
@@ -40,9 +40,9 @@ async function onJoin(issue, entries, newComment) {
   const u = lower(entry.github);
   const referrer = lower(entry.referred_by);
   const problems = [];
-  if (entries.has(u)) problems.push(`@${entry.github} is already in netartland. To change your entry, edit sites/${u}.json.`);
+  if (entries.has(u)) problems.push(`@${entry.github} is already in netart.land. To change your entry, edit sites/${u}.json.`);
   problems.push(...checkEntry(entry, u).map((p) => p.replace(`sites/${u}.json: `, '')));
-  if (referrer && !entries.has(referrer)) problems.push(`${entry.referred_by} isn't in netartland, so they can't refer you. Without a referral, use the open call instead.`);
+  if (referrer && !entries.has(referrer)) problems.push(`${entry.referred_by} isn't in netart.land, so they can't refer you. Without a referral, use the open call instead.`);
   else if (referrer && invitesLeft(referrer, entries) <= 0) problems.push(`${entry.referred_by} has no invites left right now.`);
 
   if (problems.length) {
@@ -51,11 +51,11 @@ async function onJoin(issue, entries, newComment) {
 
   const approving = newComment && /^\/approve\b/m.test(newComment.body) && lower(newComment.user.login) === referrer;
   if (!approving) {
-    return upsertComment(issue.number, `@${entry.referred_by}, @${entry.github} would like to join netartland with your referral. If you'd like to bring them in, comment \`/approve\` on this issue. It uses one of your invites (you have ${invitesLeft(referrer, entries)} left).`);
+    return upsertComment(issue.number, `@${entry.referred_by}, @${entry.github} would like to join netart.land with your referral. If you'd like to bring them in, comment \`/approve\` on this issue. It uses one of your invites (you have ${invitesLeft(referrer, entries)} left).`);
   }
 
   await writeFile(`sites/${u}.json`, toFile(entry), `Welcome ${entry.name}, referred by ${entry.referred_by} (#${issue.number})`);
-  await comment(issue.number, `🌱 Welcome to netartland, @${entry.github}! Your entry is live in a minute or two. To change it later, edit \`sites/${u}.json\`.`);
+  await comment(issue.number, `🌱 Welcome to netart.land, @${entry.github}! Your entry is live in a minute or two. To change it later, edit \`sites/${u}.json\`.`);
   await closeIssue(issue.number);
   await deploy();
 }
@@ -64,7 +64,7 @@ async function onOpenCall(issue, entries, newComment) {
   const entry = entryFromIssue(issue, 'open-call');
   const u = lower(entry.github);
   const problems = [];
-  if (entries.has(u)) problems.push(`@${entry.github} is already in netartland.`);
+  if (entries.has(u)) problems.push(`@${entry.github} is already in netart.land.`);
   problems.push(
     ...checkEntry({ ...entry, welcomed_by: 'someone' }, u).map((p) => p.replace(`sites/${u}.json: `, '')),
   );
@@ -95,19 +95,19 @@ async function onOpenCall(issue, entries, newComment) {
     const order = ['name', 'github', 'joined_via', 'welcomed_by', 'joined', 'bio', 'works', 'support'];
     const sorted = Object.fromEntries(order.filter((k) => final[k] !== undefined).map((k) => [k, final[k]]));
     await writeFile(`sites/${u}.json`, toFile(sorted), `Welcome ${entry.name}, a new seed welcomed by ${final.welcomed_by} (#${issue.number})`);
-    await comment(issue.number, `🌱 Welcome to netartland, @${entry.github}! @${final.welcomed_by} adopted you from the open call, and you start a new branch of the web as a seed. Your entry is live in a minute or two.`);
+    await comment(issue.number, `🌱 Welcome to netart.land, @${entry.github}! @${final.welcomed_by} adopted you from the open call, and you start a new branch of the web as a seed. Your entry is live in a minute or two.`);
     await closeIssue(issue.number);
     return deploy();
   }
 
-  return upsertComment(issue.number, `Thanks for applying to netartland! Your application is on the open call page for ${config.open_call_days} days. Any artist in netartland can bring you in by commenting \`/adopt\` here.`);
+  return upsertComment(issue.number, `Thanks for applying to netart.land! Your application is on the open call page for ${config.open_call_days} days. Any artist in netart.land can bring you in by commenting \`/adopt\` here.`);
 }
 
 async function onUpdate(issue, entries) {
   const u = lower(issue.user.login);
   const current = entries.get(u);
   if (!current) {
-    return upsertComment(issue.number, `@${issue.user.login} isn't in netartland yet, so there's no entry to update. To join, ask an artist to invite you, or apply to the open call.`);
+    return upsertComment(issue.number, `@${issue.user.login} isn't in netart.land yet, so there's no entry to update. To join, ask an artist to invite you, or apply to the open call.`);
   }
   const f = parseIssueForm(issue.body);
   const entry = JSON.parse(JSON.stringify(current));

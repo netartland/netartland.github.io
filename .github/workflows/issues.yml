@@ -1,4 +1,4 @@
-# Handles the "Join netartland" and "Apply to netartland" forms, /approve and /adopt.
+# Handles the "Join netart.land" and "Apply to netart.land" forms, /approve and /adopt.
 name: issues
 on:
   issues:

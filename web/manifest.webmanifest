@@ -1,6 +1,6 @@
 {
-  "name": "netartland",
-  "short_name": "netartland",
+  "name": "NetArtLand",
+  "short_name": "NetArtLand",
   "description": "A white hallway of doors. Behind each one is a net artist's website. The hallway is different every visit.",
   "id": "./",
   "start_url": "./",
