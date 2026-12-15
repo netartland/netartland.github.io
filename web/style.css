@@ -114,5 +114,6 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 
 /* The corner button: the map symbol on every page, and a home symbol on the map. */
 .map-button { position: fixed; z-index: 3; top: max(.8rem, env(safe-area-inset-top)); right: max(.8rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid #ccc; background: #fff; color: #1a1a1a; box-shadow: 0 6px 20px rgb(0 0 0 / .06); }
+.map-button, .map-button:visited { color: #111; }
 .map-button:hover { border-color: #666; }
 .map-button svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
