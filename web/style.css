@@ -6,13 +6,13 @@ body {
   margin: 0; padding: max(2rem, env(safe-area-inset-top)) 1rem 3rem;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; line-height: 1.55;
 }
-a { color: inherit; }
+/* Links are plain blue hyperlinks, everywhere. */
+a, a:visited { color: #0000ee; text-decoration: underline; }
 
 /* The page: one card, like the homepage. */
 .card { border: 1px solid #ddd; background: #fff; padding: 1.6rem 1.8rem; box-shadow: 0 20px 60px rgb(0 0 0 / .06); }
 .page { width: min(34rem, 100%); margin: 6vh auto 0; }
 .page h1 { margin: 0 0 .8rem; font-size: 1.2rem; font-weight: 600; }
-.page h1 a { text-decoration: none; }
 .page h2 { margin: 1.4rem 0 .4rem; font-size: .95rem; font-weight: 600; }
 .page h1 + h2 { margin-top: 0; }
 .page p { margin: 0 0 .8rem; }
@@ -63,14 +63,14 @@ a { color: inherit; }
 /* Everyone. */
 .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem 1rem; }
 .people a { display: flex; align-items: center; gap: .6rem; text-decoration: none; padding: .2rem 0; }
-.people a:hover span { text-decoration: underline; }
+.people a span { text-decoration: underline; }
 
 /* The artist panel. */
 #panel { position: fixed; top: 1rem; right: 1rem; bottom: 1rem; width: min(380px, calc(100% - 2rem)); overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / .1); z-index: 2; }
 #close { position: absolute; top: .5rem; right: .8rem; background: none; border: 0; color: #888; font: inherit; font-size: 1.5rem; cursor: pointer; }
 .who { display: flex; align-items: center; gap: 1rem; margin: 0 0 .8rem; }
 .who h2 { margin: 0; font-size: 1.1rem; }
-.who .handle { color: #777; font-size: .85rem; }
+.who .handle { font-size: .85rem; }
 #artist img.thumb { width: 100%; max-height: 200px; object-fit: cover; margin: .2rem 0 .6rem; border: 1px solid #eee; }
 #artist h3 { font-size: .9rem; margin: 1rem 0 .3rem; }
 .bio { color: #444; margin: 0 0 .6rem; }

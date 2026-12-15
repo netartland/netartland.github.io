@@ -44,6 +44,29 @@ const entries = loadEntries();
 
 // Download each artist's GitHub profile picture into the site, so visitors' browsers
 // never contact GitHub and the pictures work offline in the app.
+// When each work was added: the date git first saw its link in the artist's entry.
+// Works that came with the artist's first entry count as part of joining, so they get no date.
+function worksAdded(entry) {
+  const added = new Map();
+  try {
+    const file = `sites/${entry._file}`;
+    const commits = execFileSync('git', ['log', '--reverse', '--format=%H %cs', '--', file], { cwd: ROOT, encoding: 'utf8' })
+      .trim().split('\n').filter(Boolean).map((l) => l.split(' '));
+    const seen = new Set();
+    commits.forEach(([sha, date], i) => {
+      let urls = [];
+      try { urls = JSON.parse(execFileSync('git', ['show', `${sha}:${file}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).works.map((w) => w.url); } catch { return; }
+      for (const u of urls) {
+        if (!seen.has(u) && i > 0) added.set(u, date);
+        seen.add(u);
+      }
+    });
+  } catch {
+    // No git history: no dates, so nothing shows as new.
+  }
+  return added;
+}
+
 async function downloadAvatars(ids) {
   const dir = path.join(OUT, 'avatars');
   fs.mkdirSync(dir, { recursive: true });
@@ -67,7 +90,8 @@ async function downloadAvatars(ids) {
 async function main() {
 const avatars = await downloadAvatars([...entries.entries()]);
 const artists = [...entries.entries()]
-  .map(([id, e]) => ({
+  .map(([id, e]) => [id, e, worksAdded(e)])
+  .map(([id, e, added]) => ({
     id,
     name: e.name,
     github: e.github,
@@ -86,6 +110,7 @@ const artists = [...entries.entries()]
         year: w.year || null,
         dead: !!link.dead,
         archive: link.dead ? `https://web.archive.org/web/${w.url}` : '',
+        added: added.get(w.url) || null,
       };
     }),
     children: [...entries.entries()].filter(([, c]) => parentOf(c) === id).map(([cid]) => cid),
