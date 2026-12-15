@@ -1,4 +1,4 @@
-// The homepage: install help and the recently joined list.
+// The homepage: install help and the latest news (who joined, who added work).
 
 // Chrome, Edge and Android offer an install prompt; show a button for it.
 let installPrompt = null;
@@ -29,7 +29,7 @@ const device = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator
 const mine = document.querySelector(`.install-steps [data-device="${device}"]`);
 if (mine) mine.classList.add('yours');
 
-// Recently joined.
+// The latest news.
 function ago(date) {
   const days = Math.floor((Date.now() - Date.parse(`${date}T12:00:00`)) / 86400000);
   if (days <= 0) return 'today';
@@ -53,17 +53,31 @@ fetch('data.json')
       return el;
     };
     box.querySelector('.count').textContent = `${artists.length} ${artists.length === 1 ? 'artist' : 'artists'} in netart.land`;
-    const latest = artists.filter((a) => a.joined).sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 3);
+    // The latest news: artists joining and artists adding new works, newest first.
+    const news = [
+      ...artists.filter((a) => a.joined).map((a) => ({ date: a.joined, a, kind: 'joined' })),
+      ...artists.flatMap((a) => a.works.filter((w) => w.added).map((w) => ({ date: w.added, a, w, kind: 'work' }))),
+    ].sort((x, y) => y.date.localeCompare(x.date) || (x.kind === 'work' ? -1 : 0) - (y.kind === 'work' ? -1 : 0)).slice(0, 5);
     const list = box.querySelector('ol');
-    for (const a of latest) {
+    for (const { a, w, kind, date } of news) {
       const li = document.createElement('li');
       li.append(link(a));
-      const parent = a.parent && byId.get(a.parent);
-      if (a.joined_via === 'seed') li.append(' · founding seed');
-      else if (parent) li.append(a.joined_via === 'open-call' ? ' · welcomed by ' : ' · referred by ', link(parent));
+      if (kind === 'work') {
+        const work = document.createElement('a');
+        work.href = w.url;
+        work.target = '_blank';
+        work.rel = 'noopener';
+        work.textContent = w.title;
+        li.append(' added ', work);
+      } else {
+        const parent = a.parent && byId.get(a.parent);
+        if (a.joined_via === 'seed') li.append(' joined · founding seed');
+        else if (parent) li.append(' joined · ', a.joined_via === 'open-call' ? 'welcomed by ' : 'referred by ', link(parent));
+        else li.append(' joined');
+      }
       const when = document.createElement('span');
       when.className = 'when';
-      when.textContent = ` · ${ago(a.joined)}`;
+      when.textContent = ` · ${ago(date)}`;
       li.append(when);
       list.append(li);
     }
