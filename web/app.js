@@ -49,8 +49,8 @@ function layout() {
   nodes.forEach((n) => { n.vx = 0; n.vy = 0; });
 
   let alpha = 1;
-  let settled = false;
-  const tick = () => {
+  // One step of the layout: artists push apart, and lines pull each artist towards whoever brought them in.
+  const step = () => {
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       for (let j = i + 1; j < nodes.length; j++) {
@@ -79,15 +79,18 @@ function layout() {
       n.x += n.vx; n.y += n.vy;
       n.vx *= 0.6; n.vy *= 0.6;
     }
-    draw();
     alpha *= 0.985;
-    // While the map settles, keep the highlighted artist in the middle, until someone moves the map themselves.
-    if (follow) centreOnFocus();
+  };
+  // Work the whole layout out before showing it, so the map appears already settled.
+  while (alpha > 0.02) step();
+  draw();
+  // After someone drags an artist, let the others move aside, animated.
+  const tick = () => {
+    step();
+    draw();
     if (alpha > 0.02) requestAnimationFrame(tick);
-    else if (!settled) { settled = true; centreOnFocus(); }
   };
   wake = () => { if (alpha <= 0.02) { alpha = 0.3; requestAnimationFrame(tick); } else alpha = Math.max(alpha, 0.3); };
-  tick();
 }
 let wake = () => {};
 
@@ -166,7 +169,6 @@ function startDrag(ev, n) {
   dragStart = { x: ev.clientX, y: ev.clientY };
 }
 svg.addEventListener('pointerdown', (ev) => {
-  follow = false;
   pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
   if (pointers.size === 2) {
     // A second finger: stop dragging and start pinching.
@@ -208,7 +210,6 @@ window.addEventListener('pointercancel', lift);
 svg.addEventListener('gesturestart', (ev) => ev.preventDefault());
 svg.addEventListener('wheel', (ev) => {
   ev.preventDefault();
-  follow = false;
   // Trackpad pinches arrive as wheel events with ctrlKey and small steps.
   const k = ev.ctrlKey ? Math.exp(ev.deltaY * 0.01) : (ev.deltaY > 0 ? 1.1 : 1 / 1.1);
   zoomAt(ev.clientX, ev.clientY, k);
@@ -227,7 +228,6 @@ function avatarHtml(a) {
 
 // map.html#username (from an artist's badge): highlight that artist and centre the map on them.
 let focusId = '';
-let follow = true; // stops once someone pans or zooms
 function focus(id) {
   focusId = byId.has(id) ? id : '';
   nodes.forEach((n) => n.g.classList.toggle('active', n.id === focusId));
@@ -275,5 +275,5 @@ fetch('data.json')
     build();
     layout();
     listEveryone();
-    if (location.hash.length > 1) focus(location.hash.slice(1));
+    if (location.hash.length > 1) { focus(location.hash.slice(1)); centreOnFocus(); }
   });
