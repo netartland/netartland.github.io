@@ -160,7 +160,7 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 - **Installable.** netart.land can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
 - **Latest news.** The homepage shows how many artists are in netart.land and the five latest happenings: who joined, with who brought them in, and who added a new work, linking straight to it. It's worked out from the entries and git history, so there's no database.
 - **The map.** A separate page, `map.html`, draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds like a family tree. Click a picture to see that artist's works. Profile pictures are downloaded when the site is built, so visitors' browsers never contact GitHub. (Old `web.html` links still work and go to the map.)
-- **The map button.** Every page has a map symbol in the top right corner that opens the map, so you can jump to another artist from anywhere.
+- **The map button.** Every page has a map symbol in the top right corner that opens the map, so you can jump to another artist from anywhere. On the map, a home symbol takes its place.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
 - **Webring-style navigation:**
   - **previous** goes to whoever referred this artist
