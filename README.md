@@ -156,9 +156,10 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 
 ## Exploring the map
 
-- **The homepage** explains netart.land, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
+- **netart.land opens on a random artwork.** Every visit to https://netart.land (and every launch of the installed app) lands on a random work by a random artist, never the same one twice in a row. Art comes first.
+- **The info page**, `info.html` (the house button and every "netart.land" link), explains netart.land, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
 - **Installable.** netart.land can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
-- **Latest news.** The homepage shows how many artists are in netart.land and the five latest happenings: who joined, with who brought them in, and who added a new work, linking straight to it. It's worked out from the entries and git history, so there's no database.
+- **Latest news.** The info page shows how many artists are in netart.land and the five latest happenings: who joined, with who brought them in, and who added a new work, linking straight to it. It's worked out from the entries and git history, so there's no database.
 - **The map.** A separate page, `map.html`, draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds like a family tree. Click a picture to go straight to that artist's art, so moving around netart.land is art after art. Opening the map from an artist's badge centres it on that artist. Below the map, **everyone** lists all the artists with a search box; click a name to open their profile.
 - **Profiles.** `artist.html#username` shows an artist's picture, bio, all their works, who brought them in and who they brought in, and their support link.
 - **The map button.** Every page has a map symbol in the top right corner that opens the map, so you can jump to another artist from anywhere. On the map, a home symbol takes its place.
@@ -288,7 +289,8 @@ scripts/
   validate.js, automerge.js, issues.js, housekeeping.js, linkcheck.js
   build.js                    builds the site into _site/
 web/
-  index.html, home.js         the homepage
+  index.html                  the front door: opens a random artwork
+  info.html, home.js          the info page: what netart.land is, latest news, install help
   hallway.html, hallway.js    the experimental hallway of doors (unlinked)
   map.html, app.js            the map and artist pages
   vendor/three/               three.js, kept in the repo so the site needs no outside services

@@ -48,7 +48,7 @@
       const work = target.works.find((w) => !w.dead) || target.works[0];
       const url = work.dead && work.archive ? work.archive : work.url;
       location.replace(/^https?:/.test(url) ? url : `./${url}`);
-    }).catch(() => location.replace('./'));
+    }).catch(() => location.replace('info.html'));
   </script>
 </body>
 </html>

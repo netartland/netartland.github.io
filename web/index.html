@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>netart.land</title>
-  <meta name="description" content="A map of net artists, grown by invitation.">
+  <meta name="description" content="A map of net artists, grown by invitation. Every visit opens on a random artwork.">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
@@ -15,59 +15,35 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="map-button" href="map.html" aria-label="Open the map" title="the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>
-  <main id="info" class="page card">
-    <h1>netart.land</h1>
-
-    <section id="recent" aria-label="Latest news" hidden>
-      <p class="count"></p>
-      <ol></ol>
-    </section>
-
-    <p>Every net artist was invited by another artist, so netart.land grows like a family tree. You can see that tree on <a href="map.html">the map</a>, or browse <a href="map.html#everyone">everyone</a> as a list.</p>
-
-    <details id="install-section">
-      <summary>Install the app</summary>
-      <div class="install-body">
-      <p>Keep netart.land on your phone or computer. It opens full screen, like an app, and it's free, with no app store.</p>
-      <p><button id="install" hidden>Install Net Art Land</button></p>
-      <dl class="install-steps">
-        <div data-device="ios">
-          <dt>iPhone or iPad</dt>
-          <dd>Open netart.land in <strong>Safari</strong>, tap the <strong>Share</strong> button (the square with an arrow), then tap <strong>Add to Home Screen</strong> and <strong>Add</strong>.</dd>
-        </div>
-        <div data-device="android">
-          <dt>Android</dt>
-          <dd>In <strong>Chrome</strong>, tap the <strong>⋮</strong> menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</dd>
-        </div>
-        <div data-device="mac-safari">
-          <dt>Mac with Safari</dt>
-          <dd>Choose <strong>File → Add to Dock</strong>.</dd>
-        </div>
-        <div data-device="desktop">
-          <dt>Computer with Chrome or Edge</dt>
-          <dd>Click the <strong>install icon</strong> at the right end of the address bar, or open the browser menu and choose <strong>Install Net Art Land</strong>.</dd>
-        </div>
-      </dl>
-      </div>
-    </details>
-
-    <h2>Are you a net artist?</h2>
-    <p>If someone in netart.land knows you, ask them to <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">invite you</a>. If not, you can <a href="apply.html">apply to the open call</a>. Already in? <a href="update.html">Add work or update your entry</a>.</p>
-    <p class="small"><a href="https://github.com/netartland/netartland.github.io#readme">How netart.land works</a>.</p>
-  </main>
-
-  <script src="home.js"></script>
+  <!--
+    netart.land opens on a random artwork: a random artist, then one of their works
+    that's still online (or its archived copy), never the one you were just sent to.
+    What netart.land is, who just joined and how to install the app are on info.html.
+  -->
+  <main class="page card"><p id="msg">finding a random artwork…</p><p class="small"><a href="info.html">what is netart.land?</a></p></main>
   <script>
-    // Keep the app up to date: when a new version has downloaded, reload once to show it.
-    if ('serviceWorker' in navigator) {
-      const hadVersion = !!navigator.serviceWorker.controller;
-      let reloaded = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (hadVersion && !reloaded) { reloaded = true; location.reload(); }
-      });
-      navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
-    }
+    // Keep the installed app up to date, as on every page.
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+    const pick = (l) => l[Math.floor(Math.random() * l.length)];
+    const href = (w) => {
+      const url = w.dead && w.archive ? w.archive : w.url;
+      return /^https?:/.test(url) ? url : `./${url}`;
+    };
+    fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ artists }) => {
+      const last = sessionStorage.getItem('netartland-random-last');
+      const withWorks = artists.filter((a) => a.works.length);
+      let target = null;
+      for (let tries = 0; tries < 10 && withWorks.length; tries++) {
+        const a = pick(withWorks);
+        const online = a.works.filter((w) => !w.dead || w.archive);
+        target = href(pick(online.length ? online : a.works));
+        if (target !== last) break;
+      }
+      if (!target) { location.replace('info.html'); return; }
+      sessionStorage.setItem('netartland-random-last', target);
+      location.replace(target);
+    }).catch(() => location.replace('info.html'));
   </script>
+  <noscript><p><a href="info.html">What is netart.land?</a></p></noscript>
 </body>
 </html>

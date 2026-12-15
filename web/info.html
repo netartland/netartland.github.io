@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>netart.land</title>
+  <meta name="description" content="netart.land: a map of net artists, grown by invitation. How it works, who just joined, and how to install the app.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Net Art Land">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="map-button" href="map.html" aria-label="Open the map" title="the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>
+  <main id="info" class="page card">
+    <h1>netart.land</h1>
+
+    <section id="recent" aria-label="Latest news" hidden>
+      <p class="count"></p>
+      <ol></ol>
+    </section>
+
+    <p>Every net artist was invited by another artist, so netart.land grows like a family tree. You can see that tree on <a href="map.html">the map</a>, or browse <a href="map.html#everyone">everyone</a> as a list.</p>
+
+    <details id="install-section">
+      <summary>Install the app</summary>
+      <div class="install-body">
+      <p>Keep netart.land on your phone or computer. It opens full screen, like an app, and it's free, with no app store.</p>
+      <p><button id="install" hidden>Install Net Art Land</button></p>
+      <dl class="install-steps">
+        <div data-device="ios">
+          <dt>iPhone or iPad</dt>
+          <dd>Open netart.land in <strong>Safari</strong>, tap the <strong>Share</strong> button (the square with an arrow), then tap <strong>Add to Home Screen</strong> and <strong>Add</strong>.</dd>
+        </div>
+        <div data-device="android">
+          <dt>Android</dt>
+          <dd>In <strong>Chrome</strong>, tap the <strong>⋮</strong> menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</dd>
+        </div>
+        <div data-device="mac-safari">
+          <dt>Mac with Safari</dt>
+          <dd>Choose <strong>File → Add to Dock</strong>.</dd>
+        </div>
+        <div data-device="desktop">
+          <dt>Computer with Chrome or Edge</dt>
+          <dd>Click the <strong>install icon</strong> at the right end of the address bar, or open the browser menu and choose <strong>Install Net Art Land</strong>.</dd>
+        </div>
+      </dl>
+      </div>
+    </details>
+
+    <h2>Are you a net artist?</h2>
+    <p>If someone in netart.land knows you, ask them to <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">invite you</a>. If not, you can <a href="apply.html">apply to the open call</a>. Already in? <a href="update.html">Add work or update your entry</a>.</p>
+    <p class="small"><a href="https://github.com/netartland/netartland.github.io#readme">How netart.land works</a>.</p>
+  </main>
+
+  <script src="home.js"></script>
+  <script>
+    // Keep the app up to date: when a new version has downloaded, reload once to show it.
+    if ('serviceWorker' in navigator) {
+      const hadVersion = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadVersion && !reloaded) { reloaded = true; location.reload(); }
+      });
+      navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+    }
+  </script>
+</body>
+</html>
