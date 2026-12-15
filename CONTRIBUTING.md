@@ -50,24 +50,20 @@ Pull requests from your own account that only touch your folder merge by themsel
 Paste this just before `</body>` on your own pages and replace `YOUR-USERNAME`:
 
 ```html
-<!-- netart.land badge: a small row of links in the corner -->
+<!-- netart.land badge: three small icons in the corner (info, map, random) -->
 <nav aria-label="netart.land" style="position:fixed;right:10px;bottom:8px;z-index:2147483647;display:flex;align-items:center;gap:6px;font:14px/1 ui-monospace,Menlo,monospace;opacity:.5">
-  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev" title="who brought this artist in" style="color:inherit;text-decoration:none;padding:4px">←</a>
-  <a href="https://netart.land/map.html#YOUR-USERNAME" title="this artist on the netart.land map" style="color:inherit;text-decoration:none;padding:4px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>
-  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=work" onclick="this.href+='&at='+encodeURIComponent(location.href)" title="this artist's next work" style="color:inherit;text-decoration:none;padding:4px">↻</a>
-  <a href="https://netart.land/random" title="a random page" style="color:inherit;text-decoration:none;padding:4px">⤨</a>
-  <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next" title="someone this artist brought in" style="color:inherit;text-decoration:none;padding:4px">→</a>
+  <a href="https://netart.land/info.html" title="what is netart.land?" style="color:inherit;text-decoration:none;padding:4px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="display:block" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></a>
+  <a href="https://netart.land/map.html#YOUR-USERNAME" title="this artist on the netart.land map" style="color:inherit;text-decoration:none;padding:4px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="display:block" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></a>
+  <a href="https://netart.land/random/" title="a random artwork" style="color:inherit;text-decoration:none;padding:4px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="display:block" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.8l2.4 4.4c1.1 1.8 2.3 2.8 4.3 2.8H21M3 17h3.5c2 0 3.2-1 4.3-2.8M13.2 9.8c1.1-1.8 2.3-2.8 4.3-2.8H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></svg></a>
 </nav>
 <script src="https://netart.land/badge.js" defer></script>
 ```
 
-It's a small, faded row of five symbols in the bottom-right corner, so it stays out of the way of your work:
+It's three small, faded icons in the bottom-right corner, so they stay out of the way of your work:
 
-- **←** goes to the artist who brought you in
-- **the map symbol** opens the netart.land map, centred on you
-- **↻** goes to your next work, in the order of your works list, and back to the first after the last
-- **⤨** goes to a random page by anyone in netart.land
-- **→** goes to one of the artists you brought in
+- **info** opens what netart.land is
+- **map** opens the netart.land map, centred on you
+- **random** goes to a random artwork by anyone in netart.land
 
 Visitors can **hold the badge for a moment, then drag it** anywhere on the screen if it's covering something. The spot is remembered on the next pages they visit. That part comes from the `badge.js` line; without it the badge still works, it just stays in the corner. You can also change its starting position or opacity in the `style`.
 
