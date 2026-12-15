@@ -21,7 +21,7 @@ Send them the "Join netart.land" link and your GitHub username. When their issue
 
 ## Adopt someone from the open call
 
-Browse the [open call page](https://netart.land/open-call.html), open an application you love, and comment `/adopt`. They start a new branch of the web as a seed, and it uses one of your invites.
+Browse the [open call page](https://netart.land/open-call.html), open an application you love, and comment `/adopt`. They start a new island on the map as a seed, and it uses one of your invites.
 
 ## Change your entry
 
@@ -52,7 +52,7 @@ Paste this on your own site and replace `YOUR-USERNAME`:
 ```html
 <p class="netartland-ring">
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=prev">←</a>
-  <a href="https://netart.land/web.html#YOUR-USERNAME">netart.land</a>
+  <a href="https://netart.land/map.html#YOUR-USERNAME">netart.land</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=random">random</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next">→</a>
 </p>

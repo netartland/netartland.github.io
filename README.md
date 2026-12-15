@@ -17,7 +17,7 @@ There's no ad network, no database and no server, and nobody acts as gatekeeper.
 - [No referral? The open call](#no-referral-the-open-call)
 - [Entries](#entries)
 - [Hosting your work on netart.land](#hosting-your-work-on-netartland)
-- [Exploring the web](#exploring-the-web)
+- [Exploring the map](#exploring-the-map)
 - [Rules of growth](#rules-of-growth)
 - [Autonomy](#autonomy)
 - [Supporting artists](#supporting-artists)
@@ -41,7 +41,7 @@ the referrer comments /approve on the issue, or approves the pull request
         ↓
 an Action adds the entry to main
         ↓
-GitHub Pages rebuilds the site, and the new artist appears in the web
+GitHub Pages rebuilds the site, and the new artist appears on the map
 ```
 
 The referral is the approval. There's no voting or maintainer review, because each artist curates the people they bring in. People without a referral go through the [open call](#no-referral-the-open-call) instead.
@@ -84,10 +84,10 @@ Any listed artist can adopt you by commenting `/adopt` on your application. Ther
 
 - Adoption uses one of that artist's invites.
 - An Action turns the application into a pull request and merges it.
-- You join as a **new seed**, a new root in the web with your own branch. The artist who adopted you is recorded as `welcomed_by`, and the graph shows a dotted line between you.
+- You join as a **new seed** and start your own island on the map. The artist who adopted you is recorded as `welcomed_by`, and the map shows a dotted ferry route between you.
 - You can then refer other artists like everyone else.
 
-Open-call artists start their own branches rather than joining the adopter's, so the web keeps growing in new directions instead of staying one scene.
+Open-call artists start their own islands rather than joining the adopter's, so the map keeps growing in new directions instead of staying one scene.
 
 If nobody adopts you within the 30 days, the application is closed with a friendly note, and you can apply again after **3 months**.
 
@@ -154,27 +154,27 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 
 ---
 
-## Exploring the web
+## Exploring the map
 
 - **The homepage** explains netart.land, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
 - **Installable.** netart.land can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
 - **Recently joined.** The homepage shows how many artists are in netart.land and the latest arrivals, with who brought them in and when. It's worked out from the entries and git history, so there's no database.
-- **The web.** A separate page, `web.html`, draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds. Click a picture to see that artist's works. Profile pictures are downloaded when the site is built, so visitors' browsers never contact GitHub.
+- **The map.** `map.html` draws netart.land as land. Each artist has a plot next to whoever brought them in, marked with their GitHub profile picture. A seed and everyone who came in through them form one island, joined by roads. Artists welcomed from the open call start a new island, linked by a dotted ferry route to whoever welcomed them. Tap a plot to see that artist's works. Drag to move around, and pinch, scroll or use the + and − buttons to zoom. The same artists always give the same map, and new arrivals add land at the edges. Profile pictures are downloaded when the site is built, so visitors' browsers never contact GitHub. (Old `web.html` links still work and go to the map.)
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
 - **Webring-style navigation:**
   - **previous** goes to whoever referred this artist
   - **next** picks one of the artists they referred
-  - **random** jumps anywhere in the web
-- **Webring links.** Artists can add previous, next and random links to their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so the web also exists across the artists' actual sites.
+  - **random** jumps anywhere on the map
+- **Webring links.** Artists can add previous, next and random links to their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so the map also connects the artists' actual sites.
 
 ---
 
 ## Rules of growth
 
-These rules shape how the web grows. The numbers live in `config.json` and change only through the process in [Governance](#governance).
+These rules shape how the map grows. The numbers live in `config.json` and change only through the process in [Governance](#governance).
 
 - **Seeds.** The founding artists are the only entries without `referred_by`. Seeds are listed publicly in `GOVERNANCE.md`.
-- **New seeds.** To keep the web from staying one scene and circling back on itself, artists adopted from the [open call](#no-referral-the-open-call) start their own branches as new seeds.
+- **New seeds.** To keep the map from staying one scene and circling back on itself, artists adopted from the [open call](#no-referral-the-open-call) start their own branches as new seeds.
 - **Invites.** Each artist has a limited number of referrals (default **3**). This makes long, winding branches and gives each invite weight.
 - **Invites that come back.** An artist gets a new invite when someone they referred refers someone else, which rewards keeping branches alive.
 - **Dead links.** A weekly Action checks every work's URL. Dead links are labeled and point to their Wayback Machine copy. Artists stay in the graph even if their sites die, so branches never break.
@@ -285,7 +285,7 @@ scripts/
 web/
   index.html, home.js         the homepage
   hallway.html, hallway.js    the experimental hallway of doors (unlinked)
-  web.html, app.js            the graph and artist pages
+  map.html, app.js            the map and artist pages
   vendor/three/               three.js, kept in the repo so the site needs no outside services
   manifest.webmanifest, sw.js, icons/   what makes the site installable as an app
   open-call.html              open applications
