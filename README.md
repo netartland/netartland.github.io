@@ -164,14 +164,9 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 - **Profiles.** `artist.html#username` shows an artist's picture, bio, all their works, who brought them in and who they brought in, and their support link.
 - **The map button.** Every page has a map symbol in the top right corner that opens the map, so you can jump to another artist from anywhere. On the map, a home symbol takes its place.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
-- **Webring-style navigation:**
-  - **previous** goes to whoever referred this artist
-  - **next** picks one of the artists they referred
-  - **random** jumps anywhere on the map
-  - **↻** goes to the same artist's next work, round and round
-  - **Hold the badge, then drag it** anywhere on the screen if it's covering the work. The spot is remembered on the next pages.
+- **The badge.** Every artist page carries three small, faded icons in the corner: **info** (what netart.land is), **map** (the map, centred on this artist) and **random** (a random artwork by anyone). Hold the badge, then drag it anywhere on the screen if it's covering the work; the spot is remembered on the next pages.
 - **A random page.** [netart.land/random](https://netart.land/random) sends you to a random work by a random artist, never the same page twice in a row. Share it anywhere as a "surprise me" link.
-- **Webring links.** Artists can add previous, next and random links to their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so the map also exists across the artists' actual sites.
+- **On artists' own sites.** Artists can paste the same badge on their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so visitors can keep going from anywhere.
 
 ---
 
