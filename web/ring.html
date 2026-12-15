@@ -14,7 +14,7 @@
       ring.html?from=<username>&go=random   → anyone in netartland
     The visitor lands on that artist's first work that's still online.
   -->
-  <main class="page"><p id="msg">finding the next site…</p></main>
+  <main class="page card"><p id="msg">finding the next site…</p></main>
   <script>
     const q = new URLSearchParams(location.search);
     const from = (q.get('from') || '').toLowerCase();
