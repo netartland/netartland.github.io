@@ -30,6 +30,36 @@ document.getElementById('info-button').addEventListener('click', () => info.show
 info.querySelector('.close').addEventListener('click', () => info.close());
 info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
 
+// ---------- installing netartland as an app ----------
+
+// Chrome, Edge and Android offer an install prompt; show a button for it in the popup.
+let installPrompt = null;
+const installButton = document.getElementById('install');
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installButton.hidden = true;
+});
+addEventListener('appinstalled', () => { installButton.hidden = true; });
+
+// List this device's install steps first.
+const ua = navigator.userAgent;
+const device = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+  ? 'ios'
+  : /Android/.test(ua)
+    ? 'android'
+    : /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)
+      ? 'mac-safari'
+      : 'desktop';
+document.querySelector(`.install-steps [data-device="${device}"]`)?.classList.add('yours');
+
 // ---------- where each door leads ----------
 
 function destination(artist) {

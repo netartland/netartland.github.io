@@ -21,6 +21,10 @@ fs.cpSync(path.join(ROOT, 'artists'), path.join(OUT, 'artists'), { recursive: tr
 fs.cpSync(path.join(ROOT, 'sites', 'thumbs'), path.join(OUT, 'thumbs'), { recursive: true });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
+// Give the service worker a new name on every build, so installed apps pick up the new files.
+const sw = path.join(OUT, 'sw.js');
+fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace("'netartland-__BUILD__'", `'netartland-${Date.now().toString(36)}'`));
+
 const linksFile = path.join(ROOT, 'data', 'links.json');
 const links = fs.existsSync(linksFile) ? JSON.parse(fs.readFileSync(linksFile, 'utf8')) : {};
 const entries = loadEntries();
