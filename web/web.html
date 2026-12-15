@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>the web · netartland</title>
+  <title>the web · netart.land</title>
   <meta name="description" content="A web of net artists, grown by referral.">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
@@ -15,37 +15,35 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1><a href="./">netartland</a></h1>
-    <p class="tagline">the web: who brought in whom</p>
-    <nav>
-      <a href="./">home</a>
-      <a href="#" id="random-link">random</a>
-      <a href="open-call.html">open call</a>
-      <a href="https://github.com/netartland/netartland.github.io#joining-netartland">join</a>
-    </nav>
-  </header>
+  <div class="page wide">
+    <header class="card head">
+      <h1><a href="./">netart.land</a></h1>
+      <p class="tagline">the web: who brought in whom</p>
+      <nav>
+        <a href="./">home</a>
+        <a href="#" id="random-link">random</a>
+        <a href="open-call.html">open call</a>
+        <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">join</a>
+      </nav>
+    </header>
 
-  <main>
-    <section id="web" aria-label="The web of artists">
+    <section id="web" class="card" aria-label="The web of artists">
       <svg id="graph" role="img" aria-label="Graph of artists and who brought them in"></svg>
-      <p class="legend"><span class="line solid"></span> referred <span class="line dashed"></span> welcomed from the open call <span class="dot seed"></span> seed</p>
+      <p class="legend"><span class="line solid"></span> referred <span class="line dashed"></span> welcomed from the open call <span class="ring-seed"></span> seed</p>
     </section>
 
-    <aside id="panel" hidden>
-      <button id="close" aria-label="Close">×</button>
-      <div id="artist"></div>
-    </aside>
-
-    <section id="list" aria-label="All artists">
+    <section id="list" class="card" aria-label="All artists">
       <h2>everyone</h2>
-      <ul id="everyone"></ul>
+      <ul id="everyone" class="people"></ul>
     </section>
-  </main>
 
-  <footer>
-    <p>netartland has no owner and no ads. It runs itself on <a href="https://github.com/netartland/netartland.github.io">GitHub</a>.</p>
-  </footer>
+    <p class="small"><a href="https://github.com/netartland/netartland.github.io#readme">How netartland works</a>.</p>
+  </div>
+
+  <aside id="panel" class="card" hidden>
+    <button id="close" aria-label="Close">×</button>
+    <div id="artist"></div>
+  </aside>
 
   <script src="app.js"></script>
   <script>

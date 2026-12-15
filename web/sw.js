@@ -46,6 +46,15 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Everything else (scripts, styles, three.js, icons): the saved copy first.
-  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+  // Everything else (scripts, styles, icons, profile pictures): the saved copy first,
+  // and anything new is saved for next time.
+  e.respondWith(
+    caches.match(e.request).then((r) => r || fetch(e.request).then((res) => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy));
+      }
+      return res;
+    })),
+  );
 });

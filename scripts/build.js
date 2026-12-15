@@ -42,6 +42,30 @@ const linksFile = path.join(ROOT, 'data', 'links.json');
 const links = fs.existsSync(linksFile) ? JSON.parse(fs.readFileSync(linksFile, 'utf8')) : {};
 const entries = loadEntries();
 
+// Download each artist's GitHub profile picture into the site, so visitors' browsers
+// never contact GitHub and the pictures work offline in the app.
+async function downloadAvatars(ids) {
+  const dir = path.join(OUT, 'avatars');
+  fs.mkdirSync(dir, { recursive: true });
+  const saved = new Set();
+  await Promise.all(ids.map(async ([id, e]) => {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const res = await fetch(`https://github.com/${encodeURIComponent(e.github)}.png?size=160`, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok || !(res.headers.get('content-type') || '').startsWith('image/')) return;
+      fs.writeFileSync(path.join(dir, `${id}.png`), Buffer.from(await res.arrayBuffer()));
+      saved.add(id);
+    } catch {
+      // No picture: the site shows the artist's initial instead.
+    }
+  }));
+  return saved;
+}
+
+async function main() {
+const avatars = await downloadAvatars([...entries.entries()]);
 const artists = [...entries.entries()]
   .map(([id, e]) => ({
     id,
@@ -51,6 +75,7 @@ const artists = [...entries.entries()]
     joined: joinedDate(e),
     parent: parentOf(e),
     bio: e.bio || '',
+    avatar: avatars.has(id) ? `avatars/${id}.png` : '',
     thumbnail: e.thumbnail ? `thumbs/${e.thumbnail}` : '',
     support: e.support || '',
     works: e.works.map((w) => {
@@ -68,4 +93,10 @@ const artists = [...entries.entries()]
   .sort((a, b) => lower(a.name).localeCompare(lower(b.name)));
 
 fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify({ built: new Date().toISOString(), artists }, null, 2));
-console.log(`✓ built ${artists.length} artists into _site/`);
+console.log(`✓ built ${artists.length} artists into _site/ (${avatars.size} profile pictures)`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
