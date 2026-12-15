@@ -13,7 +13,7 @@
 
 ## No referral? Apply to the open call
 
-Open [**Apply to netartland**](https://github.com/netartland/netartland.github.io/issues/new?template=apply.yml). Your application appears on the [open call page](https://netart.land/open-call.html) for 30 days, where any artist in netartland can adopt you.
+Open [**the apply page**](https://netart.land/apply.html). Your application appears on the [open call page](https://netart.land/open-call.html) for 30 days, where any artist in netartland can adopt you.
 
 ## Refer someone
 

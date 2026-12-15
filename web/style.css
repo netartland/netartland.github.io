@@ -75,3 +75,22 @@ h2 { font-size: .95rem; font-weight: 600; margin: 0 0 .6rem; }
   .page { margin-top: 0; }
   #panel { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 75vh; border-width: 1px 0 0; }
 }
+
+/* Forms (apply). */
+.form { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
+.form label, .form fieldset { display: grid; gap: .3rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.form label > span, .form legend { font-weight: 600; font-size: .9rem; padding: 0; }
+.form small { color: #777; font-size: .8rem; }
+.form input, .form textarea {
+  font: inherit; font-size: .9rem; padding: .5rem .6rem; border: 1px solid #ccc; background: #fff; color: inherit; width: 100%; border-radius: 0;
+}
+.form input:focus, .form textarea:focus { outline: none; border-color: #111; }
+.form textarea { resize: vertical; }
+.form .work { display: grid; grid-template-columns: 1fr 1.4fr 4.5rem auto; gap: .4rem; margin-top: .4rem; }
+.form button { font: inherit; padding: .55rem 1rem; border: 1px solid #111; background: #111; color: #fff; cursor: pointer; justify-self: start; }
+.form button:hover { background: #333; }
+.form button.quiet { border-color: #ccc; background: #fff; color: #444; padding: .35rem .7rem; font-size: .85rem; }
+.form button.quiet:hover { border-color: #666; }
+.form .work .remove { padding: .3rem .6rem; }
+.form .next { margin: .2rem 0 0; color: #555; font-size: .85rem; }
+@media (max-width: 480px) { .form .work { grid-template-columns: 1fr 4.5rem auto; } .form .work [name="url"] { grid-column: 1 / -1; grid-row: 2; } }
