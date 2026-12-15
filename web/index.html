@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>netartland</title>
   <meta name="description" content="A white hallway of doors. Behind each one is a net artist's website. The hallway is different every visit.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="netartland">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="hallway.css">
   <script type="importmap">
     { "imports": { "three": "./vendor/three/three.module.js" } }
@@ -33,6 +40,9 @@
     </ul>
     <h2>Are you an artist?</h2>
     <p>If someone in netartland knows you, ask them to <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">invite you</a>. If not, you can <a href="open-call.html">apply to the open call</a>.</p>
+    <h2>Keep netartland on your phone or computer</h2>
+    <p id="install-tip">On an iPhone or iPad, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. On Android or a computer, choose <strong>Install</strong> from your browser's menu. It opens full screen, like an app.</p>
+    <p><button id="install" hidden>Install netartland</button></p>
     <p class="small">No ads, no tracking, no owner. <a href="https://github.com/netartland/netartland.github.io#readme">How netartland works</a>.</p>
   </dialog>
 
@@ -46,5 +56,6 @@
   </noscript>
 
   <script type="module" src="hallway.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

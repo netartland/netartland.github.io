@@ -30,6 +30,25 @@ document.getElementById('info-button').addEventListener('click', () => info.show
 info.querySelector('.close').addEventListener('click', () => info.close());
 info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
 
+// ---------- installing netartland as an app ----------
+
+// Chrome, Edge and Android offer an install prompt; show a button for it in the popup.
+let installPrompt = null;
+const installButton = document.getElementById('install');
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installButton.hidden = true;
+});
+addEventListener('appinstalled', () => { installButton.hidden = true; });
+
 // ---------- where each door leads ----------
 
 function destination(artist) {

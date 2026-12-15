@@ -54,3 +54,7 @@ a { color: inherit; }
 body.no-webgl #hallway, body.no-webgl #hint { display: none; }
 
 .noscript { padding: 2rem; }
+
+#install { font: inherit; padding: .45rem 1rem; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+#install:hover { border-color: #666; }
+@media (display-mode: standalone) { #install-tip, #install, #info h2:has(+ #install-tip) { display: none; } }
