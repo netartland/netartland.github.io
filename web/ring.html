@@ -44,11 +44,11 @@
       if (me && go === 'prev' && me.parent) target = byId.get(me.parent);
       else if (me && go === 'next' && me.children.length) target = byId.get(pick(me.children));
       else target = pick(artists.filter((a) => a.id !== from));
-      if (!target) { location.replace(me ? `map.html#${me.id}` : 'map.html'); return; }
+      if (!target) { location.replace(me ? `artist.html#${me.id}` : 'about.html'); return; }
       const work = target.works.find((w) => !w.dead) || target.works[0];
       const url = work.dead && work.archive ? work.archive : work.url;
       location.replace(/^https?:/.test(url) ? url : `./${url}`);
-    }).catch(() => location.replace('info.html'));
+    }).catch(() => location.replace('about.html'));
   </script>
 </body>
 </html>

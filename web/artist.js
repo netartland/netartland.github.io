@@ -1,4 +1,6 @@
 // netart.land: an artist's profile page, artist.html#username.
+// Wrapped so its names don't clash with app.js, which draws the map below the profile.
+(() => {
 
 const box = document.getElementById('profile');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -34,7 +36,7 @@ function show() {
   const a = byId.get(decodeURIComponent(location.hash.slice(1)).toLowerCase());
   if (!a) {
     document.title = 'artist · netart.land';
-    box.innerHTML = '<p>No artist by that name. Find someone under <a href="map.html#everyone">everyone</a>.</p>';
+    box.innerHTML = '<p>No artist by that name. Find someone under <a href="about.html#everyone">everyone</a>.</p>';
     return;
   }
   document.title = `${a.name} · netart.land`;
@@ -60,7 +62,7 @@ function show() {
     <ul class="works">${works}</ul>
     ${a.support ? `<p><a href="${esc(a.support)}" target="_blank" rel="noopener">support ${esc(a.name)} ♥</a></p>` : ''}
     ${kids.length ? `<h2>Brought in</h2><ul class="people">${kids.map((k) => `<li><a href="${profile(k)}">${avatar(k)}<span>${esc(k.name)}</span></a></li>`).join('')}</ul>` : ''}
-    <p class="small"><a href="map.html#${esc(a.id)}">${esc(a.name)} on the map</a> · <a href="update.html">Is this you? Add work or update your entry</a></p>`;
+    <p class="small"><a href="update.html">Is this you? Add work or update your entry</a></p>`;
   scrollTo(0, 0);
 }
 
@@ -69,3 +71,4 @@ fetch('data.json')
   .then((data) => { artists = data.artists; show(); })
   .catch(() => { box.innerHTML = '<p>Couldn\'t load this artist. Try again in a moment.</p>'; });
 addEventListener('hashchange', show);
+})();

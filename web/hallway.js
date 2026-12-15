@@ -87,7 +87,7 @@ function showRecent(all) {
   const byId = new Map(all.map((a) => [a.id, a]));
   const link = (a) => {
     const el = document.createElement('a');
-    el.href = `map.html#${a.id}`;
+    el.href = `artist.html#${a.id}`;
     el.textContent = a.name;
     return el;
   };

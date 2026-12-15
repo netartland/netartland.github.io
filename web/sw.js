@@ -4,7 +4,7 @@
 
 const CACHE = 'netartland-__BUILD__';
 const SHELL = [
-  './', 'index.html', 'info.html', 'home.js',
+  './', 'index.html', 'about.html', 'info.html', 'home.js',
   'map.html', 'web.html', 'random/', 'badge.js', 'app.js', 'artist.html', 'artist.js', 'style.css', 'open-call.html', 'apply.html', 'update.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
 ];
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(e.request, copy));
           return res;
         })
-        .catch(() => caches.match(e.request).then((r) => r || caches.match('info.html'))),
+        .catch(() => caches.match(e.request).then((r) => r || caches.match('about.html'))),
     );
     return;
   }
