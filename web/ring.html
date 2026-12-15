@@ -12,6 +12,7 @@
       ring.html?from=<username>&go=prev     → the artist who brought them in
       ring.html?from=<username>&go=next     → one of the artists they brought in
       ring.html?from=<username>&go=random   → anyone in netart.land
+      ring.html?from=<username>&go=work&at=<page> → the same artist's next work after <page>, round and round
     The visitor lands on that artist's first work that's still online.
   -->
   <main class="page card"><p id="msg">finding the next site…</p></main>
@@ -23,6 +24,22 @@
     fetch('data.json').then((r) => r.json()).then(({ artists }) => {
       const byId = new Map(artists.map((a) => [a.id, a]));
       const me = byId.get(from);
+      const hrefOf = (w) => { const u = w.dead && w.archive ? w.archive : w.url; return /^https?:/.test(u) ? u : `./${u}`; };
+      // The same artist's next work: find the page the visitor is on in their works, and go to the one after it.
+      if (me && go === 'work' && me.works.length) {
+        // Compare pages by address: path only for works hosted on netart.land, host and path for works elsewhere.
+        const norm = (u, withHost) => { try { const x = new URL(u, location.href); const path = x.pathname.replace(/\/(index\.html?)?$/, ''); return withHost ? `${x.host.replace(/^www\./, '')}${path}` : path; } catch { return u; } };
+        const at = q.get('at') || document.referrer || '';
+        const i = me.works.findIndex((w) => {
+          const elsewhere = /^https?:/.test(w.url);
+          return norm(w.url, elsewhere) === norm(at, elsewhere);
+        });
+        const live = (j) => !me.works[j].dead || me.works[j].archive;
+        let j = i;
+        for (let n = 0; n < me.works.length; n++) { j = (j + 1) % me.works.length; if (live(j)) break; }
+        location.replace(hrefOf(me.works[j < 0 ? 0 : j]));
+        return;
+      }
       let target;
       if (me && go === 'prev' && me.parent) target = byId.get(me.parent);
       else if (me && go === 'next' && me.children.length) target = byId.get(pick(me.children));
