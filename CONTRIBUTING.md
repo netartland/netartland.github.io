@@ -58,6 +58,7 @@ Paste this just before `</body>` on your own pages and replace `YOUR-USERNAME`:
   <a href="https://netart.land/random" title="a random page" style="color:inherit;text-decoration:none;padding:4px">⤨</a>
   <a href="https://netart.land/ring.html?from=YOUR-USERNAME&go=next" title="someone this artist brought in" style="color:inherit;text-decoration:none;padding:4px">→</a>
 </nav>
+<script src="https://netart.land/badge.js" defer></script>
 ```
 
 It's a small, faded row of five symbols in the bottom-right corner, so it stays out of the way of your work:
@@ -68,7 +69,7 @@ It's a small, faded row of five symbols in the bottom-right corner, so it stays 
 - **⤨** goes to a random page by anyone in netart.land
 - **→** goes to one of the artists you brought in
 
-Change the position or opacity in the `style` if it sits on top of something important.
+Visitors can **hold the badge for a moment, then drag it** anywhere on the screen if it's covering something. The spot is remembered on the next pages they visit. That part comes from the `badge.js` line; without it the badge still works, it just stays in the corner. You can also change its starting position or opacity in the `style`.
 
 ## Check your changes locally
 

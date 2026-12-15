@@ -167,6 +167,7 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
   - **next** picks one of the artists they referred
   - **random** jumps anywhere on the map
   - **↻** goes to the same artist's next work, round and round
+  - **Hold the badge, then drag it** anywhere on the screen if it's covering the work. The spot is remembered on the next pages.
 - **A random page.** [netart.land/random](https://netart.land/random) sends you to a random work by a random artist, never the same page twice in a row. Share it anywhere as a "surprise me" link.
 - **Webring links.** Artists can add previous, next and random links to their own sites (see [`CONTRIBUTING.md`](CONTRIBUTING.md#add-the-webring-to-your-site)), so the map also exists across the artists' actual sites.
 
