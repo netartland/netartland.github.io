@@ -24,8 +24,13 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 #recent .count { margin: 0 0 .4rem; color: #222; font-weight: 600; }
 #recent ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .1rem; }
 #recent .when { color: #999; }
-#install-section { margin: 1.2rem 0; padding: 1rem 1.2rem; border: 1px solid #e2e2e2; background: #fafafa; }
-#install-section h2 { margin-top: 0; }
+/* "Install the app": a link that opens the steps, closed to begin with. */
+#install-section { margin: 1.2rem 0; }
+#install-section summary { display: inline; cursor: pointer; color: #0000ee; text-decoration: underline; list-style: none; }
+#install-section summary::-webkit-details-marker { display: none; }
+#install-section summary::after { content: " ▸"; text-decoration: none; display: inline-block; margin-left: .3em; }
+#install-section[open] summary::after { content: " ▾"; }
+#install-section .install-body { margin-top: .8rem; padding: 1rem 1.2rem; border: 1px solid #e2e2e2; background: #fafafa; }
 #install { font: inherit; padding: .45rem 1rem; border: 1px solid #bbb; background: #fff; cursor: pointer; }
 #install:hover { border-color: #666; }
 .install-steps { margin: 0; display: flex; flex-direction: column; gap: .7rem; }
