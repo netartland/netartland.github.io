@@ -1,0 +1,17 @@
+{
+  "name": "Open Call Test",
+  "github": "netartland-opencall-test",
+  "welcomed_by": "netartland",
+  "joined_via": "open-call",
+  "joined": "2026-12-15",
+  "bio": "a test artist who joined through the open call",
+  "works": [
+    {
+      "title": "test postcard",
+      "url": "/artists/netartland-opencall-test/test-postcard/",
+      "year": 2026
+    }
+  ],
+  "thumbnail": "",
+  "support": ""
+}
