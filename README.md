@@ -1,8 +1,8 @@
-# netartland
+# netart.land
 
 **A web of net artists, grown by referral.**
 
-netartland is a community directory of net art. Artists join mainly when an artist who is already in refers them, so the directory grows like a branching web. People without a referral can apply through an open call, and any artist already in can welcome them. Every new artist's referrer is recorded, and the site draws the whole web as a graph you can explore.
+netart.land is a community directory of net art. Artists join mainly when an artist who is already in refers them, so the directory grows like a branching web. People without a referral can apply through an open call, and any artist already in can welcome them. Every new artist's referrer is recorded, and the site draws the whole web as a graph you can explore.
 
 There's no ad network, no database and no server, and nobody acts as gatekeeper. The site is static files in a GitHub repo. GitHub Actions handle submissions, checks, merging and deploys, and the community governs itself through rules written down in the repo.
 
@@ -13,10 +13,10 @@ There's no ad network, no database and no server, and nobody acts as gatekeeper.
 ## Contents
 
 - [How it works](#how-it-works)
-- [Joining netartland](#joining-netartland)
+- [Joining netart.land](#joining-netartland)
 - [No referral? The open call](#no-referral-the-open-call)
 - [Entries](#entries)
-- [Hosting your work on netartland](#hosting-your-work-on-netartland)
+- [Hosting your work on netart.land](#hosting-your-work-on-netartland)
 - [Exploring the web](#exploring-the-web)
 - [Rules of growth](#rules-of-growth)
 - [Autonomy](#autonomy)
@@ -48,9 +48,9 @@ The referral is the approval. There's no voting or maintainer review, because ea
 
 ---
 
-## Joining netartland
+## Joining netart.land
 
-The usual way in is a referral from someone already in netartland. There are two ways to submit one. If you don't know anyone in netartland yet, apply through the [open call](#no-referral-the-open-call).
+The usual way in is a referral from someone already in netart.land. There are two ways to submit one. If you don't know anyone in netart.land yet, apply through the [open call](#no-referral-the-open-call).
 
 ### With git
 
@@ -61,7 +61,7 @@ The usual way in is a referral from someone already in netartland. There are two
 
 ### Without git: the issue form
 
-1. Open **Issues → New issue → "Join netartland"**.
+1. Open **Issues → New issue → "Join netart.land"**.
 2. Fill in the form, including your referrer.
 3. An Action checks your entry and asks your referrer to approve. If something's missing, edit the issue and it checks again.
 4. Your referrer comments `/approve` on the issue, and you're in. The site updates a minute or two later.
@@ -72,9 +72,9 @@ You need a free GitHub account either way. That's how referrals are verified.
 
 ## No referral? The open call
 
-Anyone can apply to join, even without knowing anyone in netartland.
+Anyone can apply to join, even without knowing anyone in netart.land.
 
-1. Open **Issues → New issue → "Apply to netartland"**.
+1. Open **Issues → New issue → "Apply to netart.land"**.
 2. Fill in the form: your name, your work, and a few words about what you make.
 3. The application stays open for **30 days**, labeled `open-call`. Applications are listed on the site's **open call** page, so listed artists can find them.
 
@@ -125,7 +125,7 @@ Each artist is one JSON file in `sites/`. Having one file per artist means submi
 | `joined_via` | yes | `seed`, `referral` or `open-call`. Filled in automatically by the Action |
 | `joined` | no | The date you joined, like `2026-12-15`. Filled in automatically. If it's missing, the date git first saw your file is used |
 | `bio` | no | One line about you |
-| `works` | yes, at least one | A list of works. Each `url` can be an external site or a page hosted on netartland |
+| `works` | yes, at least one | A list of works. Each `url` can be an external site or a page hosted on netart.land |
 | `thumbnail` | no | Image in `sites/thumbs/`, size-limited |
 | `support` | no | Ko-fi, Patreon, a shop, a commissions page and so on |
 
@@ -133,9 +133,9 @@ Each artist is one JSON file in `sites/`. Having one file per artist means submi
 
 ---
 
-## Hosting your work on netartland
+## Hosting your work on netart.land
 
-If you don't have your own site, you can host pages on netartland itself, in your own folder:
+If you don't have your own site, you can host pages on netart.land itself, in your own folder:
 
 ```
 artists/
@@ -156,9 +156,9 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 
 ## Exploring the web
 
-- **The homepage** explains netartland, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
-- **Installable.** netartland can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
-- **Recently joined.** The homepage shows how many artists are in netartland and the latest arrivals, with who brought them in and when. It's worked out from the entries and git history, so there's no database.
+- **The homepage** explains netart.land, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
+- **Installable.** netart.land can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
+- **Recently joined.** The homepage shows how many artists are in netart.land and the latest arrivals, with who brought them in and when. It's worked out from the entries and git history, so there's no database.
 - **The web.** A separate page, `web.html`, draws every artist as their GitHub profile picture, with lines to who brought them in, spreading out from the seeds. Click a picture to see that artist's works. Profile pictures are downloaded when the site is built, so visitors' browsers never contact GitHub.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
 - **Webring-style navigation:**
@@ -184,7 +184,7 @@ These rules shape how the web grows. The numbers live in `config.json` and chang
 
 ## Autonomy
 
-netartland is designed to keep running even if nobody is actively looking after it.
+netart.land is designed to keep running even if nobody is actively looking after it.
 
 ### Everything recurring is automated
 
@@ -212,11 +212,11 @@ netartland is designed to keep running even if nobody is actively looking after 
 
 ## Supporting artists
 
-netartland doesn't run ads. Display ads earn very little on a site this size, ad networks often refuse to run next to experimental art, and they track visitors.
+netart.land doesn't run ads. Display ads earn very little on a site this size, ad networks often refuse to run next to experimental art, and they track visitors.
 
 Instead:
 
-- **Support links.** Every entry can include a `support` link, so visitors pay artists directly and netartland handles no money.
+- **Support links.** Every entry can include a `support` link, so visitors pay artists directly and netart.land handles no money.
 - **A collective fund (optional, later).** An Open Collective page, held by a fiscal host, could accept donations. All money is public. Spending, for example on grants, commissions or online shows, is proposed in a public issue and approved by 2 org owners.
 - **Direct sponsorship (optional, later).** A clearly labeled "supported by" spot sold directly to a gallery, festival or press, with no ad network or tracking. Income goes into the collective fund.
 - **Web Monetization (optional).** Artists' hosted pages can support the open Web Monetization standard.
@@ -225,9 +225,9 @@ Instead:
 
 ## The address
 
-netartland lives at **https://netart.land**. It's served by GitHub Pages from this repo, and `netartland.github.io` redirects there.
+netart.land lives at **https://netart.land**. It's served by GitHub Pages from this repo, and `netartland.github.io` redirects there.
 
-**Looking after the domain.** The domain is the one part of netartland that needs a person and a payment.
+**Looking after the domain.** The domain is the one part of netart.land that needs a person and a payment.
 
 - It's registered with auto-renew on, paid for as many years ahead as the registrar allows.
 - 2 or 3 org owners can log in to the registrar account.
@@ -261,8 +261,8 @@ If the domain ever lapses, remove the custom domain in **Settings → Pages**. T
 
 ```
 .github/
-  ISSUE_TEMPLATE/join.yml     the "Join netartland" issue form (with a referral)
-  ISSUE_TEMPLATE/apply.yml    the "Apply to netartland" open-call form (no referral)
+  ISSUE_TEMPLATE/join.yml     the "Join netart.land" issue form (with a referral)
+  ISSUE_TEMPLATE/apply.yml    the "Apply to netart.land" open-call form (no referral)
   workflows/
     validate.yml              checks every pull request
     automerge.yml             merges pull requests that follow the rules
@@ -299,7 +299,7 @@ CONTRIBUTING.md               how to join, refer, adopt and add the webring badg
 
 ## Setup
 
-For the people starting netartland:
+For the people starting netart.land:
 
 1. Create a GitHub organization named **`netartland`** and add 3 to 5 artists as owners.
 2. Create a repo in it named exactly **`netartland.github.io`**, with `main` as the default branch.
@@ -328,4 +328,4 @@ Full rules are in [`GOVERNANCE.md`](GOVERNANCE.md). In short:
 
 ---
 
-*netartland is a web, not a list. Bring someone in.*
+*netart.land is a web, not a list. Bring someone in.*

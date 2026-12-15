@@ -1,4 +1,4 @@
-// netartland: draws the web of artists and shows each artist's works.
+// netart.land: draws the web of artists and shows each artist's works.
 // No libraries: a small force layout in plain SVG.
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -179,7 +179,7 @@ function lineage(a) {
     const w = byId.get(p.parent);
     root = `a seed welcomed from the open call${w ? ` by <a href="#${w.id}">${esc(w.name)}</a>` : ''}`;
   }
-  if (!chain.length) return `${root[0].toUpperCase()}${root.slice(1)} of netartland`;
+  if (!chain.length) return `${root[0].toUpperCase()}${root.slice(1)} of netart.land`;
   return `${chain.join(', ')}, ${root}`;
 }
 

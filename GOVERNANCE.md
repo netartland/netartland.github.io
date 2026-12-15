@@ -1,6 +1,6 @@
 # Governance
 
-netartland has no voting and no gatekeeper. Who joins is decided by one artist choosing another. The org owners only step in for spam, abuse, and changes to these rules.
+netart.land has no voting and no gatekeeper. Who joins is decided by one artist choosing another. The org owners only step in for spam, abuse, and changes to these rules.
 
 ## Seeds
 
@@ -14,8 +14,8 @@ Seeds are artists at the root of a branch of the web.
 
 ## Joining
 
-- **By referral.** An artist already in netartland refers a new artist, by commenting `/approve` on their "Join" issue or approving their pull request. Each referral uses one of the referrer's invites.
-- **By the open call.** Anyone can apply without a referral. Any artist already in netartland can adopt an applicant by commenting `/adopt`, which uses one of their invites. Applications close after 30 days if nobody adopts them, and the applicant can apply again after 3 months.
+- **By referral.** An artist already in netart.land refers a new artist, by commenting `/approve` on their "Join" issue or approving their pull request. Each referral uses one of the referrer's invites.
+- **By the open call.** Anyone can apply without a referral. Any artist already in netart.land can adopt an applicant by commenting `/adopt`, which uses one of their invites. Applications close after 30 days if nobody adopts them, and the applicant can apply again after 3 months.
 
 ## Invites
 
@@ -36,7 +36,7 @@ Every artist owns `sites/<username>.json`, `sites/thumbs/<username>.*` and `arti
 
 ## Org owners
 
-- netartland is owned by the `netartland` GitHub organization, with 3 to 5 artists as owners.
+- netart.land is owned by the `netartland` GitHub organization, with 3 to 5 artists as owners.
 - Owners who haven't been active for a year step down, and the remaining owners invite a listed artist to replace them.
 - Owners don't approve who joins. They handle removals, rule changes and anything outside an artist's own space, such as the site's code.
 
@@ -46,7 +46,7 @@ Changes to `config.json`, `GOVERNANCE.md` or how the Actions work are proposed a
 
 ## The domain
 
-netartland lives at [netart.land](https://netart.land).
+netart.land lives at [netart.land](https://netart.land).
 
 - **Looked after by:** @violetforest
 - The domain is registered with auto-renew on. At least 2 org owners should be able to log in to the registrar account.

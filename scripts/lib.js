@@ -1,4 +1,4 @@
-// Shared rules for netartland: loading entries, checking them, counting invites.
+// Shared rules for netart.land: loading entries, checking them, counting invites.
 // No dependencies, so it runs on any Node 20+ without npm install.
 
 const fs = require('fs');
@@ -100,7 +100,7 @@ function checkAll(entries) {
   for (const [u, e] of entries) {
     errors.push(...checkEntry(e, u));
     const parent = parentOf(e);
-    if (parent && !entries.has(parent)) errors.push(`sites/${u}.json: ${parent} is not in netartland`);
+    if (parent && !entries.has(parent)) errors.push(`sites/${u}.json: ${parent} is not in netart.land`);
     if (parent === u) errors.push(`sites/${u}.json: you can't refer yourself`);
     if (e.thumbnail) {
       const p = path.join(ROOT, 'sites', 'thumbs', e.thumbnail);

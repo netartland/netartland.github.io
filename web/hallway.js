@@ -1,4 +1,4 @@
-// netartland: a white hallway of doors. Every visit builds a new one:
+// netart.land: a white hallway of doors. Every visit builds a new one:
 // a different size, a different number of doors in different places,
 // and behind each door a different artist, picked at random.
 
@@ -30,7 +30,7 @@ document.getElementById('info-button').addEventListener('click', () => info.show
 info.querySelector('.close').addEventListener('click', () => info.close());
 info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
 
-// ---------- installing netartland as an app ----------
+// ---------- installing netart.land as an app ----------
 
 // Chrome, Edge and Android offer an install prompt; show a button for it in the popup.
 let installPrompt = null;
@@ -91,7 +91,7 @@ function showRecent(all) {
     el.textContent = a.name;
     return el;
   };
-  box.querySelector('.count').textContent = `${all.length} ${all.length === 1 ? 'artist' : 'artists'} in netartland`;
+  box.querySelector('.count').textContent = `${all.length} ${all.length === 1 ? 'artist' : 'artists'} in netart.land`;
   const latest = all.filter((a) => a.joined).sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 3);
   const list = box.querySelector('ol');
   for (const a of latest) {

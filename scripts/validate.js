@@ -11,7 +11,7 @@ try {
 }
 
 if (errors.length) {
-  console.error('netartland found problems:\n');
+  console.error('netart.land found problems:\n');
   for (const e of errors) console.error(`  ✗ ${e}`);
   process.exit(1);
 }

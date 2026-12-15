@@ -1,5 +1,5 @@
-name: Apply to netartland
-description: No referral? Apply to the open call, and an artist in netartland can bring you in.
+name: Apply to netart.land
+description: No referral? Apply to the open call, and an artist in netart.land can bring you in.
 title: "Apply: "
 labels: [open-call]
 body:
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Your application is listed on the open call page for 30 days.
-        Any artist in netartland can bring you in by commenting `/adopt`, and you start a new branch of the web.
+        Any artist in netart.land can bring you in by commenting `/adopt`, and you start a new branch of the web.
   - type: input
     id: name
     attributes:

@@ -1,4 +1,4 @@
-// Merges pull requests that follow netartland's rules, with no person pressing the button.
+// Merges pull requests that follow netart.land's rules, with no person pressing the button.
 //
 // Runs from main's own copy of this script (never code from the pull request), and reads
 // the pull request's files through the API, so a pull request can't change the rules it's judged by.
@@ -55,7 +55,7 @@ async function judge(pr, entries) {
     }
     problems.push(...checkEntry(entry, u));
   }
-  if (!entry) return { problems: [`To host files or add a thumbnail, first join netartland with sites/${u}.json.`] };
+  if (!entry) return { problems: [`To host files or add a thumbnail, first join netart.land with sites/${u}.json.`] };
 
   // Sizes, measured from the pull request's own tree.
   const tree = await gh('GET', `/repos/{repo}/git/trees/${sha}?recursive=1`);
@@ -72,11 +72,11 @@ async function judge(pr, entries) {
   if (!current) {
     // Joining.
     if (entry.joined_via !== 'referral') {
-      problems.push('A pull request can only add an artist by referral. Without a referral, use the open call (Issues → "Apply to netartland").');
+      problems.push('A pull request can only add an artist by referral. Without a referral, use the open call (Issues → "Apply to netart.land").');
       return { problems };
     }
     const referrer = lower(entry.referred_by);
-    if (!entries.has(referrer)) problems.push(`${entry.referred_by} isn't in netartland yet, so they can't refer anyone.`);
+    if (!entries.has(referrer)) problems.push(`${entry.referred_by} isn't in netart.land yet, so they can't refer anyone.`);
     else if (invitesLeft(referrer, entries) <= 0) problems.push(`${entry.referred_by} has no invites left right now.`);
     if (problems.length) return { problems };
     const approved = author === referrer || reviews.get(referrer) === 'APPROVED';
@@ -113,7 +113,7 @@ async function main() {
           ? `Welcome ${verdict.entry.name}, referred by ${verdict.entry.referred_by} (#${pr.number})`
           : `${verdict.u}: ${pr.title} (#${pr.number})`;
         await gh('PUT', `/repos/{repo}/pulls/${pr.number}/merge`, { merge_method: 'squash', commit_title: title, sha: pr.head.sha });
-        await upsertComment(pr.number, verdict.joining ? `🌱 Welcome to netartland! Your entry is merged and the site is updating.` : `✓ Merged. The site is updating.`);
+        await upsertComment(pr.number, verdict.joining ? `🌱 Welcome to netart.land! Your entry is merged and the site is updating.` : `✓ Merged. The site is updating.`);
         if (verdict.joining) entries.set(verdict.u, verdict.entry);
         merged++;
         console.log(`merged #${pr.number}`);
