@@ -216,7 +216,7 @@ function lineage(a) {
     const w = byId.get(p.parent);
     root = `a seed welcomed from the open call${w ? ` by <a href="#${w.id}">${esc(w.name)}</a>` : ''}`;
   }
-  if (!chain.length) return `${root[0].toUpperCase()}${root.slice(1)} of netart.land`;
+  if (!chain.length) return `${root[0].toUpperCase()}${root.slice(1)}${p.joined_via === 'open-call' ? '' : ' of netart.land'}`;
   return `${chain.join(', ')}, ${root}`;
 }
 
