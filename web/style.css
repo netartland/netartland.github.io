@@ -66,7 +66,7 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 .people a span { text-decoration: underline; }
 
 /* The artist panel. */
-#panel { position: fixed; top: 1rem; right: 1rem; bottom: 1rem; width: min(380px, calc(100% - 2rem)); overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / .1); z-index: 2; }
+#panel { position: fixed; top: 4.2rem; right: 1rem; bottom: 1rem; width: min(380px, calc(100% - 2rem)); overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / .1); z-index: 2; }
 #close { position: absolute; top: .5rem; right: .8rem; background: none; border: 0; color: #888; font: inherit; font-size: 1.5rem; cursor: pointer; }
 .who { display: flex; align-items: center; gap: 1rem; margin: 0 0 .8rem; }
 .who h2 { margin: 0; font-size: 1.1rem; }
@@ -112,7 +112,7 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 #atlas .legend > span { white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; margin-right: .8rem; }
 #atlas .legend .line, #atlas .legend .ring-seed { margin-left: 0; }
 
-/* The map button: always in the top right corner, on every page but the map. */
+/* The corner button: the map symbol on every page, and a home symbol on the map. */
 .map-button { position: fixed; z-index: 3; top: max(.8rem, env(safe-area-inset-top)); right: max(.8rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid #ccc; background: #fff; color: #1a1a1a; box-shadow: 0 6px 20px rgb(0 0 0 / .06); }
 .map-button:hover { border-color: #666; }
 .map-button svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
