@@ -4,8 +4,6 @@
   "joined_via": "seed",
   "bio": "",
   "works": [
-    { "title": "violetforest.com", "url": "https://violetforest.com" },
-    { "title": "portfolio", "url": "https://portfolio.violetforest.com" },
     { "title": "test room 1", "url": "/artists/violetforest/test-room-1/", "year": 2026 },
     { "title": "test room 2", "url": "/artists/violetforest/test-room-2/", "year": 2026 }
   ],

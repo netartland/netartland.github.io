@@ -125,7 +125,7 @@ function draw() {
   for (const n of nodes) n.g.setAttribute('transform', `translate(${n.x},${n.y})`);
 }
 
-// ---------- dragging nodes and panning ----------
+// ---------- moving around: drag to pan, pinch or scroll to zoom, drag a picture to move it ----------
 
 let dragged = false;
 function toGraph(ev) {
@@ -133,33 +133,70 @@ function toGraph(ev) {
   pt.x = ev.clientX; pt.y = ev.clientY;
   return pt.matrixTransform(svg.getScreenCTM().inverse());
 }
-function startDrag(ev, n) {
-  ev.stopPropagation();
-  dragged = false;
-  n.fixed = true;
-  const move = (e) => { const p = toGraph(e); n.x = p.x; n.y = p.y; dragged = true; draw(); wake(); };
-  const up = () => { n.fixed = false; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
-  window.addEventListener('pointermove', move);
-  window.addEventListener('pointerup', up);
-}
-svg.addEventListener('pointerdown', (ev) => {
-  const start = toGraph(ev);
+// Zoom by k around a point on the screen, keeping that point still.
+function zoomAt(clientX, clientY, k) {
   const vb = svg.viewBox.baseVal;
-  const move = (e) => {
-    const p = toGraph(e);
-    vb.x -= p.x - start.x; vb.y -= p.y - start.y;
-  };
-  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
-  window.addEventListener('pointermove', move);
-  window.addEventListener('pointerup', up);
-});
-svg.addEventListener('wheel', (ev) => {
-  ev.preventDefault();
-  const vb = svg.viewBox.baseVal;
-  const p = toGraph(ev);
-  const k = ev.deltaY > 0 ? 1.1 : 1 / 1.1;
+  const p = toGraph({ clientX, clientY });
+  const w = Math.min(Math.max(vb.width * k, 60), 30000);
+  k = w / vb.width;
   vb.x = p.x - (p.x - vb.x) * k; vb.y = p.y - (p.y - vb.y) * k;
   vb.width *= k; vb.height *= k;
+}
+
+// Every finger or mouse button on the map, by pointer id.
+const pointers = new Map();
+let dragging = null; // the artist being dragged, if any
+let pinch = null;    // { d, x, y } while two fingers are down
+const mid = () => { const [a, b] = [...pointers.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+
+function startDrag(ev, n) {
+  if (pointers.size > 1) return;
+  dragged = false;
+  dragging = n;
+  n.fixed = true;
+}
+svg.addEventListener('pointerdown', (ev) => {
+  pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  if (pointers.size === 2) {
+    // A second finger: stop dragging and start pinching.
+    if (dragging) { dragging.fixed = false; dragging = null; dragged = true; }
+    pinch = mid();
+  }
+}, true);
+window.addEventListener('pointermove', (ev) => {
+  const last = pointers.get(ev.pointerId);
+  if (!last) return;
+  const now = { x: ev.clientX, y: ev.clientY };
+  pointers.set(ev.pointerId, now);
+  const vb = svg.viewBox.baseVal;
+  if (pinch && pointers.size >= 2) {
+    const m = mid();
+    const k = vb.width / svg.clientWidth;
+    vb.x -= (m.x - pinch.x) * k; vb.y -= (m.y - pinch.y) * k;
+    if (m.d > 0 && pinch.d > 0) zoomAt(m.x, m.y, pinch.d / m.d);
+    pinch = m;
+  } else if (dragging) {
+    const p = toGraph(ev);
+    dragging.x = p.x; dragging.y = p.y; dragged = true; draw(); wake();
+  } else if (pointers.size === 1) {
+    const k = vb.width / svg.clientWidth;
+    vb.x -= (now.x - last.x) * k; vb.y -= (now.y - last.y) * k;
+  }
+});
+const lift = (ev) => {
+  if (!pointers.delete(ev.pointerId)) return;
+  if (pointers.size < 2) pinch = null;
+  if (!pointers.size && dragging) { dragging.fixed = false; dragging = null; }
+};
+window.addEventListener('pointerup', lift);
+window.addEventListener('pointercancel', lift);
+// Safari on iPhone: keep the pinch on the map instead of zooming the whole page.
+svg.addEventListener('gesturestart', (ev) => ev.preventDefault());
+svg.addEventListener('wheel', (ev) => {
+  ev.preventDefault();
+  // Trackpad pinches arrive as wheel events with ctrlKey and small steps.
+  const k = ev.ctrlKey ? Math.exp(ev.deltaY * 0.01) : (ev.deltaY > 0 ? 1.1 : 1 / 1.1);
+  zoomAt(ev.clientX, ev.clientY, k);
 }, { passive: false });
 
 // ---------- the artist panel ----------
