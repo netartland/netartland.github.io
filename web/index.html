@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>netartland</title>
-  <meta name="description" content="A white hallway of doors. Behind each one is a net artist's website. The hallway is different every visit.">
+  <meta name="description" content="A web of net artists, grown by invitation.">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
@@ -12,28 +12,16 @@
   <meta name="apple-mobile-web-app-title" content="netartland">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="hallway.css">
-  <script type="importmap">
-    { "imports": { "three": "./vendor/three/three.module.js" } }
-  </script>
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <canvas id="hallway" aria-hidden="true"></canvas>
+  <main id="info">
+    <h1>netartland</h1>
 
-  <div id="label" aria-hidden="true"></div>
-  <p id="hint" aria-hidden="true"></p>
-  <div id="fade" aria-hidden="true"></div>
-
-  <aside id="recent" aria-label="Recently joined" hidden>
-    <p class="count"></p>
-    <ol></ol>
-  </aside>
-
-  <button id="info-button" aria-label="What is this?" aria-haspopup="dialog" aria-controls="info">i</button>
-
-  <dialog id="info" aria-labelledby="info-title">
-    <button class="close" aria-label="Close">×</button>
-    <h1 id="info-title">netartland</h1>
+    <section id="recent" aria-label="Recently joined" hidden>
+      <p class="count"></p>
+      <ol></ol>
+    </section>
 
     <section id="install-section" aria-labelledby="install-title">
       <h2 id="install-title">Install the app</h2>
@@ -59,28 +47,13 @@
       </dl>
     </section>
 
-    <p>Every artist was invited by another artist, so the doors grow like a family tree. You can see that tree on <a href="web.html">the web</a>, or browse <a href="web.html#everyone">everyone</a> as a list.</p>
-    <h2>How to move</h2>
-    <ul>
-      <li><strong>Walk:</strong> scroll, use the arrow keys or W and S, or drag up and down on a phone.</li>
-      <li><strong>Look around:</strong> drag left and right.</li>
-      <li><strong>Enter:</strong> click or tap a door.</li>
-    </ul>
+    <p>Every artist was invited by another artist, so netartland grows like a family tree. You can see that tree on <a href="web.html">the web</a>, or browse <a href="web.html#everyone">everyone</a> as a list.</p>
     <h2>Are you an artist?</h2>
     <p>If someone in netartland knows you, ask them to <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">invite you</a>. If not, you can <a href="open-call.html">apply to the open call</a>.</p>
     <p class="small">No ads, no tracking, no owner. <a href="https://github.com/netartland/netartland.github.io#readme">How netartland works</a>.</p>
-  </dialog>
+  </main>
 
-  <nav id="doors-list" aria-label="Doors in this hallway">
-    <h2>Doors in this hallway</h2>
-    <ul></ul>
-  </nav>
-
-  <noscript>
-    <p class="noscript">netartland is a hallway of doors that needs JavaScript. You can still see every artist on <a href="web.html">the web</a>.</p>
-  </noscript>
-
-  <script type="module" src="hallway.js"></script>
+  <script src="home.js"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

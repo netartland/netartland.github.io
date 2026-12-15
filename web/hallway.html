@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>netartland</title>
+  <meta name="description" content="A white hallway of doors. Behind each one is a net artist's website. The hallway is different every visit.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="netartland">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="hallway.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="hallway" aria-hidden="true"></canvas>
+
+  <div id="label" aria-hidden="true"></div>
+  <p id="hint" aria-hidden="true"></p>
+  <div id="fade" aria-hidden="true"></div>
+
+  <aside id="recent" aria-label="Recently joined" hidden>
+    <p class="count"></p>
+    <ol></ol>
+  </aside>
+
+  <button id="info-button" aria-label="What is this?" aria-haspopup="dialog" aria-controls="info">i</button>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="Close">×</button>
+    <h1 id="info-title">netartland</h1>
+
+    <section id="install-section" aria-labelledby="install-title">
+      <h2 id="install-title">Install the app</h2>
+      <p>Keep netartland on your phone or computer. It opens full screen, like an app, and it's free, with no app store.</p>
+      <p><button id="install" hidden>Install netartland</button></p>
+      <dl class="install-steps">
+        <div data-device="ios">
+          <dt>iPhone or iPad</dt>
+          <dd>Open netart.land in <strong>Safari</strong>, tap the <strong>Share</strong> button (the square with an arrow), then tap <strong>Add to Home Screen</strong> and <strong>Add</strong>.</dd>
+        </div>
+        <div data-device="android">
+          <dt>Android</dt>
+          <dd>In <strong>Chrome</strong>, tap the <strong>⋮</strong> menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</dd>
+        </div>
+        <div data-device="mac-safari">
+          <dt>Mac with Safari</dt>
+          <dd>Choose <strong>File → Add to Dock</strong>.</dd>
+        </div>
+        <div data-device="desktop">
+          <dt>Computer with Chrome or Edge</dt>
+          <dd>Click the <strong>install icon</strong> at the right end of the address bar, or open the browser menu and choose <strong>Install netartland</strong>.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <p>Every artist was invited by another artist, so the doors grow like a family tree. You can see that tree on <a href="web.html">the web</a>, or browse <a href="web.html#everyone">everyone</a> as a list.</p>
+    <h2>How to move</h2>
+    <ul>
+      <li><strong>Walk:</strong> scroll, use the arrow keys or W and S, or drag up and down on a phone.</li>
+      <li><strong>Look around:</strong> drag left and right.</li>
+      <li><strong>Enter:</strong> click or tap a door.</li>
+    </ul>
+    <h2>Are you an artist?</h2>
+    <p>If someone in netartland knows you, ask them to <a href="https://github.com/netartland/netartland.github.io/issues/new?template=join.yml">invite you</a>. If not, you can <a href="open-call.html">apply to the open call</a>.</p>
+    <p class="small">No ads, no tracking, no owner. <a href="https://github.com/netartland/netartland.github.io#readme">How netartland works</a>.</p>
+  </dialog>
+
+  <nav id="doors-list" aria-label="Doors in this hallway">
+    <h2>Doors in this hallway</h2>
+    <ul></ul>
+  </nav>
+
+  <noscript>
+    <p class="noscript">netartland is a hallway of doors that needs JavaScript. You can still see every artist on <a href="web.html">the web</a>.</p>
+  </noscript>
+
+  <script type="module" src="hallway.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

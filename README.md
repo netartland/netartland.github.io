@@ -156,9 +156,9 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 
 ## Exploring the web
 
-- **The hallway.** The homepage is a white hallway of doors, built in three.js. Every visit builds a new one: a different width, height and length, a different number of doors in different places, and a different artist behind each door, picked at random. Click a door and it swings open onto that artist's work. An **i** button in the top right explains netartland for people who've never heard of net art.
+- **The homepage** explains netartland, shows how many artists there are and who joined most recently, and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
 - **Installable.** netartland can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The hallway's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
-- **Recently joined.** The top-left corner of the hallway shows how many artists are in netartland and the latest arrivals, with who brought them in and when. It's worked out from the entries and git history, so there's no database.
+- **Recently joined.** The homepage shows how many artists are in netartland and the latest arrivals, with who brought them in and when. It's worked out from the entries and git history, so there's no database.
 - **The web.** A separate page, `web.html`, draws every artist as a node with lines to who referred them, spreading out from the seeds. Click a node to see that artist's works.
 - **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
 - **Webring-style navigation:**
@@ -282,7 +282,8 @@ scripts/
   validate.js, automerge.js, issues.js, housekeeping.js, linkcheck.js
   build.js                    builds the site into _site/
 web/
-  index.html, hallway.js      the hallway of doors (homepage)
+  index.html, home.js         the homepage
+  hallway.html, hallway.js    the experimental hallway of doors (unlinked)
   web.html, app.js            the graph and artist pages
   vendor/three/               three.js, kept in the repo so the site needs no outside services
   manifest.webmanifest, sw.js, icons/   what makes the site installable as an app
