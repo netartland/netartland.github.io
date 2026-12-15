@@ -69,6 +69,7 @@ function checkEntry(entry, fileUsername) {
     });
   }
 
+  if (entry.joined !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(entry.joined)) errors.push(`${where}: "joined" must be a date like 2026-12-15`);
   if (entry.bio !== undefined && typeof entry.bio !== 'string') errors.push(`${where}: "bio" must be text`);
   if (entry.bio && entry.bio.length > 280) errors.push(`${where}: "bio" is longer than 280 characters`);
   if (entry.support && !isUrl(entry.support)) errors.push(`${where}: "support" must be a link`);

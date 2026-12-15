@@ -69,6 +69,46 @@ function destination(artist) {
   return new URL(url, location.href).href;
 }
 
+// ---------- recently joined ----------
+
+function ago(date) {
+  const days = Math.floor((Date.now() - Date.parse(`${date}T12:00:00`)) / 86400000);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 14) return `${days} days ago`;
+  if (days < 60) return `${Math.round(days / 7)} weeks ago`;
+  if (days < 730) return `${Math.round(days / 30)} months ago`;
+  return `${Math.round(days / 365)} years ago`;
+}
+
+function showRecent(all) {
+  const box = document.getElementById('recent');
+  if (!all.length) return;
+  const byId = new Map(all.map((a) => [a.id, a]));
+  const link = (a) => {
+    const el = document.createElement('a');
+    el.href = `web.html#${a.id}`;
+    el.textContent = a.name;
+    return el;
+  };
+  box.querySelector('.count').textContent = `${all.length} ${all.length === 1 ? 'artist' : 'artists'} in netartland`;
+  const latest = all.filter((a) => a.joined).sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 3);
+  const list = box.querySelector('ol');
+  for (const a of latest) {
+    const li = document.createElement('li');
+    li.append(link(a));
+    const parent = a.parent && byId.get(a.parent);
+    if (a.joined_via === 'seed') li.append(' · founding seed');
+    else if (parent) li.append(a.joined_via === 'open-call' ? ' · welcomed by ' : ' · referred by ', link(parent));
+    const when = document.createElement('span');
+    when.className = 'when';
+    when.textContent = ` · ${ago(a.joined)}`;
+    li.append(when);
+    list.append(li);
+  }
+  box.hidden = false;
+}
+
 // ---------- planning a hallway ----------
 
 function planHallway(artists) {
@@ -289,6 +329,7 @@ function buildScene(plan) {
 const data = await fetch('data.json').then((r) => r.json()).catch(() => ({ artists: [] }));
 const artists = data.artists.filter((a) => a.works && a.works.length);
 const plan = planHallway(artists);
+showRecent(data.artists);
 
 // A plain list of this hallway's doors, for keyboards, screen readers and browsers without WebGL.
 const list = document.querySelector('#doors-list ul');
