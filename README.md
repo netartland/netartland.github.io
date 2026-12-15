@@ -1,0 +1,298 @@
+# netartland
+
+**A web of net artists, grown by referral.**
+
+netartland is a community directory of net art. Artists join mainly when an artist who is already in refers them, so the directory grows like a branching web. People without a referral can apply through an open call, and any artist already in can welcome them. Every new artist's referrer is recorded, and the site draws the whole web as a graph you can explore.
+
+There's no ad network, no database and no server, and nobody acts as gatekeeper. The site is static files in a GitHub repo. GitHub Actions handle submissions, checks, merging and deploys, and the community governs itself through rules written down in the repo.
+
+🌐 **https://netartland.github.io**
+
+---
+
+## Contents
+
+- [How it works](#how-it-works)
+- [Joining netartland](#joining-netartland)
+- [No referral? The open call](#no-referral-the-open-call)
+- [Entries](#entries)
+- [Hosting your work on netartland](#hosting-your-work-on-netartland)
+- [Exploring the web](#exploring-the-web)
+- [Rules of growth](#rules-of-growth)
+- [Autonomy](#autonomy)
+- [Supporting artists](#supporting-artists)
+- [The address](#the-address)
+- [Repository layout](#repository-layout)
+- [Setup](#setup)
+- [Governance](#governance)
+
+---
+
+## How it works
+
+```
+a listed artist refers a new artist
+        ↓
+a pull request adds sites/<new-artist>.json   (by git, or by the issue form)
+        ↓
+an Action checks the entry, the referral and the invite count
+        ↓
+the referrer approves the PR on GitHub
+        ↓
+an Action merges it automatically
+        ↓
+GitHub Pages rebuilds the site, and the new artist appears in the web
+```
+
+The referral is the approval. There's no voting or maintainer review, because each artist curates the people they bring in. People without a referral go through the [open call](#no-referral-the-open-call) instead.
+
+---
+
+## Joining netartland
+
+The usual way in is a referral from someone already in netartland. There are two ways to submit one. If you don't know anyone in netartland yet, apply through the [open call](#no-referral-the-open-call).
+
+### With git
+
+1. Fork this repo.
+2. Copy `sites/_template.json` to `sites/<your-github-username>.json` and fill it in.
+3. Open a pull request.
+4. Ask your referrer to approve it. Once the checks pass, it merges by itself.
+
+### Without git: the issue form
+
+1. Open **Issues → New issue → "Join netartland"**.
+2. Fill in the form, including your referrer.
+3. An Action turns your issue into a pull request for you.
+4. Your referrer approves the PR, and it merges by itself.
+
+You need a free GitHub account either way. That's how referrals are verified.
+
+---
+
+## No referral? The open call
+
+Anyone can apply to join, even without knowing anyone in netartland.
+
+1. Open **Issues → New issue → "Apply to netartland"**.
+2. Fill in the form: your name, your work, and a few words about what you make.
+3. The application stays open for **30 days**, labeled `open-call`. Applications are listed on the site's **open call** page, so listed artists can find them.
+
+### Adoption
+
+Any listed artist can adopt you by commenting `/adopt` on your application. There's no voting: one artist choosing you is enough.
+
+- Adoption uses one of that artist's invites.
+- An Action turns the application into a pull request and merges it.
+- You join as a **new seed**, a new root in the web with your own branch. The artist who adopted you is recorded as `welcomed_by`, and the graph shows a dotted line between you.
+- You can then refer other artists like everyone else.
+
+Open-call artists start their own branches rather than joining the adopter's, so the web keeps growing in new directions instead of staying one scene.
+
+If nobody adopts you within the 30 days, the application is closed with a friendly note, and you can apply again after **3 months**.
+
+The open call also needs a free GitHub account, which is what keeps it from filling with spam.
+
+---
+
+## Entries
+
+Each artist is one JSON file in `sites/`. Having one file per artist means submissions never conflict with each other.
+
+```json
+{
+  "name": "Artist B",
+  "github": "artistb",
+  "referred_by": "violetforest",
+  "joined_via": "referral",
+  "bio": "makes websites that forget you",
+  "works": [
+    { "title": "dial-up dreams", "url": "https://artistb.net/dialup", "year": 2024 },
+    { "title": "cursor garden", "url": "https://cursorgarden.neocities.org", "year": 2026 },
+    { "title": "tiny rooms", "url": "/artists/artistb/tiny-rooms/", "year": 2026 }
+  ],
+  "thumbnail": "artistb.gif",
+  "support": "https://ko-fi.com/artistb"
+}
+```
+
+| Field | Required | Notes |
+|---|---|---|
+| `name` | yes | Name shown on the site |
+| `github` | yes | Your GitHub username. It must match the file name and is used to verify approvals and edits |
+| `referred_by` | yes, for referrals | GitHub username of the artist who referred you. Seeds don't have one |
+| `welcomed_by` | for open-call artists | GitHub username of the artist who adopted you from the open call |
+| `joined_via` | yes | `seed`, `referral` or `open-call`. Filled in automatically by the Action |
+| `bio` | no | One line about you |
+| `works` | yes, at least one | A list of works. Each `url` can be an external site or a page hosted on netartland |
+| `thumbnail` | no | Image in `sites/thumbs/`, size-limited |
+| `support` | no | Ko-fi, Patreon, a shop, a commissions page and so on |
+
+**Adding works later:** edit your own file and open a PR. If the PR comes from your own GitHub account and touches only your file, it merges automatically with no referral needed.
+
+---
+
+## Hosting your work on netartland
+
+If you don't have your own site, you can host pages on netartland itself, in your own folder:
+
+```
+artists/
+  artistb/
+    index.html
+    tiny-rooms/index.html
+```
+
+They're served at `https://netartland.github.io/artists/artistb/tiny-rooms/`. Add them to `works` in your entry with a relative URL.
+
+**Rules for hosted work:**
+
+- **You can edit only your own folder.** An Action checks that a PR from `artistb` changes only `artists/artistb/` (and `sites/artistb.json`), then merges it. Changes anywhere else need a maintainer.
+- **There's a size limit of 50 MB per artist**, enforced by the Action. GitHub blocks single files over 100 MB, and the whole site should stay under about 1 GB, so host large video somewhere else.
+- **The address is shared.** All hosted pages run under one domain. There are no logins or user data, but scripts that interfere with the main site or other artists' pages count as abuse and fall under the removal rules.
+
+---
+
+## Exploring the web
+
+- **The graph.** The home page draws every artist as a node with lines to who referred them, spreading out from the seeds. Click a node to see that artist's works.
+- **Lineage.** Each artist's page shows their chain of referrals back to a seed: "referred by X, who was referred by Y, back to the seed".
+- **Webring-style navigation:**
+  - **previous** goes to whoever referred this artist
+  - **next** picks one of the artists they referred
+  - **random** jumps anywhere in the web
+- **Badges.** Artists can embed a small badge on their own site that links to their referrer and the artists they referred, so the web also exists across the artists' actual sites.
+
+---
+
+## Rules of growth
+
+These rules shape how the web grows. The numbers live in `config.json` and change only through the process in [Governance](#governance).
+
+- **Seeds.** The founding artists are the only entries without `referred_by`. Seeds are listed publicly in `GOVERNANCE.md`.
+- **New seeds.** To keep the web from staying one scene and circling back on itself, artists adopted from the [open call](#no-referral-the-open-call) start their own branches as new seeds.
+- **Invites.** Each artist has a limited number of referrals (default **3**). This makes long, winding branches and gives each invite weight.
+- **Invites that come back.** An artist gets a new invite when someone they referred refers someone else, which rewards keeping branches alive.
+- **Dead links.** A weekly Action checks every work's URL. Dead links are labeled and point to their Wayback Machine copy. Artists stay in the graph even if their sites die, so branches never break.
+- **Removals.** If an artist is removed for abuse, the artists they referred stay in and attach to the removed artist's referrer.
+
+---
+
+## Autonomy
+
+netartland is designed to keep running even if nobody is actively looking after it.
+
+### Everything recurring is automated
+
+| Job | Automation |
+|---|---|
+| Check new entries | Validation Action on every PR checks JSON, URLs, thumbnail size, referral and invite count |
+| Accept entries | The referrer approves, then an Action merges |
+| Artist edits | Edits that touch only the artist's own file or folder merge automatically |
+| Issue form → PR | An Action turns "Join netartland" issues into pull requests |
+| Open call | An Action handles `/adopt` comments, checks the adopter's invites, merges adopted applicants as new seeds and closes applications left unadopted after 30 days |
+| Publish | GitHub Pages deploys on every merge |
+| Dead links | Weekly link check labels dead works and links their archived copies |
+| Preservation | Every new work is saved to the Wayback Machine |
+| Stale PRs | PRs with no referrer approval after 30 days are closed |
+| Rule changes | Thresholds are read from `config.json`, which changes only through the governance process |
+
+### No single point of failure
+
+- **Owned by an organization, not a person.** The repo lives in the `netartland` GitHub org, with 3 to 5 artists as owners.
+- **Free hosting.** GitHub Pages needs no billing, so there's nothing to renew and no card to expire.
+- **Static only.** There's no database, server or API keys, so nothing has to be maintained or rotated.
+- **Forkable.** The whole site and all of its data are in this repo. If the org ever stalls, anyone can fork it and carry on.
+
+---
+
+## Supporting artists
+
+netartland doesn't run ads. Display ads earn very little on a site this size, ad networks often refuse to run next to experimental art, and they track visitors.
+
+Instead:
+
+- **Support links.** Every entry can include a `support` link, so visitors pay artists directly and netartland handles no money.
+- **A collective fund (optional, later).** An Open Collective page, held by a fiscal host, could accept donations. All money is public. Spending, for example on grants, commissions or online shows, is proposed in a public issue and approved by 2 org owners.
+- **Direct sponsorship (optional, later).** A clearly labeled "supported by" spot sold directly to a gallery, festival or press, with no ad network or tracking. Income goes into the collective fund.
+- **Web Monetization (optional).** Artists' hosted pages can support the open Web Monetization standard.
+
+---
+
+## The address
+
+netartland lives at **https://netartland.github.io**. That address is free and can never lapse.
+
+A custom domain such as `netart.land` can be added later if the community wants it and someone will look after it:
+
+1. Register it under an email the org shares, paying for as many years as possible with auto-renew on.
+2. Give 2 or 3 maintainers access to the registrar account.
+3. Add a `CNAME` file containing `netart.land`.
+4. At the registrar, point `A` records to GitHub Pages' IP addresses and a `www` `CNAME` record to `netartland.github.io`.
+5. In the repo's Pages settings, set the domain, enforce HTTPS, and verify the domain in the org settings.
+
+GitHub redirects `netartland.github.io` to the custom domain, so old links keep working.
+
+---
+
+## Repository layout
+
+```
+.github/
+  ISSUE_TEMPLATE/join.yml     the "Join netartland" issue form (with a referral)
+  ISSUE_TEMPLATE/apply.yml    the "Apply to netartland" open-call form (no referral)
+  workflows/
+    validate.yml              checks every PR: schema, URLs, sizes, referral, invites, folder ownership
+    automerge.yml             merges PRs once the referrer approves, or own-file edits
+    issue-to-pr.yml           turns join issues into pull requests
+    open-call.yml             handles /adopt, merges adopted applicants as new seeds, closes the rest
+    deploy.yml                builds and deploys to GitHub Pages
+    linkcheck.yml             weekly dead-link check
+    archive.yml               saves new works to the Wayback Machine
+    stale.yml                 closes PRs that never got approved
+sites/
+  _template.json              copy this to join
+  <username>.json             one file per artist
+  thumbs/                     thumbnails
+artists/
+  <username>/                 optional hosted work, one folder per artist
+scripts/
+  build.js                    reads sites/ and builds the graph data and pages
+config.json                   invite limits, size limits, time windows
+GOVERNANCE.md                 seeds, rules, removals, how rules change
+CONTRIBUTING.md               how to join and how to refer someone
+index.html                    the graph
+```
+
+---
+
+## Setup
+
+For the people starting netartland:
+
+1. Create a GitHub organization named **`netartland`** and add 3 to 5 artists as owners.
+2. Create a repo in it named exactly **`netartland.github.io`**.
+3. Push this project to it.
+4. In **Settings → Pages**, set the source to **GitHub Actions**.
+5. In **Settings → Branches**, protect `main`. Require the `validate` check, and allow merges only through the automerge Action or org owners.
+6. Add the seed artists' entries (with no `referred_by`) and list them in `GOVERNANCE.md`.
+7. Share the issue form link with the seeds so they can start referring.
+8. Share the open-call form link publicly so anyone can apply.
+
+---
+
+## Governance
+
+Full rules are in [`GOVERNANCE.md`](GOVERNANCE.md). In short:
+
+- **Joining** happens by referral from a listed artist, verified by their GitHub approval.
+- **The open call** lets anyone apply without a referral. Any listed artist can adopt them, and they join as a new seed.
+- **Seeds** are public. The founding seeds are listed in `GOVERNANCE.md`, and new seeds arrive through the open call.
+- **No voting.** Every decision about who joins is made by one artist choosing another, through a referral or an adoption.
+- **Removal.** Spam or abuse is taken down by any 2 org owners, with a public note on the PR explaining why.
+- **Inactive owners.** An Action flags owners inactive for a year, and the remaining owners invite a listed artist to replace them.
+- **Changing the rules.** Changes to `config.json` or `GOVERNANCE.md` are proposed as a pull request, stay open for 7 days so anyone can comment, and then need approval from 2 org owners.
+
+---
+
+*netartland is a web, not a list. Bring someone in.*
