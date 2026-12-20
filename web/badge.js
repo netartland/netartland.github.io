@@ -1,6 +1,6 @@
 // netart.land badge: hold it for a moment, then drag it anywhere on the screen.
 // The spot is remembered, so it stays out of the way on the next page too.
-// Tapping the info icon opens a small frosted pop-up with the artist's other works;
+// Tapping the info icon opens a small frosted pop-up with the artist's works (the one you're on in plain text);
 // their name in it opens their whole profile, with the map.
 // Artists add this with <script src="https://netart.land/badge.js" defer></script>
 // next to the badge. Without it, the badge still works; it just stays in its corner.
@@ -151,7 +151,7 @@
       li { margin: 0 0 .25rem; }
       a { color: #0000ee; text-decoration: underline; }
       .year, .none { color: #777; }
-    </style><div class="pop" role="dialog" aria-label="other works"><button class="x" aria-label="close">×</button><p class="none">…</p></div>`;
+    </style><div class="pop" role="dialog" aria-label="works"><button class="x" aria-label="close">×</button><p class="none">…</p></div>`;
     document.body.append(host);
     const pop = root.querySelector('.pop');
     root.querySelector('.x').addEventListener('click', close);
@@ -177,13 +177,14 @@
       const a = artists.find((x) => x.id === id);
       if (!host || !pop.isConnected) return;
       if (!a) { location.href = profile; return; }
-      const others = a.works.filter((w) => !same(w.url, location.href) && !(w.archive && same(w.archive, location.href)));
+      // The piece you're on shows as plain text; the others are links to go to next.
+      const here = (w) => same(w.url, location.href) || (w.archive && same(w.archive, location.href));
       const pic = a.avatar ? `<img src="${esc(new URL(a.avatar, BASE).href)}" alt="">` : `<span class="i">${esc((a.name || '?').charAt(0).toUpperCase())}</span>`;
       pop.innerHTML = `<button class="x" aria-label="close">×</button>
         <a class="who" href="${esc(profile)}" title="${esc(a.name)}'s profile and the map">${pic}<span>${esc(a.name)}</span></a>
-        ${others.length
-          ? `<ul>${others.map((w) => `<li><a href="${esc(new URL(w.dead && w.archive ? w.archive : w.url, BASE).href)}">${esc(w.title)}</a>${w.year ? ` <span class="year">${w.year}</span>` : ''}</li>`).join('')}</ul>`
-          : '<p class="none">No other works yet.</p>'}`;
+        <ul>${a.works.map((w) => `<li>${here(w)
+          ? `<span class="here">${esc(w.title)}</span>`
+          : `<a href="${esc(new URL(w.dead && w.archive ? w.archive : w.url, BASE).href)}">${esc(w.title)}</a>`}${w.year ? ` <span class="year">${w.year}</span>` : ''}</li>`).join('')}</ul>`;
       pop.querySelector('.x').addEventListener('click', close);
       spot();
     } catch {
