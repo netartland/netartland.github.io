@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#2a2d52">
+  <meta name="theme-color" content="#2c2750">
   <title>touch glass</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #2a2d52; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: #2c2750; overflow: hidden; }
     canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
     .hint { position: fixed; left: 0; right: 0; bottom: 14vh; text-align: center; color: rgb(140 160 255 / .6);
       font: 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .3em; pointer-events: none; transition: opacity 1.2s; }
@@ -48,9 +48,9 @@
     const paintBase = () => {
       base.setTransform(dpr, 0, 0, dpr, 0, 0);
       const bg = base.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .5, Math.hypot(W, H) * .6);
-      bg.addColorStop(0, '#565b8e');
-      bg.addColorStop(.55, '#3f4372');
-      bg.addColorStop(1, '#1f2140');
+      bg.addColorStop(0, '#5f5890');
+      bg.addColorStop(.55, '#474170');
+      bg.addColorStop(1, '#241f40');
       base.fillStyle = bg;
       base.fillRect(0, 0, W, H);
     };
