@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#1d2233">
+  <meta name="theme-color" content="#2a2d52">
   <title>touch glass</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #1d2233; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: #2a2d52; overflow: hidden; }
     canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
-    .hint { position: fixed; left: 0; right: 0; bottom: 14vh; text-align: center; color: rgb(190 205 255 / .55);
+    .hint { position: fixed; left: 0; right: 0; bottom: 14vh; text-align: center; color: rgb(140 160 255 / .6);
       font: 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .3em; pointer-events: none; transition: opacity 1.2s; }
   </style>
 </head>
@@ -48,13 +48,13 @@
     const paintBase = () => {
       base.setTransform(dpr, 0, 0, dpr, 0, 0);
       const bg = base.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .5, Math.hypot(W, H) * .6);
-      bg.addColorStop(0, '#4a5470');
-      bg.addColorStop(.55, '#323a52');
-      bg.addColorStop(1, '#171b28');
+      bg.addColorStop(0, '#565b8e');
+      bg.addColorStop(.55, '#3f4372');
+      bg.addColorStop(1, '#1f2140');
       base.fillStyle = bg;
       base.fillRect(0, 0, W, H);
     };
-    const BLOOM = [[b1c, b1, .55], [b2c, b2, .8]];
+    const BLOOM = [[b1c, b1, .5], [b2c, b2, .75]];
     const composite = () => {
       // Shrink the light twice (each shrink blurs it), then lay the glass, the light and both blurs together.
       for (const [c, x] of [[b1c, b1], [b2c, b2]]) { x.globalCompositeOperation = 'copy'; x.imageSmoothingQuality = 'high'; }
@@ -122,9 +122,9 @@
     // ---------- drawing ----------
     const glow = (x, y, r, a) => {
       const gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(205, 220, 255, ${a})`);
-      gr.addColorStop(.25, `rgba(140, 165, 255, ${a * .55})`);
-      gr.addColorStop(1, 'rgba(90, 110, 220, 0)');
+      gr.addColorStop(0, `rgba(110, 150, 255, ${a})`);
+      gr.addColorStop(.25, `rgba(80, 95, 240, ${a * .65})`);
+      gr.addColorStop(1, 'rgba(70, 80, 230, 0)');
       g.fillStyle = gr;
       g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
     };
@@ -159,10 +159,10 @@
         cx /= pts.length; cy /= pts.length;
         const spread = Math.max(...pts.map((t) => Math.hypot(t.x - cx, t.y - cy)));
         const k = Math.max(.25, 1 - spread / Math.max(W, H));
-        glow(cx, cy, 45 + 35 * k + Math.sin(now / 140) * 6, .28 * k + .08);
-        glow(cx, cy, 14, .45 * k);
+        glow(cx, cy, 45 + 35 * k + Math.sin(now / 140) * 6, .22 * k + .06);
+        glow(cx, cy, 14, .3 * k);
         for (const t of pts) {
-          g.strokeStyle = `rgba(170, 190, 255, ${.18 + .25 * k})`;
+          g.strokeStyle = `rgba(120, 150, 255, ${.22 + .3 * k})`;
           g.lineWidth = 1;
           g.beginPath();
           // A straight line from each finger to the glow between them.
@@ -205,7 +205,7 @@
         d.x += d.vx * dt; d.y += d.vy * dt;
         if (d.x < 0) d.x += W; if (d.x > W) d.x -= W; if (d.y < 0) d.y += H; if (d.y > H) d.y -= H;
         const a = .12 + d.glow * .85;
-        g.fillStyle = `rgba(190, 205, 255, ${a})`;
+        g.fillStyle = `rgba(125, 145, 245, ${a})`;
         const s = d.s * (1 + d.glow * 1.4);
         g.fillRect(d.x - s / 2, d.y - s / 2, s, s);
       }
@@ -218,7 +218,7 @@
         if (r.delay > 0) { r.delay -= dt; continue; }
         r.r += r.speed * dt; r.life -= .012 * dt;
         if (r.life <= 0) { rings.splice(i, 1); continue; }
-        g.strokeStyle = `rgba(200, 215, 255, ${r.life * .45})`;
+        g.strokeStyle = `rgba(120, 150, 255, ${r.life * .6})`;
         g.lineWidth = r.w;
         g.beginPath(); g.arc(r.x, r.y, r.r, 0, Math.PI * 2); g.stroke();
       }
@@ -231,7 +231,7 @@
         p.vx += (Math.random() - .5) * .08; p.vy += (Math.random() - .5) * .08;
         p.life -= p.decay * dt;
         if (p.life <= 0) { sparks.splice(i, 1); continue; }
-        g.fillStyle = `rgba(215, 228, 255, ${p.life})`;
+        g.fillStyle = `rgba(105, 145, 255, ${p.life * .9})`;
         g.beginPath(); g.arc(p.x, p.y, p.s * (.5 + p.life * .7), 0, Math.PI * 2); g.fill();
       }
       if (sparks.length > 2500) sparks.splice(0, sparks.length - 2500);
