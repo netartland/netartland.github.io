@@ -128,7 +128,7 @@
         t.px = t.x; t.py = t.y;
       }
 
-      // Two or more fingers: a glow gathers between them, with sparks streaming along the arcs.
+      // Two or more fingers: a glow gathers between them, with sparks streaming along straight lines.
       if (pts.length > 1) {
         let cx = 0, cy = 0;
         for (const t of pts) { cx += t.x; cy += t.y; }
@@ -141,13 +141,11 @@
           g.strokeStyle = `rgba(170, 190, 255, ${.18 + .25 * k})`;
           g.lineWidth = 1;
           g.beginPath();
-          const mx = (t.x + cx) / 2 + (t.y - cy) * .18, my = (t.y + cy) / 2 - (t.x - cx) * .18;
-          g.moveTo(t.x, t.y); g.quadraticCurveTo(mx, my, cx, cy); g.stroke();
+          // A straight line from each finger to the glow between them.
+          g.moveTo(t.x, t.y); g.lineTo(cx, cy); g.stroke();
           for (let i = 0; i < 3; i++) {
             const u = Math.random();
-            const x = (1 - u) ** 2 * t.x + 2 * (1 - u) * u * mx + u * u * cx;
-            const y = (1 - u) ** 2 * t.y + 2 * (1 - u) * u * my + u * u * cy;
-            addSparks(x, y, 1, .5);
+            addSparks(t.x + (cx - t.x) * u, t.y + (cy - t.y) * u, 1, .5);
           }
         }
       }
