@@ -4,8 +4,10 @@
   "joined_via": "seed",
   "bio": "",
   "works": [
-    { "title": "test room 1", "url": "/artists/violetforest/test-room-1/", "year": 2026 },
-    { "title": "test room 2", "url": "/artists/violetforest/test-room-2/", "year": 2026 }
+    {
+      "title": "intro",
+      "url": "https://violetforest.com/intro"
+    }
   ],
   "thumbnail": "",
   "support": ""
