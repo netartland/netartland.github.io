@@ -1,13 +1,13 @@
 {
   "name": "Net Art Land",
   "short_name": "Net Art Land",
-  "description": "A white hallway of doors. Behind each one is a net artist's website. The hallway is different every visit.",
+  "description": "Net artists, grown by invitation. Every visit opens on a random artwork.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ffffff",
+  "background_color": "#000000",
   "theme_color": "#ffffff",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
