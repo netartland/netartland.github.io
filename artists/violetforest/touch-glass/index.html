@@ -22,29 +22,51 @@
   <p class="hint" id="hint">touch</p>
   <script>
   (() => {
+    // Three layers: the glass you see (S), the light drawn on it (g, black where there's no light),
+    // and two small copies of the light that, stretched back up, make it bloom.
     const cv = document.getElementById('c');
-    const g = cv.getContext('2d');
+    const S = cv.getContext('2d');
+    const layer = () => { const c = document.createElement('canvas'); return [c, c.getContext('2d')]; };
+    const [lc, g] = layer();       // the light
+    const [b1c, b1] = layer();     // light at 1/4 size: a soft halo
+    const [b2c, b2] = layer();     // light at 1/16 size: a wide glow
+    const [basec, base] = layer(); // the glass itself, drawn once per resize
     const hint = document.getElementById('hint');
     let W = 0, H = 0, dpr = 1;
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 1.5); // sharp enough, and leaves room for the bloom
       W = innerWidth; H = innerHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      for (const c of [cv, lc, basec]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+      b1c.width = Math.max(1, Math.round(W / 4)); b1c.height = Math.max(1, Math.round(H / 4));
+      b2c.width = Math.max(1, Math.round(W / 16)); b2c.height = Math.max(1, Math.round(H / 16));
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      paintBase(1);
+      g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+      paintBase();
     };
 
     // ---------- the surface ----------
-    const paintBase = (alpha) => {
-      g.globalCompositeOperation = 'source-over';
-      g.globalAlpha = alpha;
-      const bg = g.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .5, Math.hypot(W, H) * .6);
+    const paintBase = () => {
+      base.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const bg = base.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .5, Math.hypot(W, H) * .6);
       bg.addColorStop(0, '#4a5470');
       bg.addColorStop(.55, '#323a52');
       bg.addColorStop(1, '#171b28');
-      g.fillStyle = bg;
-      g.fillRect(0, 0, W, H);
-      g.globalAlpha = 1;
+      base.fillStyle = bg;
+      base.fillRect(0, 0, W, H);
+    };
+    const BLOOM = [[b1c, b1, .55], [b2c, b2, .8]];
+    const composite = () => {
+      // Shrink the light twice (each shrink blurs it), then lay the glass, the light and both blurs together.
+      for (const [c, x] of [[b1c, b1], [b2c, b2]]) { x.globalCompositeOperation = 'copy'; x.imageSmoothingQuality = 'high'; }
+      b1.drawImage(lc, 0, 0, b1c.width, b1c.height);
+      b2.drawImage(b1c, 0, 0, b2c.width, b2c.height);
+      S.globalCompositeOperation = 'copy';
+      S.drawImage(basec, 0, 0);
+      S.globalCompositeOperation = 'lighter';
+      S.imageSmoothingQuality = 'high';
+      S.drawImage(lc, 0, 0);
+      for (const [c, , a] of BLOOM) { S.globalAlpha = a; S.drawImage(c, 0, 0, cv.width, cv.height); }
+      S.globalAlpha = 1;
     };
 
     // Dust: faint specks resting on the glass that light up and drift when a finger passes.
@@ -111,8 +133,10 @@
     const frame = (now) => {
       const dt = Math.min(2.5, (now - last) / 16.67); last = now;
 
-      // Fade the last frame toward the surface, leaving soft trails.
-      paintBase(.3);
+      // Fade the last frame's light, leaving soft trails.
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = 'rgba(0, 0, 0, .3)';
+      g.fillRect(0, 0, W, H);
       g.globalCompositeOperation = 'lighter';
 
       const pts = [...touches.values()];
@@ -213,6 +237,7 @@
       if (sparks.length > 2500) sparks.splice(0, sparks.length - 2500);
 
       g.globalCompositeOperation = 'source-over';
+      composite();
       requestAnimationFrame(frame);
     };
 
