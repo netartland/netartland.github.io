@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>netart.land ring</title>
   <link rel="stylesheet" href="style.css">
-  <style>html, body { background: #000; }</style>
+  <style>
+    html, body { background: #000; }
+    /* The net/art icon, in white, in the middle of the black page while the artwork opens. */
+    .mark { position: fixed; inset: 0; display: grid; place-content: center; text-align: left;
+      color: #fff; font: 400 clamp(52px, 17vmin, 128px)/1.12 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .02em; }
+    .mark span { display: block; }
+  </style>
 </head>
 <body>
   <!--
@@ -16,7 +22,8 @@
       ring.html?from=<username>&go=work&at=<page> → the same artist's next work after <page>, round and round
     The visitor lands on that artist's first work that's still online.
   -->
-  <!-- Nothing to see here: a blank black page for the moment before the artwork opens. -->
+  <!-- While the artwork opens: the net/art icon in white on black. -->
+  <div class="mark" role="img" aria-label="netart.land"><span>net</span><span>art</span></div>
   <script>
     const q = new URLSearchParams(location.search);
     const from = (q.get('from') || '').toLowerCase();
