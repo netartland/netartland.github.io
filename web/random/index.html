@@ -6,7 +6,13 @@
   <title>a random page · netart.land</title>
   <meta name="description" content="Go to a random work by a net artist on netart.land.">
   <link rel="stylesheet" href="../style.css">
-  <style>html, body { background: #000; }</style>
+  <style>
+    html, body { background: #000; }
+    /* The net/art icon, in white, in the middle of the black page while the artwork opens. */
+    .mark { position: fixed; inset: 0; display: grid; place-content: center; text-align: left;
+      color: #fff; font: 400 clamp(52px, 17vmin, 128px)/1.12 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .02em; }
+    .mark span { display: block; }
+  </style>
 </head>
 <body>
   <!--
@@ -14,7 +20,8 @@
     then one of their works that's still online (or its archived copy).
     It avoids the page you were just sent to, so every visit is somewhere new.
   -->
-  <!-- Nothing to see here: a blank black page for the moment before the artwork opens. -->
+  <!-- While the artwork opens: the net/art icon in white on black. -->
+  <div class="mark" role="img" aria-label="netart.land"><span>net</span><span>art</span></div>
   <script>
     const pick = (l) => l[Math.floor(Math.random() * l.length)];
     const href = (w) => {

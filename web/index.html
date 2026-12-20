@@ -13,7 +13,13 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="style.css">
-  <style>html, body { background: #000; }</style>
+  <style>
+    html, body { background: #000; }
+    /* The net/art icon, in white, in the middle of the black page while the artwork opens. */
+    .mark { position: fixed; inset: 0; display: grid; place-content: center; text-align: left;
+      color: #fff; font: 400 clamp(52px, 17vmin, 128px)/1.12 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .02em; }
+    .mark span { display: block; }
+  </style>
 </head>
 <body>
   <!--
@@ -21,7 +27,8 @@
     that's still online (or its archived copy), never the one you were just sent to.
     What netart.land is, who just joined and how to install the app are on about.html.
   -->
-  <!-- Nothing to see here: a blank black page for the moment before the artwork opens. -->
+  <!-- While the artwork opens: the net/art icon in white on black. -->
+  <div class="mark" role="img" aria-label="netart.land"><span>net</span><span>art</span></div>
   <script>
     // Keep the installed app up to date, as on every page.
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
