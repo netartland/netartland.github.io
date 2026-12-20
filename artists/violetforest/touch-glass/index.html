@@ -57,12 +57,12 @@
 
     // ---------- touches ----------
     const touches = new Map(); // pointerId -> {x, y, px, py, born, ring}
-    const rings = [];  // {x, y, r, life, w}
+    const rings = [];  // {x, y, r, life, w, id}: a ring with an id follows that finger until it lifts
     const sparks = []; // {x, y, vx, vy, life, s}
     let touchedOnce = false;
 
-    const addRings = (x, y, strength = 1) => {
-      for (let k = 0; k < 2; k++) rings.push({ x, y, r: 4 + k * 6, life: 1, speed: (1.4 + k * .5) * strength, w: 1.6 - k * .4, delay: k * 6 });
+    const addRings = (x, y, strength = 1, id = null) => {
+      for (let k = 0; k < 2; k++) rings.push({ x, y, id, r: 4 + k * 6, life: 1, speed: (1.4 + k * .5) * strength, w: 1.6 - k * .4, delay: k * 6 });
     };
     const addSparks = (x, y, n, spread = 1, vx0 = 0, vy0 = 0) => {
       for (let i = 0; i < n; i++) {
@@ -74,7 +74,7 @@
     cv.addEventListener('pointerdown', (e) => {
       cv.setPointerCapture(e.pointerId);
       touches.set(e.pointerId, { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, born: performance.now(), ringClock: 0 });
-      addRings(e.clientX, e.clientY, 1.2);
+      addRings(e.clientX, e.clientY, 1.2, e.pointerId);
       addSparks(e.clientX, e.clientY, 40, 1.3);
       if (!touchedOnce) { touchedOnce = true; hint.style.opacity = 0; }
     });
@@ -92,6 +92,7 @@
       addRings(t.x, t.y, .8);
       addSparks(t.x, t.y, 30, 1.6);
       touches.delete(e.pointerId);
+      for (const r of rings) if (r.id === e.pointerId) r.id = null; // let go: they stay where the finger left
     };
     cv.addEventListener('pointerup', lift);
     cv.addEventListener('pointercancel', lift);
@@ -117,12 +118,12 @@
       const pts = [...touches.values()];
 
       // Each finger: a halo, rings every so often, and sparks thrown off as it moves.
-      for (const t of pts) {
+      for (const [id, t] of touches) {
         const sp = Math.hypot(t.x - t.px, t.y - t.py);
         glow(t.x, t.y, 34 + Math.sin(now / 220) * 3, .22);
         glow(t.x, t.y, 9, .55);
         t.ringClock += dt;
-        if (t.ringClock > 48) { t.ringClock = 0; addRings(t.x, t.y, .9); }
+        if (t.ringClock > 48) { t.ringClock = 0; addRings(t.x, t.y, .9, id); }
         addSparks(t.x, t.y, Math.min(8, .5 + sp * .4), .6 + sp * .05, t.x - t.px, t.y - t.py);
         t.px = t.x; t.py = t.y;
       }
@@ -190,6 +191,8 @@
       // Rings ripple out and fade.
       for (let i = rings.length - 1; i >= 0; i--) {
         const r = rings[i];
+        const t = r.id !== null && touches.get(r.id);
+        if (t) { r.x += (t.x - r.x) * .5; r.y += (t.y - r.y) * .5; } // follow the finger
         if (r.delay > 0) { r.delay -= dt; continue; }
         r.r += r.speed * dt; r.life -= .012 * dt;
         if (r.life <= 0) { rings.splice(i, 1); continue; }
