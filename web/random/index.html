@@ -6,6 +6,7 @@
   <title>a random page · netart.land</title>
   <meta name="description" content="Go to a random work by a net artist on netart.land.">
   <link rel="stylesheet" href="../style.css">
+  <style>html, body { background: #000; }</style>
 </head>
 <body>
   <!--
@@ -13,7 +14,7 @@
     then one of their works that's still online (or its archived copy).
     It avoids the page you were just sent to, so every visit is somewhere new.
   -->
-  <main class="page card"><p id="msg">finding a random page…</p></main>
+  <!-- Nothing to see here: a blank black page for the moment before the artwork opens. -->
   <script>
     const pick = (l) => l[Math.floor(Math.random() * l.length)];
     const href = (w) => {
