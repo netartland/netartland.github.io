@@ -13,6 +13,23 @@
 
   // Keep a long press from opening the phone's link menu or selecting text.
   Object.assign(nav.style, { touchAction: 'none', userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none' });
+
+  // Stay visible on any artwork: a small frosted pill behind black icons.
+  Object.assign(nav.style, {
+    color: '#111', opacity: '.85', padding: '1px 3px', borderRadius: '999px',
+    background: 'rgb(255 255 255 / .55)', backdropFilter: 'blur(8px)', webkitBackdropFilter: 'blur(8px)',
+    boxShadow: '0 1px 6px rgb(0 0 0 / .15)',
+  });
+  // Pages made without a phone layout are shown zoomed out on phones, which shrinks the badge to a speck.
+  // Zoom the badge back up by the same amount, so it's always the same size on screen.
+  let k = 1;
+  const fit = () => {
+    const vv = window.visualViewport;
+    k = vv && vv.scale < 0.9 ? 1 / vv.scale : 1;
+    nav.style.zoom = k === 1 ? '' : String(k);
+  };
+  fit();
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
   nav.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // Put the badge where it was left, as a share of the screen so it works on any size.
@@ -20,7 +37,8 @@
     const r = nav.getBoundingClientRect();
     const x = Math.min(Math.max(fx * innerWidth, 0), innerWidth - r.width);
     const y = Math.min(Math.max(fy * innerHeight, 0), innerHeight - r.height);
-    Object.assign(nav.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
+    // (A zoomed badge's own position is zoomed too, so give it in unzoomed pixels.)
+    Object.assign(nav.style, { left: `${x / k}px`, top: `${y / k}px`, right: 'auto', bottom: 'auto' });
   };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -120,7 +138,7 @@
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>
       :host { all: initial; }
-      .pop { position: fixed; width: min(20rem, calc(100vw - 1.2rem)); max-height: min(60vh, 26rem); overflow: auto; overscroll-behavior: contain;
+      .pop { position: fixed; width: 20rem; max-width: calc(100vw - 1.2rem); max-height: 26rem; overflow: auto; overscroll-behavior: contain;
         box-sizing: border-box; padding: .9rem 1rem .8rem; color: #1a1a1a; text-align: left;
         font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
         background: rgb(255 255 255 / .55); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
@@ -142,11 +160,14 @@
 
     // Next to the badge: above it when it's in the bottom half of the screen, below it otherwise.
     const spot = () => {
+      host.style.zoom = k === 1 ? '' : String(k);
+      pop.style.maxWidth = `${(innerWidth - 12) / k}px`;
       const r = nav.getBoundingClientRect();
-      const w = pop.offsetWidth;
-      pop.style.left = `${Math.min(Math.max(r.right - w, 6), innerWidth - w - 6)}px`;
-      if (r.top > innerHeight / 2) { pop.style.bottom = `${innerHeight - r.top + 8}px`; pop.style.top = 'auto'; }
-      else { pop.style.top = `${r.bottom + 8}px`; pop.style.bottom = 'auto'; }
+      const w = pop.getBoundingClientRect().width;
+      // Positions inside a zoomed pop-up are zoomed too, so give them in unzoomed pixels.
+      pop.style.left = `${Math.min(Math.max(r.right - w, 6), innerWidth - w - 6) / k}px`;
+      if (r.top > innerHeight / 2) { pop.style.bottom = `${(innerHeight - r.top + 8) / k}px`; pop.style.top = 'auto'; }
+      else { pop.style.top = `${(r.bottom + 8) / k}px`; pop.style.bottom = 'auto'; }
     };
     spot();
 
