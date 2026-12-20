@@ -156,7 +156,7 @@ They're served at `https://netart.land/artists/artistb/tiny-rooms/`. Add them to
 
 ## Exploring the map
 
-- **netart.land opens on a random artwork.** Every visit to https://netart.land (and every launch of the installed app) lands on a random work by a random artist, never the same one twice in a row. Art comes first.
+- **The front door.** Every visit to https://netart.land (and every launch of the installed app) shows the latest news (who joined, who added work), then a link into a random work by a random artist, never the same one twice in a row.
 - **The about page**, `about.html` (the ⓘ button in the corner and every "netart.land" link), explains netart.land, shows the latest news, lists **everyone** with a search box (each name opens that artist's profile), and explains how to install the app. (An experimental three.js hallway of doors is kept at `hallway.html`, unlinked.)
 - **Installable.** netart.land can be added to a phone's home screen or installed on a computer from the browser, and opens full screen like an app. The site's files are saved on the device, so it opens quickly and even offline. There's no app store and nothing extra to maintain.
 - **Latest news.** The info page shows how many artists are in netart.land and the five latest happenings: who joined, with who brought them in, and who added a new work, linking straight to it. It's worked out from the entries and git history, so there's no database.
@@ -284,7 +284,7 @@ scripts/
   validate.js, automerge.js, issues.js, housekeeping.js, linkcheck.js
   build.js                    builds the site into _site/
 web/
-  index.html                  the front door: opens a random artwork
+  index.html, news.js         the front door: latest news, then a random artwork
   about.html, home.js         the about page: what netart.land is, latest news, everyone, install help
   hallway.html, hallway.js    the experimental hallway of doors (unlinked)
   artist.html, artist.js      artist profiles

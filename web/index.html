@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>netart.land</title>
-  <meta name="description" content="A map of net artists, grown by invitation. Every visit opens on a random artwork.">
+  <meta name="description" content="Net artists, grown by invitation. The latest news, then a random artwork.">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
@@ -16,11 +16,18 @@
 </head>
 <body>
   <!--
-    netart.land opens on a random artwork: a random artist, then one of their works
-    that's still online (or its archived copy), never the one you were just sent to.
-    What netart.land is, who just joined and how to install the app are on about.html.
+    The front door: the latest news, then a link into a random artwork: a random artist, then one of
+    their works that's still online (or its archived copy), never the one you were just sent to.
   -->
-  <main class="page card"><p id="msg">finding a random artwork…</p><p class="small"><a href="about.html">what is netart.land?</a></p></main>
+  <main class="page card front">
+    <h1><a href="about.html">netart.land</a></h1>
+    <section id="recent" aria-label="Latest news" hidden>
+      <p class="count"></p>
+      <ol></ol>
+    </section>
+    <p class="enter"><a id="enter" href="random/">enter a random artwork →</a></p>
+  </main>
+  <script src="news.js"></script>
   <script>
     // Keep the installed app up to date, as on every page.
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
@@ -29,7 +36,10 @@
       const url = w.dead && w.archive ? w.archive : w.url;
       return /^https?:/.test(url) ? url : `./${url}`;
     };
+    const enter = document.getElementById('enter');
     fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ artists }) => {
+      showNews(artists);
+      // Pick the artwork now, so the link goes straight there.
       const last = sessionStorage.getItem('netartland-random-last');
       const withWorks = artists.filter((a) => a.works.length);
       let target = null;
@@ -39,10 +49,10 @@
         target = href(pick(online.length ? online : a.works));
         if (target !== last) break;
       }
-      if (!target) { location.replace('about.html'); return; }
-      sessionStorage.setItem('netartland-random-last', target);
-      location.replace(target);
-    }).catch(() => location.replace('about.html'));
+      if (!target) return; // keep the link to random/
+      enter.href = target;
+      enter.addEventListener('click', () => sessionStorage.setItem('netartland-random-last', target));
+    }).catch(() => {});
   </script>
   <noscript><p><a href="about.html">What is netart.land?</a></p></noscript>
 </body>

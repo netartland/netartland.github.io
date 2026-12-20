@@ -19,6 +19,9 @@ a, a:visited { color: #0000ee; text-decoration: underline; }
 .small { color: #777; font-size: .85rem; margin-top: 1.4rem; }
 @media (max-width: 480px) { .page.card { border: 0; box-shadow: none; padding: .5rem 0; margin-top: 0; } }
 
+/* Front door: the latest news, then into a random artwork. */
+.front .enter { margin: 1.2rem 0 0; font-size: 1.15rem; }
+
 /* Homepage. */
 #recent { margin: 0 0 1.2rem; padding: .9rem 1.1rem; border: 1px solid #ddd; font-size: .85rem; color: #555; }
 #recent .count { margin: 0 0 .4rem; color: #222; font-weight: 600; }
